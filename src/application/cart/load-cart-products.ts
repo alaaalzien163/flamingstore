@@ -10,7 +10,8 @@ export interface CartProductDetails {
   readonly productId: string;
   readonly name: string;
   readonly imagePath: string | null;
-  readonly unitPriceCents: number;
+  /** Null when the active product is priced on request (SQL NULL price). */
+  readonly unitPriceCents: number | null;
 }
 
 export type LoadCartProductsResult =
@@ -24,9 +25,10 @@ export type LoadCartProductsResult =
 /**
  * Server-side read operation for the cart: loads current active products for
  * the supplied product IDs. Quantities remain client-side cart state; prices
- * are always read fresh from the database when order validation runs. Products
- * with missing, inactive, or malformed price data are reported as unavailable
- * so the customer can remove them instead of blocking the rest of the cart.
+ * are always read fresh from the database when order validation runs. Active
+ * products with a NULL price are returned as price-on-request lines. Products
+ * with missing, inactive, or malformed non-null price data are reported as
+ * unavailable so the customer can remove them instead of blocking the cart.
  */
 export class LoadCartProductsUseCase {
   constructor(
@@ -67,11 +69,15 @@ export class LoadCartProductsUseCase {
         continue;
       }
 
-      const unitPriceCents = parsePriceToCents(product.price);
+      let unitPriceCents: number | null = null;
 
-      if (unitPriceCents === null) {
-        unavailableProductIds.push(productId);
-        continue;
+      if (product.price !== null) {
+        unitPriceCents = parsePriceToCents(product.price);
+
+        if (unitPriceCents === null) {
+          unavailableProductIds.push(productId);
+          continue;
+        }
       }
 
       products.push({

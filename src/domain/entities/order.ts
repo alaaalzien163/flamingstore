@@ -10,10 +10,13 @@ export interface ValidatedOrderLine {
   readonly productId: string;
   readonly productName: string;
   readonly quantity: number;
-  /** Unit price in integer cents, read from the current database price. */
-  readonly unitPriceCents: number;
-  /** Line subtotal in integer cents (unit price × quantity). */
-  readonly lineSubtotalCents: number;
+  /**
+   * Unit price in integer cents, read from the current database price, or
+   * null when the product is priced on request. Null is never treated as zero.
+   */
+  readonly unitPriceCents: number | null;
+  /** Line subtotal in integer cents (unit price × quantity), or null on request. */
+  readonly lineSubtotalCents: number | null;
 }
 
 export interface ValidatedWhatsAppOrder {
@@ -22,6 +25,7 @@ export interface ValidatedWhatsAppOrder {
   readonly customer: CustomerCheckoutInfo;
   readonly lines: readonly ValidatedOrderLine[];
   readonly totalQuantity: number;
+  /** Sum of priced lines only; quote-on-request lines are never added as zero. */
   readonly totalCents: number;
   readonly message: string;
   readonly whatsappUrl: string;

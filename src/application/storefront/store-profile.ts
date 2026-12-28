@@ -1,4 +1,5 @@
 import { normalizePhoneNumber } from '@/application/shared/phone';
+import { getDictionary } from '@/i18n/dictionary';
 import { DEFAULT_LOCALE, getIntlLocale, type Locale } from '@/i18n/locales';
 import type { StoreProfile } from '@/domain/entities/store-profile';
 
@@ -211,12 +212,17 @@ function getCurrencyFormatter(
 /**
  * Formats a canonical decimal price using the store profile's ISO 4217
  * currency. Falls back to EUR if the configured currency is not valid.
+ * A null price means "price on request" and is never rendered as zero.
  */
 export function formatProductPrice(
-  price: string,
+  price: string | null,
   currencyCode: string,
   locale: Locale = DEFAULT_LOCALE,
 ): string {
+  if (price === null) {
+    return getDictionary(locale).storefront.product.priceOnRequest;
+  }
+
   const amount = Number(price);
 
   if (!Number.isFinite(amount)) {

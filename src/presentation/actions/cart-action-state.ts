@@ -2,8 +2,8 @@ export interface CartProductView {
   readonly productId: string;
   readonly name: string;
   readonly imageUrl: string | null;
-  /** Current unit price from the database, in integer cents. */
-  readonly unitPriceCents: number;
+  /** Current unit price in integer cents, or null when priced on request. */
+  readonly unitPriceCents: number | null;
 }
 
 export type LoadCartProductsActionResult =

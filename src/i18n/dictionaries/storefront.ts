@@ -79,6 +79,7 @@ const ar = {
   },
   product: {
     imageAlt: '{name} — صورة المنتج',
+    priceOnRequest: 'السعر عند الطلب',
     addToCartAria: 'إضافة {name} إلى السلة',
     addToCart: 'أضف إلى السلة',
     added: 'تمت إضافة {name} إلى سلة التسوق.',
@@ -110,6 +111,7 @@ const ar = {
     quantityInCart: 'الكمية في السلة:',
     removeUnavailableAria: 'إزالة المنتج غير المتاح من السلة',
     productImageAlt: '{name} — صورة المنتج',
+    priceOnRequest: 'السعر عند الطلب',
     unitPrice: 'سعر الوحدة:',
     quantityGroupAria: 'الكمية لـ {name}',
     decreaseAria: 'تقليل الكمية لـ {name}',
@@ -123,8 +125,12 @@ const ar = {
     summaryTitle: 'ملخص الطلب',
     availableItems: 'العناصر المتاحة',
     items: 'العناصر',
+    onRequestItems: 'عناصر بسعر عند الطلب',
     unavailableExcluded: 'عناصر غير متاحة (مستبعدة)',
     subtotal: 'الإجمالي الفرعي',
+    pricedSubtotal: 'إجمالي العناصر المسعّرة',
+    quoteItemsNote:
+      'تتضمن سلتك عناصر بسعر عند الطلب. تُدرج في طلب واتساب بعبارة «السعر عند الطلب» ولا تُضاف إلى الإجمالي المسعّر.',
     pricingNote:
       'يتم تحميل الأسعار الحالية من المتجر. يتم التحقق من الأسعار والإجماليات النهائية على الخادم عند متابعة الطلب.',
     orderTooLarge:
@@ -157,6 +163,11 @@ const ar = {
     unavailableProductFallback: 'منتج غير متاح',
     unavailableProductsLabel: 'المنتجات غير المتاحة:',
     errorBackToCartUnavailable: 'العودة إلى السلة لإزالة العناصر غير المتاحة',
+    priceOnRequest: 'السعر عند الطلب',
+    onRequestItems: 'عناصر بسعر عند الطلب',
+    pricedTotal: 'إجمالي العناصر المسعّرة',
+    quoteItemsNote:
+      'تُدرج العناصر بسعر عند الطلب في طلب واتساب بعبارة «السعر عند الطلب» ولا تُضاف إلى الإجمالي المسعّر.',
     fullNameLabel: 'الاسم الكامل',
     fullNamePlaceholder: 'اسمك الكامل',
     phoneLabel: 'رقم الهاتف',
@@ -321,6 +332,7 @@ const en = {
   },
   product: {
     imageAlt: '{name} — Product image',
+    priceOnRequest: 'Price on request',
     addToCartAria: 'Add {name} to cart',
     addToCart: 'Add to cart',
     added: '{name} was added to your cart.',
@@ -352,6 +364,7 @@ const en = {
     quantityInCart: 'Quantity in cart:',
     removeUnavailableAria: 'Remove unavailable product from cart',
     productImageAlt: '{name} — Product image',
+    priceOnRequest: 'Price on request',
     unitPrice: 'Unit price:',
     quantityGroupAria: 'Quantity for {name}',
     decreaseAria: 'Decrease quantity for {name}',
@@ -365,8 +378,12 @@ const en = {
     summaryTitle: 'Order summary',
     availableItems: 'Available items',
     items: 'Items',
+    onRequestItems: 'Items priced on request',
     unavailableExcluded: 'Unavailable items (excluded)',
     subtotal: 'Subtotal',
+    pricedSubtotal: 'Subtotal for priced items',
+    quoteItemsNote:
+      'Your cart includes items priced on request. They appear in the WhatsApp order as “Price on request” and are not added to the priced subtotal.',
     pricingNote:
       'Current prices are loaded from the store. Final prices and totals are validated on the server when you continue to checkout.',
     orderTooLarge:
@@ -399,6 +416,11 @@ const en = {
     unavailableProductFallback: 'Unavailable product',
     unavailableProductsLabel: 'Unavailable products:',
     errorBackToCartUnavailable: 'Back to cart to remove unavailable items',
+    priceOnRequest: 'Price on request',
+    onRequestItems: 'Items priced on request',
+    pricedTotal: 'Total for priced items',
+    quoteItemsNote:
+      'Items priced on request are included in your WhatsApp order as “Price on request” and are not added to the priced total.',
     fullNameLabel: 'Full name',
     fullNamePlaceholder: 'Your full name',
     phoneLabel: 'Phone number',

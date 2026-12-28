@@ -53,7 +53,7 @@ export interface ValidatedProductFields {
   readonly mainCategoryId: string;
   readonly subcategoryId: string;
   readonly name: string;
-  readonly price: string;
+  readonly price: string | null;
   readonly sortOrder: number;
   readonly image: ValidatedImage | null;
 }
@@ -63,7 +63,7 @@ export type ValidateProductFieldsResult =
   | { readonly valid: false; readonly fieldErrors: ProductFieldErrors };
 
 export type ProductPriceValidationResult =
-  | { readonly valid: true; readonly value: string }
+  | { readonly valid: true; readonly value: string | null }
   | { readonly valid: false; readonly error: string };
 
 function getImageErrorMessage(
@@ -91,7 +91,9 @@ const NEGATIVE_PRICE_PATTERN = /^-(?:\d+(?:\.\d*)?|\.\d+)$/;
 /**
  * Validates and normalizes a price as a decimal string for NUMERIC(12,2).
  * All work uses string operations; no floating-point arithmetic is involved.
- * The returned value is always non-negative with exactly two decimal places.
+ * An empty or whitespace-only value is valid and normalized to null, which is
+ * stored as SQL NULL and displayed as "price on request". Non-empty values are
+ * non-negative with exactly two decimal places.
  */
 export function parseProductPrice(
   rawValue: string,
@@ -101,7 +103,7 @@ export function parseProductPrice(
   const messages = getMessages(locale);
 
   if (!rawPrice) {
-    return { valid: false, error: messages.product.priceRequired };
+    return { valid: true, value: null };
   }
 
   if (NEGATIVE_PRICE_PATTERN.test(rawPrice)) {
@@ -185,7 +187,7 @@ export function validateProductInput(
   }
 
   const priceResult = parseProductPrice(input.price, locale);
-  let price = '';
+  let price: string | null = null;
 
   if (priceResult.valid) {
     price = priceResult.value;

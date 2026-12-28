@@ -10,6 +10,7 @@ import {
 } from '@/presentation/components/admin/icons';
 import { ADMIN_NAV_ITEMS, type AdminNavIcon } from '@/presentation/config/admin-navigation';
 import {
+  AdminsIcon,
   DashboardIcon,
   MainCategoriesIcon,
   ProductsIcon,
@@ -32,6 +33,8 @@ function ModuleIcon({ name, ...props }: IconProps & { readonly name: AdminNavIco
       return <ProductsIcon {...props} />;
     case 'storeProfile':
       return <StoreProfileIcon {...props} />;
+    case 'admins':
+      return <AdminsIcon {...props} />;
   }
 }
 

@@ -1,4 +1,6 @@
 import { AdminAuthService } from '@/application/auth/admin-auth-service';
+import { CreateAdminAccountUseCase } from '@/application/auth/create-admin-account';
+import { ListAdminUsersUseCase } from '@/application/auth/list-admin-users';
 import { LoadCartProductsUseCase } from '@/application/cart/load-cart-products';
 import { CreateMainCategoryUseCase } from '@/application/main-categories/create-main-category';
 import { DeleteMainCategoryUseCase } from '@/application/main-categories/delete-main-category';
@@ -27,7 +29,10 @@ import { GetSubcategoryUseCase } from '@/application/subcategories/get-subcatego
 import { ListSubcategoriesUseCase } from '@/application/subcategories/list-subcategories';
 import { ToggleSubcategoryStatusUseCase } from '@/application/subcategories/toggle-subcategory-status';
 import { UpdateSubcategoryUseCase } from '@/application/subcategories/update-subcategory';
+import { SupabaseAdminAccountGateway } from './supabase/admin-account-gateway';
 import { SupabaseAdminUserRepository } from './supabase/admin-user-repository';
+import { createSupabaseAdminClient } from './supabase/admin';
+import { isSupabaseServiceRoleConfigured } from './config/env';
 import { SupabaseAuthGateway } from './supabase/auth-gateway';
 import { SupabaseMainCategoryRepository } from './supabase/main-category-repository';
 import { SupabaseProductRepository } from './supabase/product-repository';
@@ -51,6 +56,32 @@ export async function getAdminAuthService(): Promise<AdminAuthService> {
     new SupabaseAuthGateway(supabase),
     new SupabaseAdminUserRepository(supabase),
   );
+}
+
+/**
+ * Creates the server-only admin account provisioning use case. Requires
+ * SUPABASE_SERVICE_ROLE_KEY; callers must authorize the acting admin first.
+ */
+export async function getCreateAdminAccountUseCase(): Promise<CreateAdminAccountUseCase> {
+  const supabase = createSupabaseAdminClient();
+
+  return new CreateAdminAccountUseCase(
+    new SupabaseAdminAccountGateway(supabase),
+    new SupabaseAdminUserRepository(supabase),
+  );
+}
+
+/**
+ * Lists registered admin users. Uses the service role client when configured
+ * (so the list is independent of RLS policies), otherwise falls back to the
+ * signed-in admin's regular server client.
+ */
+export async function getListAdminUsersUseCase(): Promise<ListAdminUsersUseCase> {
+  const supabase = isSupabaseServiceRoleConfigured()
+    ? createSupabaseAdminClient()
+    : await createServerSupabaseClient();
+
+  return new ListAdminUsersUseCase(new SupabaseAdminUserRepository(supabase));
 }
 
 async function createMainCategoryContext() {

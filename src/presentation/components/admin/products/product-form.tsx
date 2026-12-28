@@ -48,7 +48,7 @@ export interface EditableProduct {
   readonly mainCategoryId: string;
   readonly subcategoryId: string;
   readonly name: string;
-  readonly price: string;
+  readonly price: string | null;
   readonly sortOrder: number;
   readonly isActive: boolean;
   readonly imageUrl: string | null;
@@ -433,7 +433,10 @@ export function ProductForm({
               htmlFor="product-price"
               className="mb-2 block text-sm font-semibold text-admin-ink"
             >
-              {copy.priceLabel} <span className="text-brand-olive">*</span>
+              {copy.priceLabel}{' '}
+              <span className="font-normal text-admin-muted">
+                {common.optional}
+              </span>
             </label>
             <div className="relative">
               <input
@@ -441,7 +444,6 @@ export function ProductForm({
                 name="price"
                 type="text"
                 inputMode="decimal"
-                required
                 autoComplete="off"
                 value={price}
                 onChange={(event) => setPrice(event.target.value)}

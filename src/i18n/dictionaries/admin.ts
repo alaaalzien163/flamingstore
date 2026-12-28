@@ -25,6 +25,8 @@ const ar = {
     storeProfileTitle: 'ملف المتجر',
     storeProfileDescription:
       'إدارة هوية المتجر ومحتوى الواجهة الرئيسية وروابط التواصل والعملة في FlamingStore.',
+    adminsTitle: 'حسابات المسؤولين',
+    adminsDescription: 'إدارة حسابات المسؤولين المصرح لهم بالوصول إلى لوحة التحكم.',
   },
   shell: {
     adminConsole: 'لوحة التحكم',
@@ -41,6 +43,7 @@ const ar = {
     subcategories: 'الأقسام الفرعية',
     products: 'المنتجات',
     storeProfile: 'ملف المتجر',
+    admins: 'المسؤولون',
   },
   navDescriptions: {
     dashboard: 'نظرة عامة على مساحة العمل ووصول سريع إلى كل وحدة إدارية.',
@@ -48,6 +51,7 @@ const ar = {
     subcategories: 'تقسيم الأقسام الرئيسية إلى أقسام فرعية مختصة بمعدات الصيد.',
     products: 'منتجات معدات الصيد والأسعار والصور والتوفر.',
     storeProfile: 'هوية المتجر ومحتوى الواجهة وروابط التواصل والعملة.',
+    admins: 'إنشاء حسابات مسؤولين إضافية وإدارة من يملك صلاحية الوصول إلى لوحة التحكم.',
   },
   login: {
     sideTitle: 'أدر متجرك من مساحة عمل واحدة مركّزة.',
@@ -362,14 +366,14 @@ const ar = {
     createSubcategoryButton: 'إنشاء قسم فرعي',
     emptyTitle: 'لا توجد منتجات بعد',
     emptyDescription:
-      'أنشئ أول منتج لإضافة معدات صيد مع سعر وموقع في الكتالوج وصورة. يحتاج كل منتج إلى قسم فرعي واسم وسعر وصورة.',
+      'أنشئ أول منتج لإضافة معدات صيد مع سعر اختياري وموقع في الكتالوج وصورة. يحتاج كل منتج إلى قسم فرعي واسم وصورة؛ اترك السعر فارغاً لعرض «السعر عند الطلب».',
     createButton: 'إنشاء منتج',
     newPage: {
       back: 'العودة إلى المنتجات',
       eyebrow: 'الكتالوج',
       title: 'منتج جديد',
       description:
-        'أضف منتج معدات صيد مع سعر وموقع في الكتالوج وصورة تُرفع مباشرة إلى Supabase Storage.',
+        'أضف منتج معدات صيد مع سعر اختياري وموقع في الكتالوج وصورة تُرفع مباشرة إلى Supabase Storage.',
     },
     editPage: {
       back: 'العودة إلى المنتجات',
@@ -410,10 +414,10 @@ const ar = {
       nameLabel: 'اسم المنتج',
       namePlaceholder: 'مثال: قصبة سبينينغ كربون 7 أقدام',
       priceLabel: 'السعر',
-      pricePlaceholder: '0.00',
+      pricePlaceholder: 'اتركه فارغاً أو أدخل سعراً',
       priceCurrencySuffix: 'عملة المتجر',
       priceHelp:
-        'مبلغ غير سالب بعملة المتجر، بمنزلتين عشريتين كحد أقصى. الحد الأقصى {max}.',
+        'اترك السعر فارغاً لحفظه كـ NULL وعرض «السعر عند الطلب». أو أدخل مبلغاً غير سالب بعملة المتجر بمنزلتين عشريتين كحد أقصى، والحد الأقصى {max}.',
       statusHelp:
         'تبقى المنتجات غير النشطة في قاعدة البيانات وتُخفى من الواجهة.',
       imageEyebrow: 'صورة المنتج',
@@ -472,6 +476,34 @@ const ar = {
       deletedImageCleanupWarning:
         'تم حذف المنتج، لكن تعذّر حذف صورته من Supabase Storage. قد يظل ملف الصورة موجوداً ويجب تنظيفه يدوياً.',
     },
+  },
+  admins: {
+    eyebrow: 'الصلاحيات',
+    title: 'حسابات المسؤولين',
+    description:
+      'أنشئ حسابات مسؤولين إضافية وأدر من يملك صلاحية الوصول إلى لوحة التحكم. يجب أن يكون كل مسؤول حساب مصادقة مسجّلاً في جدول admin_users.',
+    notConfiguredTitle: 'إعداد الخادم مطلوب',
+    notConfiguredDescription:
+      'إنشاء حسابات المسؤولين يتطلب مفتاح SUPABASE_SERVICE_ROLE_KEY على الخادم فقط. أضفه إلى متغيرات بيئة الخادم دون بادئة NEXT_PUBLIC ثم أعد تشغيل التطبيق. تظل بقية لوحة التحكم متاحة.',
+    configEnvLabel: 'المتغير المطلوب:',
+    formTitle: 'إنشاء حساب مسؤول جديد',
+    formDescription:
+      'يُنشئ النموذج حساب مصادقة مؤكد البريد الإلكتروني وكلمة المرور ثم يسجّل معرّفه في جدول admin_users. لا يمكن استخدام بريد حسابك الحالي.',
+    emailLabel: 'البريد الإلكتروني',
+    emailPlaceholder: 'admin@example.com',
+    passwordLabel: 'كلمة المرور',
+    passwordPlaceholder: '8 أحرف على الأقل',
+    passwordHelp:
+      '8 أحرف على الأقل. شارك كلمة المرور مع المسؤول الجديد عبر قناة آمنة.',
+    submit: 'إنشاء حساب مسؤول',
+    submitting: 'جارٍ إنشاء الحساب…',
+    listTitle: 'المسؤولون المسجلون',
+    listCount: '{count} مسؤول',
+    listEmpty: 'لا توجد حسابات مسؤولين مسجلة.',
+    listLoadFailed: 'تعذّر تحميل قائمة المسؤولين.',
+    adminSince: 'أضيف في',
+    currentAdminBadge: 'أنت',
+    noticeCreated: 'تم إنشاء حساب المسؤول وتفعيل الوصول إليه.',
   },
   storeProfile: {
     eyebrow: 'الواجهة',
@@ -608,6 +640,8 @@ const en = {
     storeProfileTitle: 'Store Profile',
     storeProfileDescription:
       'Manage store identity, homepage hero content, contact links, and currency for FlamingStore.',
+    adminsTitle: 'Admin accounts',
+    adminsDescription: 'Manage administrator accounts allowed to access the admin console.',
   },
   shell: {
     adminConsole: 'Admin Console',
@@ -624,6 +658,7 @@ const en = {
     subcategories: 'Subcategories',
     products: 'Products',
     storeProfile: 'Store Profile',
+    admins: 'Admins',
   },
   navDescriptions: {
     dashboard: 'Workspace overview and quick access to every admin module.',
@@ -632,6 +667,7 @@ const en = {
       'Refine main categories into focused fishing gear sections.',
     products: 'Fishing gear items, pricing, images, and availability.',
     storeProfile: 'Store identity, hero content, contact links, and currency.',
+    admins: 'Create additional admin accounts and manage who can access the admin console.',
   },
   login: {
     sideTitle: 'Run your store from one focused workspace.',
@@ -950,14 +986,14 @@ const en = {
     createSubcategoryButton: 'Create subcategory',
     emptyTitle: 'No products yet',
     emptyDescription:
-      'Create your first product to add fishing gear with a price, catalog placement, and image. Each product needs a subcategory, a name, a price, and an image.',
+      'Create your first product to add fishing gear with an optional price, catalog placement, and image. Each product needs a subcategory, a name, and an image; leave the price empty to show “Price on request”.',
     createButton: 'Create product',
     newPage: {
       back: 'Back to products',
       eyebrow: 'Catalog',
       title: 'New product',
       description:
-        'Add a fishing gear product with pricing, catalog placement, and an image uploaded directly to Supabase Storage.',
+        'Add a fishing gear product with optional pricing, catalog placement, and an image uploaded directly to Supabase Storage.',
     },
     editPage: {
       back: 'Back to products',
@@ -999,10 +1035,10 @@ const en = {
       nameLabel: 'Product name',
       namePlaceholder: 'e.g. Carbon Spinning Rod 7ft',
       priceLabel: 'Price',
-      pricePlaceholder: '0.00',
+      pricePlaceholder: 'Leave empty or enter an amount',
       priceCurrencySuffix: 'Store currency',
       priceHelp:
-        'Non-negative amount in the store currency, with up to 2 decimal places. Maximum {max}.',
+        'Leave the price empty to store SQL NULL and show “Price on request”. Otherwise enter a non-negative amount in the store currency with up to 2 decimal places. Maximum {max}.',
       statusHelp:
         'Inactive products remain in the database and are hidden from the storefront.',
       imageEyebrow: 'Product image',
@@ -1060,6 +1096,34 @@ const en = {
       deletedImageCleanupWarning:
         'Product deleted, but its image could not be removed from Supabase Storage. The image file may still exist and should be cleaned up manually.',
     },
+  },
+  admins: {
+    eyebrow: 'Access',
+    title: 'Admin accounts',
+    description:
+      'Create additional administrator accounts and manage who can access the admin console. Every admin must have an auth account registered in the admin_users table.',
+    notConfiguredTitle: 'Server setup required',
+    notConfiguredDescription:
+      'Creating admin accounts requires SUPABASE_SERVICE_ROLE_KEY on the server only. Add it to the server environment without the NEXT_PUBLIC prefix, then restart the app. The rest of the admin console remains available.',
+    configEnvLabel: 'Required variable:',
+    formTitle: 'Create a new admin account',
+    formDescription:
+      'The form creates a confirmed email/password auth account, then registers its user id in the admin_users table. You cannot use your own email address.',
+    emailLabel: 'Email address',
+    emailPlaceholder: 'admin@example.com',
+    passwordLabel: 'Password',
+    passwordPlaceholder: 'At least 8 characters',
+    passwordHelp:
+      'At least 8 characters. Share the password with the new administrator over a secure channel.',
+    submit: 'Create admin account',
+    submitting: 'Creating account…',
+    listTitle: 'Registered administrators',
+    listCount: '{count} administrators',
+    listEmpty: 'No administrator accounts are registered yet.',
+    listLoadFailed: 'Could not load the administrator list.',
+    adminSince: 'Added',
+    currentAdminBadge: 'You',
+    noticeCreated: 'Administrator account created and access enabled.',
   },
   storeProfile: {
     eyebrow: 'Storefront',

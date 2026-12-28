@@ -3,7 +3,8 @@ export type AdminNavIcon =
   | 'mainCategories'
   | 'subcategories'
   | 'products'
-  | 'storeProfile';
+  | 'storeProfile'
+  | 'admins';
 
 export type AdminNavKey = AdminNavIcon;
 
@@ -38,5 +39,10 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
     href: '/admin/store-profile',
     key: 'storeProfile',
     icon: 'storeProfile',
+  },
+  {
+    href: '/admin/admins',
+    key: 'admins',
+    icon: 'admins',
   },
 ];

@@ -3,6 +3,11 @@ export interface SupabasePublicEnv {
   readonly supabasePublishableKey: string;
 }
 
+export interface SupabaseServiceRoleEnv {
+  readonly supabaseUrl: string;
+  readonly supabaseServiceRoleKey: string;
+}
+
 export class EnvironmentConfigurationError extends Error {
   constructor(message: string) {
     super(message);
@@ -11,6 +16,7 @@ export class EnvironmentConfigurationError extends Error {
 }
 
 let cachedPublicEnv: SupabasePublicEnv | null = null;
+let cachedServiceRoleEnv: SupabaseServiceRoleEnv | null = null;
 
 function validateSupabaseUrl(rawValue: string | undefined): string {
   const value = rawValue?.trim();
@@ -135,4 +141,75 @@ export function getSupabasePublicEnv(): SupabasePublicEnv {
   };
 
   return cachedPublicEnv;
+}
+
+function validateServiceRoleKey(rawValue: string | undefined): string {
+  const value = rawValue?.trim();
+
+  if (!value) {
+    throw new EnvironmentConfigurationError(
+      'Missing SUPABASE_SERVICE_ROLE_KEY. Add your Supabase service role key to the server environment to manage admin accounts.',
+    );
+  }
+
+  if (value.startsWith('sb_secret_')) {
+    return value;
+  }
+
+  if (value.startsWith('sb_publishable_')) {
+    throw new EnvironmentConfigurationError(
+      'SUPABASE_SERVICE_ROLE_KEY must be a Supabase secret or service role key, never a publishable key.',
+    );
+  }
+
+  const legacyPayload = decodeJwtPayload(value);
+  const legacyRole = legacyPayload?.role;
+
+  if (legacyRole !== 'service_role') {
+    throw new EnvironmentConfigurationError(
+      'SUPABASE_SERVICE_ROLE_KEY must be a Supabase secret or legacy service role key.',
+    );
+  }
+
+  return value;
+}
+
+/**
+ * Reads the privileged server-only Supabase configuration. The service role key
+ * bypasses Row Level Security and must never reach the browser: it is read
+ * lazily, only from server-side code, and never exposed through a NEXT_PUBLIC
+ * variable. Callers must authorize the administrator before using it.
+ */
+export function getSupabaseServiceRoleEnv(): SupabaseServiceRoleEnv {
+  if (typeof window !== 'undefined') {
+    throw new EnvironmentConfigurationError(
+      'Supabase service role configuration is only available on the server.',
+    );
+  }
+
+  if (cachedServiceRoleEnv) {
+    return cachedServiceRoleEnv;
+  }
+
+  cachedServiceRoleEnv = {
+    supabaseUrl: validateSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL),
+    supabaseServiceRoleKey: validateServiceRoleKey(
+      process.env.SUPABASE_SERVICE_ROLE_KEY,
+    ),
+  };
+
+  return cachedServiceRoleEnv;
+}
+
+/**
+ * Reports whether server-side admin provisioning is configured, without
+ * throwing. Used by the admin UI to show setup guidance when the key is absent.
+ */
+export function isSupabaseServiceRoleConfigured(): boolean {
+  try {
+    getSupabaseServiceRoleEnv();
+    return true;
+  } catch {
+    return false;
+  }
 }

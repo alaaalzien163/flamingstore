@@ -46,8 +46,12 @@ export function ProductCard({
         <h3 className="break-words text-base font-semibold leading-7 tracking-tight text-sf-text-primary">
           {product.name}
         </h3>
-        <p className="mt-auto text-lg font-bold tabular-nums text-sf-accent-light">
-          <bdi dir="ltr">
+        <p
+          className={`mt-auto text-lg font-bold text-sf-accent-light ${
+            product.price === null ? '' : 'tabular-nums'
+          }`}
+        >
+          <bdi dir={product.price === null ? 'auto' : 'ltr'}>
             {formatProductPrice(product.price, currencyCode, locale)}
           </bdi>
         </p>

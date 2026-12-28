@@ -57,7 +57,9 @@ export type ValidateWhatsAppOrderResult =
  * The client submits only product IDs, quantities, and customer form fields.
  * Product names, availability, prices, currency, totals, and the WhatsApp
  * destination are re-read from Supabase with explicit active filters and
- * computed on the server using integer cents.
+ * computed on the server using integer cents. Active products whose price is
+ * SQL NULL are preserved as price-on-request lines and are never converted to
+ * zero or added to the numeric total.
  */
 export class ValidateWhatsAppOrderUseCase {
   constructor(
@@ -133,37 +135,43 @@ export class ValidateWhatsAppOrderUseCase {
         };
       }
 
-      const unitPriceCents = parsePriceToCents(product.price);
+      let unitPriceCents: number | null = null;
+      let lineSubtotalCents: number | null = null;
 
-      if (unitPriceCents === null) {
-        return {
-          status: 'invalid-product-data',
-          message: messages.order.invalidProductData,
-        };
+      if (product.price !== null) {
+        unitPriceCents = parsePriceToCents(product.price);
+
+        if (unitPriceCents === null) {
+          return {
+            status: 'invalid-product-data',
+            message: messages.order.invalidProductData,
+          };
+        }
+
+        lineSubtotalCents = multiplyCentsByQuantity(
+          unitPriceCents,
+          item.quantity,
+        );
+
+        if (lineSubtotalCents === null) {
+          return {
+            status: 'order-too-large',
+            message: orderTooLargeMessage,
+          };
+        }
+
+        const nextTotalCents = addCents(totalCents, lineSubtotalCents);
+
+        if (nextTotalCents === null) {
+          return {
+            status: 'order-too-large',
+            message: orderTooLargeMessage,
+          };
+        }
+
+        totalCents = nextTotalCents;
       }
 
-      const lineSubtotalCents = multiplyCentsByQuantity(
-        unitPriceCents,
-        item.quantity,
-      );
-
-      if (lineSubtotalCents === null) {
-        return {
-          status: 'order-too-large',
-          message: orderTooLargeMessage,
-        };
-      }
-
-      const nextTotalCents = addCents(totalCents, lineSubtotalCents);
-
-      if (nextTotalCents === null) {
-        return {
-          status: 'order-too-large',
-          message: orderTooLargeMessage,
-        };
-      }
-
-      totalCents = nextTotalCents;
       totalQuantity += item.quantity;
       lines.push({
         productId: product.id.toLowerCase(),

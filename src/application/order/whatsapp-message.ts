@@ -49,18 +49,14 @@ export function buildWhatsAppOrderMessage({
   }
 
   const orderLines = lines.map((line, index) => {
-    const unitPrice = formatCents(
-      line.unitPriceCents,
-      currencyCode,
-      'code',
-      locale,
-    );
-    const subtotal = formatCents(
-      line.lineSubtotalCents,
-      currencyCode,
-      'code',
-      locale,
-    );
+    const unitPrice =
+      line.unitPriceCents === null
+        ? messages.priceOnRequest
+        : formatCents(line.unitPriceCents, currencyCode, 'code', locale);
+    const subtotal =
+      line.lineSubtotalCents === null
+        ? messages.priceOnRequest
+        : formatCents(line.lineSubtotalCents, currencyCode, 'code', locale);
 
     return [
       interpolate(messages.line, {
@@ -75,14 +71,33 @@ export function buildWhatsAppOrderMessage({
     ].join('\n');
   });
 
+  const hasPricedLines = lines.some((line) => line.unitPriceCents !== null);
+  const hasRequestLines = lines.some((line) => line.unitPriceCents === null);
+
+  let totalLine: string;
+
+  if (!hasRequestLines) {
+    totalLine = interpolate(messages.orderTotal, {
+      value: formatCents(totalCents, currencyCode, 'code', locale),
+    });
+  } else if (!hasPricedLines) {
+    totalLine = messages.orderTotalOnRequest;
+  } else {
+    totalLine = interpolate(messages.orderTotalPriced, {
+      value: formatCents(totalCents, currencyCode, 'code', locale),
+    });
+  }
+
   const sections = [
     header,
     `${messages.customerInformation}\n${customerLines.join('\n')}`,
     `${messages.orderDetails}\n${orderLines.join('\n\n')}`,
-    interpolate(messages.orderTotal, {
-      value: formatCents(totalCents, currencyCode, 'code', locale),
-    }),
+    totalLine,
   ];
+
+  if (hasRequestLines) {
+    sections.push(messages.orderQuoteNote);
+  }
 
   if (customer.notes) {
     sections.push(

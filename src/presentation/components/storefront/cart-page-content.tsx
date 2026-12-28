@@ -80,6 +80,12 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
     details.status === 'loaded' &&
     summary.availableItemCount > 0 &&
     !summary.hasPricingError;
+  const allPricedLinesOnRequest =
+    summary.availableItemCount > 0 &&
+    summary.pricedItemCount === 0 &&
+    summary.quoteItemCount > 0;
+  const hasMixedPricing =
+    summary.pricedItemCount > 0 && summary.quoteItemCount > 0;
 
   function handleRemoveUnavailable() {
     for (const line of unavailableItemsInCart) {
@@ -243,30 +249,42 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
                           </h2>
                           <p className="mt-1 text-sm text-sf-text-secondary">
                             {t.unitPrice}{' '}
-                            <span className="font-medium tabular-nums text-sf-text-primary">
-                              <bdi dir="ltr">
-                                {formatCents(
-                                  line.unitPriceCents,
-                                  details.currencyCode,
-                                  'symbol',
-                                  locale,
-                                )}
-                              </bdi>
-                            </span>
+                            {line.unitPriceCents === null ? (
+                              <span className="font-medium text-sf-accent-light">
+                                <bdi dir="auto">{t.priceOnRequest}</bdi>
+                              </span>
+                            ) : (
+                              <span className="font-medium tabular-nums text-sf-text-primary">
+                                <bdi dir="ltr">
+                                  {formatCents(
+                                    line.unitPriceCents,
+                                    details.currencyCode,
+                                    'symbol',
+                                    locale,
+                                  )}
+                                </bdi>
+                              </span>
+                            )}
                           </p>
                         </div>
-                        <p className="shrink-0 text-base font-semibold tabular-nums text-sf-accent-light">
-                          <bdi dir="ltr">
-                            {line.lineSubtotalCents === null
-                              ? '—'
-                              : formatCents(
-                                  line.lineSubtotalCents,
-                                  details.currencyCode,
-                                  'symbol',
-                                  locale,
-                                )}
-                          </bdi>
-                        </p>
+                        {line.unitPriceCents === null ? (
+                          <p className="shrink-0 text-sm font-semibold text-sf-accent-light">
+                            <bdi dir="auto">{t.priceOnRequest}</bdi>
+                          </p>
+                        ) : (
+                          <p className="shrink-0 text-base font-semibold tabular-nums text-sf-accent-light">
+                            <bdi dir="ltr">
+                              {line.lineSubtotalCents === null
+                                ? '—'
+                                : formatCents(
+                                    line.lineSubtotalCents,
+                                    details.currencyCode,
+                                    'symbol',
+                                    locale,
+                                  )}
+                            </bdi>
+                          </p>
+                        )}
                       </div>
 
                       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -324,7 +342,8 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
                         </button>
                       </div>
 
-                      {line.lineSubtotalCents === null ? (
+                      {line.unitPriceCents !== null &&
+                      line.lineSubtotalCents === null ? (
                         <p
                           role="alert"
                           className="text-xs leading-5 text-sf-danger"
@@ -381,21 +400,35 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
                   </dd>
                 </div>
               ) : null}
+              {summary.quoteItemCount > 0 ? (
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-sf-text-secondary">
+                    {t.onRequestItems}
+                  </dt>
+                  <dd className="font-semibold tabular-nums text-sf-text-primary">
+                    <bdi>{formatNumber(summary.quoteItemCount, locale)}</bdi>
+                  </dd>
+                </div>
+              ) : null}
               <div className="flex items-center justify-between gap-4 border-t border-sf-border/40 pt-3">
                 <dt className="font-semibold text-sf-text-primary">
-                  {t.subtotal}
+                  {hasMixedPricing ? t.pricedSubtotal : t.subtotal}
                 </dt>
                 <dd className="text-lg font-semibold tabular-nums text-sf-accent-light">
-                  <bdi dir="ltr">
-                    {summary.hasPricingError
-                      ? '—'
-                      : formatCents(
-                          summary.subtotalCents,
-                          details.currencyCode,
-                          'symbol',
-                          locale,
-                        )}
-                  </bdi>
+                  {summary.hasPricingError ? (
+                    <bdi dir="ltr">—</bdi>
+                  ) : allPricedLinesOnRequest ? (
+                    <bdi dir="auto">{t.priceOnRequest}</bdi>
+                  ) : (
+                    <bdi dir="ltr">
+                      {formatCents(
+                        summary.subtotalCents,
+                        details.currencyCode,
+                        'symbol',
+                        locale,
+                      )}
+                    </bdi>
+                  )}
                 </dd>
               </div>
             </dl>
@@ -403,6 +436,12 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
             <p className="mt-2 text-xs leading-5 text-sf-text-secondary/85">
               {t.pricingNote}
             </p>
+
+            {summary.quoteItemCount > 0 ? (
+              <p className="mt-2 rounded-xl border border-sf-border/40 bg-sf-background/45 px-3 py-2 text-xs leading-5 text-sf-text-secondary">
+                {t.quoteItemsNote}
+              </p>
+            ) : null}
 
             {summary.hasPricingError ? (
               <p

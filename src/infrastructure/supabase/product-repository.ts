@@ -24,7 +24,11 @@ type ProductUpdate = Database['public']['Tables']['products']['Update'];
  * string used by the domain. The database column is NUMERIC(12,2), so the
  * value never needs exponent notation; formatting stays string-based.
  */
-function toCanonicalPrice(value: number | string): string {
+function toCanonicalPrice(value: number | string | null): string | null {
+  if (value === null) {
+    return null;
+  }
+
   const raw = typeof value === 'number' ? String(value) : value.trim();
   const match = /^(\d+)(?:\.(\d+))?$/.exec(raw);
 
@@ -36,7 +40,11 @@ function toCanonicalPrice(value: number | string): string {
   return `${match[1]}.${fractionPart}`;
 }
 
-function toDatabasePrice(canonicalPrice: string): number {
+function toDatabasePrice(canonicalPrice: string | null): number | null {
+  if (canonicalPrice === null) {
+    return null;
+  }
+
   // Validation and normalization happen on decimal strings. The typed
   // Supabase client expects a JSON number for numeric(12,2); converting the
   // canonical string here avoids performing floating-point arithmetic.

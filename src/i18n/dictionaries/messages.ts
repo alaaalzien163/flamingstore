@@ -32,7 +32,7 @@ const ar = {
     subcategoryInvalid: 'اختر قسماً فرعياً صالحاً.',
     nameRequired: 'أدخل اسم المنتج.',
     nameTooLong: 'يجب ألا يتجاوز اسم المنتج {max} حرفاً.',
-    priceRequired: 'أدخل سعر المنتج.',
+    priceOnRequest: 'السعر عند الطلب',
     priceNegative: 'لا يمكن أن يكون السعر سالباً.',
     priceInvalid: 'أدخل سعراً صالحاً باستخدام الأرقام والفاصلة العشرية.',
     priceTooManyDecimals: 'يمكن أن يحتوي السعر على منزلتين عشريتين كحد أقصى.',
@@ -116,7 +116,12 @@ const ar = {
     quantity: '   الكمية: {value}',
     unitPrice: '   سعر الوحدة: {value}',
     subtotal: '   المجموع الفرعي: {value}',
+    priceOnRequest: 'السعر عند الطلب',
     orderTotal: '*إجمالي الطلب: {value}*',
+    orderTotalOnRequest: '*إجمالي الطلب: السعر عند الطلب*',
+    orderTotalPriced: '*إجمالي العناصر المسعّرة: {value}*',
+    orderQuoteNote:
+      '*ملاحظة: بعض العناصر بسعر عند الطلب ولم تُضف إلى الإجمالي المسعّر.*',
     notes: 'ملاحظات:\n{value}',
   },
   auth: {
@@ -124,6 +129,14 @@ const ar = {
     emailInvalid: 'أدخل عنوان بريد إلكتروني صالحاً.',
     passwordRequired: 'أدخل كلمة المرور.',
     passwordTooLong: 'كلمة المرور طويلة جداً.',
+    passwordTooShort: 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.',
+    emailInUse: 'يوجد بالفعل حساب بهذا البريد الإلكتروني.',
+    selfGrant: 'لا يمكنك منح صلاحية الإدارة لحسابك الحالي.',
+    adminInvalidInput: 'يرجى تصحيح الحقول المحددة.',
+    adminCreateFailed:
+      'تعذّر إنشاء حساب المسؤول الآن. يرجى المحاولة مرة أخرى.',
+    adminNotConfigured:
+      'إدارة حسابات المسؤولين غير مهيأة على الخادم. أضف SUPABASE_SERVICE_ROLE_KEY إلى بيئة الخادم ثم أعد المحاولة.',
     genericError: 'تعذّر تسجيل الدخول الآن. يرجى المحاولة بعد قليل.',
     invalidCredentials: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى.',
     notAuthorized:
@@ -217,7 +230,7 @@ const en = {
     subcategoryInvalid: 'Choose a valid subcategory.',
     nameRequired: 'Enter a product name.',
     nameTooLong: 'Product name must be {max} characters or fewer.',
-    priceRequired: 'Enter a product price.',
+    priceOnRequest: 'Price on request',
     priceNegative: 'Price cannot be negative.',
     priceInvalid: 'Enter a valid price using numbers and a decimal point.',
     priceTooManyDecimals: 'Price can have at most 2 decimal places.',
@@ -305,7 +318,12 @@ const en = {
     quantity: '   Quantity: {value}',
     unitPrice: '   Unit Price: {value}',
     subtotal: '   Subtotal: {value}',
+    priceOnRequest: 'Price on request',
     orderTotal: '*ORDER TOTAL: {value}*',
+    orderTotalOnRequest: '*ORDER TOTAL: Price on request*',
+    orderTotalPriced: '*TOTAL FOR PRICED ITEMS: {value}*',
+    orderQuoteNote:
+      '*Note: Some items are priced on request and are not included in the priced total.*',
     notes: 'Notes:\n{value}',
   },
   auth: {
@@ -313,6 +331,14 @@ const en = {
     emailInvalid: 'Enter a valid email address.',
     passwordRequired: 'Enter your password.',
     passwordTooLong: 'Password is too long.',
+    passwordTooShort: 'Password must be at least 8 characters.',
+    emailInUse: 'An account with this email address already exists.',
+    selfGrant: 'You cannot grant admin access to your own account.',
+    adminInvalidInput: 'Please correct the highlighted fields.',
+    adminCreateFailed:
+      'We could not create the admin account right now. Please try again.',
+    adminNotConfigured:
+      'Admin account management is not configured on the server. Add SUPABASE_SERVICE_ROLE_KEY to the server environment and try again.',
     genericError:
       'We could not sign you in right now. Please try again in a moment.',
     invalidCredentials: 'Incorrect email or password. Please try again.',

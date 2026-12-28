@@ -3,10 +3,11 @@ export interface Product {
   readonly subcategoryId: string;
   readonly name: string;
   /**
-   * Canonical decimal string with two decimal places, matching NUMERIC(12,2).
-   * Prices are validated and stored without floating-point arithmetic.
+   * Canonical decimal string with two decimal places, matching NUMERIC(12,2),
+   * or null when the product is priced on request. Prices are validated and
+   * stored without floating-point arithmetic; null is never treated as zero.
    */
-  readonly price: string;
+  readonly price: string | null;
   readonly imagePath: string | null;
   readonly sortOrder: number;
   readonly isActive: boolean;
@@ -17,7 +18,7 @@ export interface Product {
 export interface NewProduct {
   readonly subcategoryId: string;
   readonly name: string;
-  readonly price: string;
+  readonly price: string | null;
   readonly imagePath: string;
   readonly sortOrder: number;
   readonly isActive: boolean;
@@ -26,7 +27,8 @@ export interface NewProduct {
 export interface ProductChanges {
   readonly subcategoryId?: string;
   readonly name?: string;
-  readonly price?: string;
+  /** A null value explicitly clears the stored price to SQL NULL. */
+  readonly price?: string | null;
   readonly imagePath?: string;
   readonly sortOrder?: number;
   readonly isActive?: boolean;

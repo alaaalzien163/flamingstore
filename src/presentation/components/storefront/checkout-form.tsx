@@ -135,6 +135,12 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
       ),
     [summary.lines],
   );
+  const allPricedLinesOnRequest =
+    summary.availableItemCount > 0 &&
+    summary.pricedItemCount === 0 &&
+    summary.quoteItemCount > 0;
+  const hasMixedPricing =
+    summary.pricedItemCount > 0 && summary.quoteItemCount > 0;
 
   const fieldErrors = state.status === 'error' ? state.fieldErrors : undefined;
   const fullNameError = fieldErrors?.fullName;
@@ -574,29 +580,42 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
                           {product.name}
                         </p>
                         <p className="mt-0.5 text-xs text-sf-text-secondary">
-                          <bdi dir="ltr">
-                            {formatNumber(line.quantity, locale)} ×{' '}
-                            {formatCents(
-                              line.unitPriceCents,
-                              details.currencyCode,
-                              'symbol',
-                              locale,
-                            )}
-                          </bdi>
-                        </p>
-                      </div>
-                      <p className="shrink-0 font-semibold tabular-nums text-sf-text-primary">
-                        <bdi dir="ltr">
-                          {line.lineSubtotalCents === null
-                            ? '—'
-                            : formatCents(
-                                line.lineSubtotalCents,
+                          {line.unitPriceCents === null ? (
+                            <bdi dir="auto">
+                              {formatNumber(line.quantity, locale)} ×{' '}
+                              {t.priceOnRequest}
+                            </bdi>
+                          ) : (
+                            <bdi dir="ltr">
+                              {formatNumber(line.quantity, locale)} ×{' '}
+                              {formatCents(
+                                line.unitPriceCents,
                                 details.currencyCode,
                                 'symbol',
                                 locale,
                               )}
-                        </bdi>
-                      </p>
+                            </bdi>
+                          )}
+                        </p>
+                      </div>
+                      {line.unitPriceCents === null ? (
+                        <p className="shrink-0 text-sm font-semibold text-sf-accent-light">
+                          <bdi dir="auto">{t.priceOnRequest}</bdi>
+                        </p>
+                      ) : (
+                        <p className="shrink-0 font-semibold tabular-nums text-sf-text-primary">
+                          <bdi dir="ltr">
+                            {line.lineSubtotalCents === null
+                              ? '—'
+                              : formatCents(
+                                  line.lineSubtotalCents,
+                                  details.currencyCode,
+                                  'symbol',
+                                  locale,
+                                )}
+                          </bdi>
+                        </p>
+                      )}
                     </div>
                   </li>
                 );
@@ -620,19 +639,35 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
                   <bdi>{formatNumber(summary.availableItemCount, locale)}</bdi>
                 </dd>
               </div>
+              {summary.quoteItemCount > 0 ? (
+                <div className="mt-2 flex items-center justify-between gap-4">
+                  <dt className="text-sf-text-secondary">
+                    {t.onRequestItems}
+                  </dt>
+                  <dd className="font-semibold tabular-nums text-sf-text-primary">
+                    <bdi>{formatNumber(summary.quoteItemCount, locale)}</bdi>
+                  </dd>
+                </div>
+              ) : null}
               <div className="mt-3 flex items-center justify-between gap-4">
-                <dt className="font-semibold text-sf-text-primary">{t.total}</dt>
+                <dt className="font-semibold text-sf-text-primary">
+                  {hasMixedPricing ? t.pricedTotal : t.total}
+                </dt>
                 <dd className="text-lg font-semibold tabular-nums text-sf-accent-light">
-                  <bdi dir="ltr">
-                    {summary.hasPricingError
-                      ? '—'
-                      : formatCents(
-                          summary.subtotalCents,
-                          details.currencyCode,
-                          'symbol',
-                          locale,
-                        )}
-                  </bdi>
+                  {summary.hasPricingError ? (
+                    <bdi dir="ltr">—</bdi>
+                  ) : allPricedLinesOnRequest ? (
+                    <bdi dir="auto">{t.priceOnRequest}</bdi>
+                  ) : (
+                    <bdi dir="ltr">
+                      {formatCents(
+                        summary.subtotalCents,
+                        details.currencyCode,
+                        'symbol',
+                        locale,
+                      )}
+                    </bdi>
+                  )}
                 </dd>
               </div>
             </dl>
@@ -640,6 +675,12 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
             <p className="mt-2 text-xs leading-5 text-sf-text-secondary/85">
               {t.serverNote}
             </p>
+
+            {summary.quoteItemCount > 0 ? (
+              <p className="mt-2 rounded-xl border border-sf-border/40 bg-sf-background/45 px-3 py-2 text-xs leading-5 text-sf-text-secondary">
+                {t.quoteItemsNote}
+              </p>
+            ) : null}
 
             <Link
               href="/cart"

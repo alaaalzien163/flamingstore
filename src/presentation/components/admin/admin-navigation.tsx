@@ -9,6 +9,7 @@ import {
   type AdminNavItem,
 } from '@/presentation/config/admin-navigation';
 import {
+  AdminsIcon,
   DashboardIcon,
   MainCategoriesIcon,
   ProductsIcon,
@@ -33,6 +34,8 @@ function NavIcon({ name, ...props }: IconProps & { readonly name: AdminNavIcon }
       return <ProductsIcon {...props} />;
     case 'storeProfile':
       return <StoreProfileIcon {...props} />;
+    case 'admins':
+      return <AdminsIcon {...props} />;
   }
 }
 

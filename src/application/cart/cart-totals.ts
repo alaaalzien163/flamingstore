@@ -3,15 +3,20 @@ import type { CartItem } from '@/domain/entities/cart';
 
 export interface PricedCartProduct {
   readonly productId: string;
-  readonly unitPriceCents: number;
+  /** Null when the product is priced on request. */
+  readonly unitPriceCents: number | null;
 }
 
 export interface AvailableCartLine {
   readonly kind: 'available';
   readonly productId: string;
   readonly quantity: number;
-  readonly unitPriceCents: number;
-  /** Null when the line exceeds the supported NUMERIC(12,2) range. */
+  /** Null when the product is priced on request. */
+  readonly unitPriceCents: number | null;
+  /**
+   * Null when the product is priced on request, or when a priced line exceeds
+   * the supported NUMERIC(12,2) range.
+   */
   readonly lineSubtotalCents: number | null;
 }
 
@@ -26,7 +31,12 @@ export type CartLine = AvailableCartLine | UnavailableCartLine;
 export interface CartTotals {
   readonly lines: readonly CartLine[];
   readonly availableItemCount: number;
+  /** Total quantity of available lines with a fixed price. */
+  readonly pricedItemCount: number;
+  /** Total quantity of available lines priced on request. */
+  readonly quoteItemCount: number;
   readonly unavailableItemCount: number;
+  /** Sum of priced lines only; on-request lines are never added as zero. */
   readonly subtotalCents: number;
   readonly hasPricingError: boolean;
 }
@@ -35,6 +45,8 @@ export interface CartTotals {
  * Combines client-side cart quantities with server-loaded product prices using
  * integer-cent arithmetic. Missing or explicitly unavailable products are
  * separated so they can be marked unavailable and excluded from checkout.
+ * Available products without a price remain in the cart as price-on-request
+ * lines and are excluded from the numeric subtotal.
  */
 export function summarizeCart(
   items: readonly CartItem[],
@@ -47,6 +59,8 @@ export function summarizeCart(
   const unavailableIds = new Set(unavailableProductIds);
   const lines: CartLine[] = [];
   let availableItemCount = 0;
+  let pricedItemCount = 0;
+  let quoteItemCount = 0;
   let unavailableItemCount = 0;
   let subtotalCents = 0;
   let hasPricingError = false;
@@ -64,6 +78,21 @@ export function summarizeCart(
       continue;
     }
 
+    availableItemCount += item.quantity;
+
+    if (product.unitPriceCents === null) {
+      quoteItemCount += item.quantity;
+      lines.push({
+        kind: 'available',
+        productId: item.productId,
+        quantity: item.quantity,
+        unitPriceCents: null,
+        lineSubtotalCents: null,
+      });
+      continue;
+    }
+
+    pricedItemCount += item.quantity;
     const lineSubtotalCents = multiplyCentsByQuantity(
       product.unitPriceCents,
       item.quantity,
@@ -81,7 +110,6 @@ export function summarizeCart(
       }
     }
 
-    availableItemCount += item.quantity;
     lines.push({
       kind: 'available',
       productId: item.productId,
@@ -94,6 +122,8 @@ export function summarizeCart(
   return {
     lines,
     availableItemCount,
+    pricedItemCount,
+    quoteItemCount,
     unavailableItemCount,
     subtotalCents,
     hasPricingError,

@@ -9,7 +9,7 @@ export interface ProductListItem {
   readonly id: string;
   readonly name: string;
   readonly imageUrl: string | null;
-  readonly price: string;
+  readonly price: string | null;
   readonly subcategoryName: string;
   readonly subcategoryIsActive: boolean;
   readonly mainCategoryName: string;
@@ -104,7 +104,7 @@ export function ProductList({ items, locale, currencyCode }: ProductListProps) {
   const inactiveLabel = common.inactive;
   const storeCurrencyLabel = common.storeCurrency;
 
-  function formatPrice(price: string): string {
+  function formatPrice(price: string | null): string {
     return formatProductPrice(price, currencyCode, locale);
   }
 
@@ -183,12 +183,20 @@ export function ProductList({ items, locale, currencyCode }: ProductListProps) {
                     </p>
                   </td>
                   <td className="px-4 py-4">
-                    <p className="whitespace-nowrap text-sm font-semibold tabular-nums text-admin-ink">
-                      <bdi dir="ltr">{formatPrice(item.price)}</bdi>
+                    <p
+                      className={`whitespace-nowrap text-sm font-semibold text-admin-ink ${
+                        item.price === null ? '' : 'tabular-nums'
+                      }`}
+                    >
+                      <bdi dir={item.price === null ? 'auto' : 'ltr'}>
+                        {formatPrice(item.price)}
+                      </bdi>
                     </p>
-                    <p className="mt-0.5 text-[11px] text-admin-subtle">
-                      {storeCurrencyLabel}
-                    </p>
+                    {item.price === null ? null : (
+                      <p className="mt-0.5 text-[11px] text-admin-subtle">
+                        {storeCurrencyLabel}
+                      </p>
+                    )}
                   </td>
                   <td className="px-4 py-4">
                     <div className="min-w-0 space-y-1">
@@ -262,11 +270,22 @@ export function ProductList({ items, locale, currencyCode }: ProductListProps) {
                   />
                 </div>
 
-                <p className="mt-1.5 text-sm font-semibold tabular-nums text-admin-ink">
-                  <bdi dir="ltr">{formatPrice(item.price)}</bdi>{' '}
-                  <span className="text-xs font-normal text-admin-muted">
-                    {storeCurrencyLabel}
-                  </span>
+                <p
+                  className={`mt-1.5 text-sm font-semibold text-admin-ink ${
+                    item.price === null ? '' : 'tabular-nums'
+                  }`}
+                >
+                  <bdi dir={item.price === null ? 'auto' : 'ltr'}>
+                    {formatPrice(item.price)}
+                  </bdi>
+                  {item.price === null ? null : (
+                    <>
+                      {' '}
+                      <span className="text-xs font-normal text-admin-muted">
+                        {storeCurrencyLabel}
+                      </span>
+                    </>
+                  )}
                 </p>
 
                 <dl className="mt-3 grid gap-x-6 gap-y-2 text-xs text-admin-muted sm:grid-cols-2">
