@@ -1,0 +1,62 @@
+import { formatProductPrice } from '@/application/storefront/store-profile';
+import type { Product } from '@/domain/entities/product';
+import { interpolate } from '@/i18n/format';
+import { getDictionary } from '@/i18n/dictionary';
+import type { Locale } from '@/i18n/locales';
+import { AddToCartButton } from './add-to-cart-button';
+import { StorefrontImage } from './storefront-image';
+
+interface ProductCardProps {
+  readonly product: Product;
+  readonly currencyCode: string;
+  readonly imageUrl: string | null;
+  readonly locale: Locale;
+}
+
+/**
+ * Public product card: shows the product image, name, formatted price, and an
+ * Add to Cart action. Only active products rendered by storefront pages reach
+ * this card.
+ */
+export function ProductCard({
+  product,
+  currencyCode,
+  imageUrl,
+  locale,
+}: ProductCardProps) {
+  const t = getDictionary(locale).storefront;
+
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sf-gold-border/55 bg-gradient-to-b from-sf-surface-secondary to-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition duration-300 hover:-translate-y-1 hover:border-sf-gold-light/60 hover:shadow-[0_24px_55px_rgba(0,0,0,0.4)] motion-reduce:transform-none motion-reduce:transition-none">
+      <div className="relative aspect-square w-full overflow-hidden bg-sf-surface">
+        <StorefrontImage
+          src={imageUrl}
+          alt={interpolate(t.subcategories.productImageAlt, {
+            name: product.name,
+          })}
+          sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+          imageClassName="object-cover transition duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-sf-background/55 via-transparent to-transparent"
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-3 px-5 py-5">
+        <h3 className="break-words text-base font-semibold leading-7 tracking-tight text-sf-text-primary">
+          {product.name}
+        </h3>
+        <p className="mt-auto text-lg font-bold tabular-nums text-sf-gold-light">
+          <bdi dir="ltr">
+            {formatProductPrice(product.price, currencyCode, locale)}
+          </bdi>
+        </p>
+        <AddToCartButton
+          productId={product.id}
+          productName={product.name}
+          locale={locale}
+        />
+      </div>
+    </article>
+  );
+}

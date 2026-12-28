@@ -1,0 +1,369 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-arabic: var(--font-cairo);
+
+  --color-sf-background: var(--sf-background);
+  --color-sf-surface: var(--sf-surface);
+  --color-sf-surface-secondary: var(--sf-surface-secondary);
+  --color-sf-surface-accent: var(--sf-surface-accent);
+  --color-sf-gold: var(--sf-gold);
+  --color-sf-gold-light: var(--sf-gold-light);
+  --color-sf-gold-border: var(--sf-gold-border);
+  --color-sf-text-primary: var(--sf-text-primary);
+  --color-sf-text-secondary: var(--sf-text-secondary);
+  --color-sf-danger: var(--sf-danger);
+  --color-sf-warning: var(--sf-warning);
+  --color-sf-success: var(--sf-success);
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #fafaf9;
+  color: #0f172a;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background-color: #fdba74;
+  color: #0f172a;
+}
+
+/*
+ * Customer storefront design system.
+ *
+ * Tokens are scoped to the storefront subtree so the admin workspace keeps its
+ * existing light/dark operational styling. Arabic typography uses Cairo with
+ * readable Latin fallbacks for English product names and numbers.
+ */
+.storefront-root {
+  --sf-background: #090807;
+  --sf-surface: #15120d;
+  --sf-surface-secondary: #1d1810;
+  --sf-surface-accent: #342516;
+  --sf-gold: #a87830;
+  --sf-gold-light: #c5964b;
+  --sf-gold-border: #594325;
+  --sf-text-primary: #e7ddc8;
+  --sf-text-secondary: #a99b82;
+  --sf-danger: #d89a86;
+  --sf-warning: #d2aa6a;
+  --sf-success: #a8b894;
+
+  color-scheme: dark;
+  background-color: var(--sf-background);
+  color: var(--sf-text-primary);
+  font-family:
+    var(--font-arabic),
+    "Noto Sans Arabic",
+    "Segoe UI",
+    Tahoma,
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+  font-feature-settings: "kern" 1;
+  text-rendering: optimizeLegibility;
+}
+
+.storefront-root ::selection {
+  background-color: var(--sf-gold);
+  color: #0d0906;
+}
+
+@layer components {
+  .sf-panel {
+    border: 1px solid rgba(89, 67, 37, 0.55);
+    border-radius: 1rem;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(29, 24, 16, 0.94) 0%,
+        rgba(21, 18, 13, 0.98) 100%
+      );
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .sf-panel-soft {
+    border: 1px solid rgba(89, 67, 37, 0.4);
+    border-radius: 1rem;
+    background-color: rgba(21, 18, 13, 0.84);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  }
+
+  .sf-button-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(197, 150, 75, 0.55);
+    background: linear-gradient(135deg, #c5964b 0%, #a87830 58%, #8c6326 100%);
+    color: #130f09;
+    font-weight: 700;
+    box-shadow:
+      0 12px 30px rgba(168, 120, 48, 0.2),
+      inset 0 1px 0 rgba(255, 238, 198, 0.24);
+    transition:
+      filter 200ms ease,
+      box-shadow 200ms ease,
+      transform 200ms ease;
+  }
+
+  .sf-button-gold:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow:
+      0 14px 34px rgba(168, 120, 48, 0.28),
+      inset 0 1px 0 rgba(255, 238, 198, 0.3);
+  }
+
+  .sf-button-gold:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .sf-button-gold:focus-visible {
+    outline: 2px solid var(--sf-gold-light);
+    outline-offset: 3px;
+  }
+
+  .sf-button-gold:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    filter: none;
+  }
+
+  .sf-button-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(197, 150, 75, 0.42);
+    background-color: rgba(9, 8, 7, 0.52);
+    color: var(--sf-text-primary);
+    font-weight: 600;
+    transition:
+      border-color 200ms ease,
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .sf-button-outline:hover:not(:disabled) {
+    border-color: rgba(197, 150, 75, 0.8);
+    background-color: rgba(52, 37, 22, 0.62);
+    color: #f2ead8;
+  }
+
+  .sf-button-outline:focus-visible {
+    outline: 2px solid var(--sf-gold-light);
+    outline-offset: 3px;
+  }
+
+  .sf-button-outline:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .sf-field {
+    display: block;
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(89, 67, 37, 0.72);
+    background-color: rgba(9, 8, 7, 0.66);
+    padding: 0.8rem 1rem;
+    color: var(--sf-text-primary);
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+    outline: none;
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .sf-field::placeholder {
+    color: rgba(169, 155, 130, 0.52);
+  }
+
+  .sf-field:hover:not(:disabled) {
+    border-color: rgba(197, 150, 75, 0.55);
+  }
+
+  .sf-field:focus {
+    border-color: var(--sf-gold-light);
+    background-color: rgba(21, 18, 13, 0.94);
+    box-shadow: 0 0 0 3px rgba(197, 150, 75, 0.16);
+  }
+
+  .sf-field[aria-invalid="true"] {
+    border-color: rgba(216, 154, 134, 0.88);
+  }
+
+  .sf-field[aria-invalid="true"]:focus {
+    border-color: var(--sf-danger);
+    box-shadow: 0 0 0 3px rgba(216, 154, 134, 0.16);
+  }
+
+  .sf-field:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .sf-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--sf-text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .sf-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--sf-gold-light);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .sf-eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 1.75rem;
+    height: 1px;
+    flex-shrink: 0;
+    background: linear-gradient(to left, var(--sf-gold-light), transparent);
+  }
+
+  [dir="ltr"] .sf-eyebrow::before {
+    background: linear-gradient(to right, var(--sf-gold-light), transparent);
+  }
+
+  .sf-heading-display {
+    color: var(--sf-text-primary);
+    font-weight: 700;
+    line-height: 1.28;
+    text-wrap: balance;
+  }
+
+  .sf-link {
+    color: var(--sf-gold-light);
+    transition: color 200ms ease;
+  }
+
+  .sf-link:hover {
+    color: var(--sf-text-primary);
+  }
+
+  .sf-link:focus-visible {
+    border-radius: 0.35rem;
+    outline: 2px solid var(--sf-gold-light);
+    outline-offset: 3px;
+  }
+
+  .sf-splash-overlay {
+    animation: sf-splash-fade-in 420ms ease-out both;
+  }
+
+  .sf-splash-backdrop {
+    animation: sf-splash-zoom 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sf-splash-mountains {
+    animation: sf-splash-mountains-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sf-splash-enter {
+    animation: sf-splash-rise 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sf-splash-enter-delay-1 {
+    animation-delay: 70ms;
+  }
+
+  .sf-splash-enter-delay-2 {
+    animation-delay: 140ms;
+  }
+
+  .sf-splash-enter-delay-3 {
+    animation-delay: 210ms;
+  }
+}
+
+@keyframes sf-splash-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sf-splash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sf-splash-zoom {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes sf-splash-mountains-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 0.95;
+    transform: translateY(0);
+  }
+}
+
+html[data-sf-splash-dismissed] .sf-welcome-splash {
+  display: none !important;
+}
+
+/* Directional icons are authored for RTL (forward = left) and mirrored in LTR. */
+[dir="ltr"] .sf-directional-icon {
+  transform: scaleX(-1);
+}
+
+/* Admin directional icons are authored for LTR and mirrored in RTL. */
+[dir="rtl"] .sf-directional-icon-rtl {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storefront-root *,
+  .storefront-root *::before,
+  .storefront-root *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .sf-splash-overlay,
+  .sf-splash-backdrop,
+  .sf-splash-mountains,
+  .sf-splash-enter {
+    animation: none !important;
+  }
+}
