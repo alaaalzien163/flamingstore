@@ -6,7 +6,7 @@ import { getDictionary } from '@/i18n/dictionary';
 import { useDocumentLocale } from '@/presentation/i18n/client';
 import { AlertIcon, RefreshIcon } from './storefront-icons';
 
-type StorefrontErrorScope = 'store' | 'category' | 'subcategory';
+type StorefrontErrorScope = 'store' | 'category' | 'subcategory' | 'product';
 
 interface StorefrontRouteErrorProps {
   readonly scope: StorefrontErrorScope;
@@ -39,11 +39,17 @@ export function StorefrontRouteError({
             title: t.subcategoryTitle,
             description: t.subcategoryDescription,
           }
-        : {
-            eyebrow: t.storeEyebrow,
-            title: t.storeTitle,
-            description: t.storeDescription,
-          };
+        : scope === 'product'
+          ? {
+              eyebrow: t.productEyebrow,
+              title: t.productTitle,
+              description: t.productDescription,
+            }
+          : {
+              eyebrow: t.storeEyebrow,
+              title: t.storeTitle,
+              description: t.storeDescription,
+            };
 
   return (
     <section

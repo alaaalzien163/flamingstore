@@ -16,6 +16,8 @@ const ar = {
     subcategoryMissingTitle: 'القسم الفرعي غير موجود',
     subcategoryDescription:
       'تصفّح منتجات {subcategory} ضمن {category} في {store}.',
+    productMissingTitle: 'المنتج غير موجود',
+    productDescription: 'اكتشف {product} في {store}.',
     cartTitle: 'سلة التسوق',
     cartDescription:
       'راجع العناصر الموجودة في سلة تسوق FlamingStore قبل المتابعة إلى إتمام الطلب.',
@@ -80,6 +82,8 @@ const ar = {
   product: {
     imageAlt: '{name} — صورة المنتج',
     priceOnRequest: 'السعر عند الطلب',
+    viewDetailsAria: 'عرض تفاصيل {name}',
+    descriptionHeading: 'وصف المنتج',
     addToCartAria: 'إضافة {name} إلى السلة',
     addToCart: 'أضف إلى السلة',
     added: 'تمت إضافة {name} إلى سلة التسوق.',
@@ -234,6 +238,10 @@ const ar = {
     subcategoryTitle: 'تعذّر تحميل هذا القسم الفرعي',
     subcategoryDescription:
       'تعذّر تحميل هذا القسم الفرعي حالياً. يرجى التحقق من اتصالك والمحاولة مرة أخرى.',
+    productEyebrow: 'المنتج',
+    productTitle: 'تعذّر تحميل هذا المنتج',
+    productDescription:
+      'تعذّر تحميل هذا المنتج حالياً. يرجى التحقق من اتصالك والمحاولة مرة أخرى.',
     reference: 'المرجع:',
     retry: 'حاول مرة أخرى',
     backHome: 'العودة إلى الرئيسية',
@@ -249,6 +257,7 @@ const ar = {
     products: 'جارٍ تحميل المنتجات…',
     category: 'جارٍ تحميل القسم…',
     subcategory: 'جارٍ تحميل القسم الفرعي…',
+    product: 'جارٍ تحميل المنتج…',
   },
 } as const;
 
@@ -269,6 +278,8 @@ const en = {
     subcategoryMissingTitle: 'Subcategory not found',
     subcategoryDescription:
       'Browse {subcategory} products inside {category} at {store}.',
+    productMissingTitle: 'Product not found',
+    productDescription: 'Discover {product} at {store}.',
     cartTitle: 'Shopping cart',
     cartDescription:
       'Review the items in your FlamingStore cart before continuing to checkout.',
@@ -333,6 +344,8 @@ const en = {
   product: {
     imageAlt: '{name} — Product image',
     priceOnRequest: 'Price on request',
+    viewDetailsAria: 'View details for {name}',
+    descriptionHeading: 'Product description',
     addToCartAria: 'Add {name} to cart',
     addToCart: 'Add to cart',
     added: '{name} was added to your cart.',
@@ -488,6 +501,10 @@ const en = {
     subcategoryTitle: 'We could not load this subcategory',
     subcategoryDescription:
       'This subcategory could not be loaded right now. Please check your connection and try again.',
+    productEyebrow: 'Product',
+    productTitle: 'We could not load this product',
+    productDescription:
+      'This product could not be loaded right now. Please check your connection and try again.',
     reference: 'Reference:',
     retry: 'Try again',
     backHome: 'Back to home',
@@ -504,6 +521,7 @@ const en = {
     products: 'Loading products…',
     category: 'Loading category…',
     subcategory: 'Loading subcategory…',
+    product: 'Loading product…',
   },
 } as const;
 

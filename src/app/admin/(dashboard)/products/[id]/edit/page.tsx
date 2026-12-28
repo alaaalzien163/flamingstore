@@ -96,6 +96,7 @@ export default async function EditProductPage({ params }: EditProductPageProps) 
           mainCategoryId,
           subcategoryId: product.subcategoryId,
           name: product.name,
+          description: product.description,
           price: product.price,
           sortOrder: product.sortOrder,
           isActive: product.isActive,

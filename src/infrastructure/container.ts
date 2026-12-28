@@ -16,6 +16,7 @@ import { ListProductsUseCase } from '@/application/products/list-products';
 import { ToggleProductStatusUseCase } from '@/application/products/toggle-product-status';
 import { UpdateProductUseCase } from '@/application/products/update-product';
 import { GetActiveMainCategoryUseCase } from '@/application/storefront/get-active-main-category';
+import { GetActiveProductUseCase } from '@/application/storefront/get-active-product';
 import { GetActiveSubcategoryUseCase } from '@/application/storefront/get-active-subcategory';
 import { GetStoreProfileUseCase } from '@/application/storefront/get-store-profile';
 import { ListActiveMainCategoriesUseCase } from '@/application/storefront/list-active-main-categories';
@@ -309,6 +310,20 @@ export async function getGetActiveSubcategoryUseCase(): Promise<GetActiveSubcate
 export async function getListActiveProductsBySubcategoryUseCase(): Promise<ListActiveProductsBySubcategoryUseCase> {
   const { productRepository } = await createStorefrontContext();
   return new ListActiveProductsBySubcategoryUseCase(productRepository);
+}
+
+export async function getGetActiveProductUseCase(): Promise<GetActiveProductUseCase> {
+  const {
+    productRepository,
+    subcategoryRepository,
+    mainCategoryRepository,
+  } = await createStorefrontContext();
+
+  return new GetActiveProductUseCase(
+    productRepository,
+    subcategoryRepository,
+    mainCategoryRepository,
+  );
 }
 
 export async function getLoadCartProductsUseCase(): Promise<LoadCartProductsUseCase> {

@@ -25,6 +25,7 @@ export interface CreateProductInput {
   readonly mainCategoryId: string;
   readonly subcategoryId: string;
   readonly name: string;
+  readonly description: string;
   readonly price: string;
   readonly sortOrder: string;
   readonly isActive: boolean;
@@ -62,6 +63,7 @@ export class CreateProductUseCase {
         mainCategoryId: input.mainCategoryId,
         subcategoryId: input.subcategoryId,
         name: input.name,
+        description: input.description,
         price: input.price,
         sortOrder: input.sortOrder,
         image: input.image,
@@ -78,8 +80,15 @@ export class CreateProductUseCase {
       };
     }
 
-    const { mainCategoryId, subcategoryId, name, price, sortOrder, image } =
-      validation.value;
+    const {
+      mainCategoryId,
+      subcategoryId,
+      name,
+      description,
+      price,
+      sortOrder,
+      image,
+    } = validation.value;
 
     if (!image) {
       return {
@@ -128,6 +137,7 @@ export class CreateProductUseCase {
       const product = await this.repository.create({
         subcategoryId,
         name,
+        description,
         price,
         imagePath,
         sortOrder,

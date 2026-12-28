@@ -27,6 +27,7 @@ export interface UpdateProductInput {
   readonly mainCategoryId: string;
   readonly subcategoryId: string;
   readonly name: string;
+  readonly description: string;
   readonly price: string;
   readonly sortOrder: string;
   readonly isActive: boolean;
@@ -77,6 +78,7 @@ export class UpdateProductUseCase {
         mainCategoryId: input.mainCategoryId,
         subcategoryId: input.subcategoryId,
         name: input.name,
+        description: input.description,
         price: input.price,
         sortOrder: input.sortOrder,
         image: input.image,
@@ -93,8 +95,15 @@ export class UpdateProductUseCase {
       };
     }
 
-    const { mainCategoryId, subcategoryId, name, price, sortOrder, image } =
-      validation.value;
+    const {
+      mainCategoryId,
+      subcategoryId,
+      name,
+      description,
+      price,
+      sortOrder,
+      image,
+    } = validation.value;
 
     let existing: Product | null;
 
@@ -152,6 +161,7 @@ export class UpdateProductUseCase {
       updated = await this.repository.update(id, {
         subcategoryId,
         name,
+        description,
         price,
         sortOrder,
         isActive: input.isActive,

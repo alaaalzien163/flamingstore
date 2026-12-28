@@ -48,6 +48,7 @@ export interface EditableProduct {
   readonly mainCategoryId: string;
   readonly subcategoryId: string;
   readonly name: string;
+  readonly description: string | null;
   readonly price: string | null;
   readonly sortOrder: number;
   readonly isActive: boolean;
@@ -83,6 +84,7 @@ export function ProductForm({
     product?.subcategoryId ?? '',
   );
   const [name, setName] = useState(product?.name ?? '');
+  const [description, setDescription] = useState(product?.description ?? '');
   const [price, setPrice] = useState(product?.price ?? '');
   const [sortOrder, setSortOrder] = useState(
     product ? String(product.sortOrder) : '0',
@@ -426,6 +428,32 @@ export function ProductForm({
                 {nameError}
               </p>
             ) : null}
+          </div>
+
+          <div className="sm:col-span-2">
+            <label
+              htmlFor="product-description"
+              className="mb-2 block text-sm font-semibold text-admin-ink"
+            >
+              {copy.descriptionLabel}{' '}
+              <span className="font-normal text-admin-muted">
+                {common.optional}
+              </span>
+            </label>
+            <textarea
+              id="product-description"
+              name="description"
+              rows={5}
+              autoComplete="off"
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+              aria-describedby="product-description-help"
+              placeholder={copy.descriptionPlaceholder}
+              className={`${INPUT_CLASS_NAME} min-h-32 resize-y leading-7`}
+            />
+            <p id="product-description-help" className="admin-help">
+              {copy.descriptionHelp}
+            </p>
           </div>
 
           <div>

@@ -62,6 +62,7 @@ export type Database = {
       products: {
         Row: {
           created_at: string;
+          description: string | null;
           id: string;
           image_path: string | null;
           is_active: boolean;
@@ -73,6 +74,7 @@ export type Database = {
         };
         Insert: {
           created_at?: string;
+          description?: string | null;
           id?: string;
           image_path?: string | null;
           is_active?: boolean;
@@ -84,6 +86,7 @@ export type Database = {
         };
         Update: {
           created_at?: string;
+          description?: string | null;
           id?: string;
           image_path?: string | null;
           is_active?: boolean;

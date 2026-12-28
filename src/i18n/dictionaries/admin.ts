@@ -386,7 +386,7 @@ const ar = {
       createDescription:
         'أضف منتج معدات صيد تحت قسم فرعي لتنمية كتالوج FlamingStore.',
       editDescription:
-        'حدّث موقع المنتج في الكتالوج أو الاسم أو السعر أو ترتيب العرض أو الحالة أو استبدل الصورة.',
+        'حدّث موقع المنتج في الكتالوج أو الاسم أو الوصف أو السعر أو ترتيب العرض أو الحالة أو استبدل الصورة.',
       mainCategoryLabel: 'القسم الرئيسي',
       subcategoryLabel: 'القسم الفرعي',
       selectMainCategory: 'اختر قسماً رئيسياً',
@@ -413,6 +413,10 @@ const ar = {
         'القسم الفرعي المحدد غير نشط. لن تظهر المنتجات تحته على الواجهة العامة حتى يتم تفعيل القسم الفرعي.',
       nameLabel: 'اسم المنتج',
       namePlaceholder: 'مثال: قصبة سبينينغ كربون 7 أقدام',
+      descriptionLabel: 'الوصف',
+      descriptionPlaceholder: 'أدخل وصفاً تفصيلياً للمنتج (اختياري)',
+      descriptionHelp:
+        'اختياري. اترك الوصف فارغاً لحفظه كـ NULL وعدم عرض قسم الوصف في صفحة المنتج.',
       priceLabel: 'السعر',
       pricePlaceholder: 'اتركه فارغاً أو أدخل سعراً',
       priceCurrencySuffix: 'عملة المتجر',
@@ -1006,7 +1010,7 @@ const en = {
       createDescription:
         'Add a fishing gear product under a subcategory to grow the FlamingStore catalog.',
       editDescription:
-        'Update the catalog placement, name, price, display order, status, or replace its image.',
+        'Update the catalog placement, name, description, price, display order, status, or replace its image.',
       mainCategoryLabel: 'Main category',
       subcategoryLabel: 'Subcategory',
       selectMainCategory: 'Select a main category',
@@ -1034,6 +1038,10 @@ const en = {
         'The selected subcategory is inactive. Products under it will not be visible on the public storefront until the subcategory is activated.',
       nameLabel: 'Product name',
       namePlaceholder: 'e.g. Carbon Spinning Rod 7ft',
+      descriptionLabel: 'Description',
+      descriptionPlaceholder: 'Enter a detailed product description (optional)',
+      descriptionHelp:
+        'Optional. Leave the description empty to store SQL NULL and omit the description section on the product page.',
       priceLabel: 'Price',
       pricePlaceholder: 'Leave empty or enter an amount',
       priceCurrencySuffix: 'Store currency',

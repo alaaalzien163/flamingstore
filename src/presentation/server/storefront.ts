@@ -1,5 +1,6 @@
 import { unstable_rethrow } from 'next/navigation';
 import { cache } from 'react';
+import type { ActiveProductDetails } from '@/application/storefront/get-active-product';
 import {
   normalizeStoreProfile,
   type StorefrontProfile,
@@ -9,6 +10,7 @@ import type { Product } from '@/domain/entities/product';
 import type { Subcategory } from '@/domain/entities/subcategory';
 import {
   getGetActiveMainCategoryUseCase,
+  getGetActiveProductUseCase,
   getGetActiveSubcategoryUseCase,
   getGetStoreProfileUseCase,
   getListActiveMainCategoriesUseCase,
@@ -75,6 +77,13 @@ export const getStorefrontProducts = cache(
   async (subcategoryId: string): Promise<Product[]> => {
     const useCase = await getListActiveProductsBySubcategoryUseCase();
     return useCase.execute({ subcategoryId });
+  },
+);
+
+export const getStorefrontProduct = cache(
+  async (productId: string): Promise<ActiveProductDetails | null> => {
+    const useCase = await getGetActiveProductUseCase();
+    return useCase.execute({ id: productId });
   },
 );
 

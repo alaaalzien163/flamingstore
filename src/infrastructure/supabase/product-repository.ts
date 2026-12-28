@@ -56,6 +56,7 @@ function mapProduct(row: ProductRow): Product {
     id: row.id,
     subcategoryId: row.subcategory_id,
     name: row.name,
+    description: row.description,
     price: toCanonicalPrice(row.price),
     imagePath: row.image_path,
     sortOrder: row.sort_order,
@@ -243,6 +244,7 @@ export class SupabaseProductRepository implements ProductRepository {
       .insert({
         subcategory_id: input.subcategoryId,
         name: input.name,
+        description: input.description,
         price: toDatabasePrice(input.price),
         image_path: input.imagePath,
         sort_order: input.sortOrder,
@@ -273,6 +275,10 @@ export class SupabaseProductRepository implements ProductRepository {
 
     if (changes.name !== undefined) {
       update.name = changes.name;
+    }
+
+    if (changes.description !== undefined) {
+      update.description = changes.description;
     }
 
     if (changes.price !== undefined) {

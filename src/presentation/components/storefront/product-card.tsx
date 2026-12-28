@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { formatProductPrice } from '@/application/storefront/store-profile';
 import type { Product } from '@/domain/entities/product';
 import { interpolate } from '@/i18n/format';
@@ -41,10 +42,22 @@ export function ProductCard({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-sf-background/55 via-transparent to-transparent"
         />
+        <Link
+          href={`/products/${product.id}`}
+          aria-label={interpolate(t.product.viewDetailsAria, {
+            name: product.name,
+          })}
+          className="absolute inset-0 rounded-t-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sf-accent-light"
+        />
       </div>
       <div className="flex flex-1 flex-col gap-3 px-5 py-5">
         <h3 className="break-words text-base font-semibold leading-7 tracking-tight text-sf-text-primary">
-          {product.name}
+          <Link
+            href={`/products/${product.id}`}
+            className="rounded-md transition hover:text-sf-accent-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-accent-light focus-visible:ring-offset-2 focus-visible:ring-offset-sf-surface"
+          >
+            {product.name}
+          </Link>
         </h3>
         <p
           className={`mt-auto text-lg font-bold text-sf-accent-light ${

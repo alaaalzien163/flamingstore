@@ -53,6 +53,7 @@ export interface ValidatedProductFields {
   readonly mainCategoryId: string;
   readonly subcategoryId: string;
   readonly name: string;
+  readonly description: string | null;
   readonly price: string | null;
   readonly sortOrder: number;
   readonly image: ValidatedImage | null;
@@ -144,6 +145,7 @@ export function validateProductInput(
     readonly mainCategoryId: string;
     readonly subcategoryId: string;
     readonly name: string;
+    readonly description: string;
     readonly price: string;
     readonly sortOrder: string;
     readonly image: ProductImageInput | null;
@@ -186,6 +188,10 @@ export function validateProductInput(
     });
   }
 
+  // Optional long-form text: preserve the author's line breaks and internal
+  // spacing, trim outer whitespace, and store blank input as SQL NULL.
+  const description = input.description.trim() || null;
+
   const priceResult = parseProductPrice(input.price, locale);
   let price: string | null = null;
 
@@ -221,6 +227,14 @@ export function validateProductInput(
 
   return {
     valid: true,
-    value: { mainCategoryId, subcategoryId, name, price, sortOrder, image },
+    value: {
+      mainCategoryId,
+      subcategoryId,
+      name,
+      description,
+      price,
+      sortOrder,
+      image,
+    },
   };
 }

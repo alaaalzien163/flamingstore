@@ -33,7 +33,7 @@ To create additional admins from the admin console, you may also set a server-on
 
 ### Database migrations
 
-Apply the SQL files in `supabase/migrations/` to your Supabase project. In particular, `20261228000000_make_products_price_nullable.sql` makes `products.price` nullable so products can be priced on request (SQL `NULL`).
+Apply the SQL files in `supabase/migrations/` to your Supabase project. In particular, `20261228000000_make_products_price_nullable.sql` makes `products.price` nullable so products can be priced on request (SQL `NULL`), and `20261228000001_add_product_description.sql` adds the optional nullable `products.description` text column without changing existing product rows.
 
 ### Admin authentication and multiple admins
 
