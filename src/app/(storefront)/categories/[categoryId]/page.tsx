@@ -69,7 +69,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         ]}
       />
 
-      <header className="mt-7 max-w-3xl">
+      <header className="camo-pattern camo-page-header mt-7 max-w-3xl rounded-3xl border border-brand-sand/25 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.28)] sm:p-8">
         <p className="sf-eyebrow">{copy.categories.eyebrow}</p>
         <h1 className="sf-heading-display mt-3 break-words text-3xl sm:text-4xl lg:text-5xl">
           {category.name}
@@ -92,7 +92,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </h2>
           <span
             aria-hidden="true"
-            className="h-px flex-1 bg-gradient-to-l from-sf-gold-border/60 to-transparent ltr:bg-gradient-to-r"
+            className="h-px flex-1 bg-gradient-to-l from-sf-border/60 to-transparent ltr:bg-gradient-to-r"
           />
         </div>
 

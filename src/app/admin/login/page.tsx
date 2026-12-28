@@ -55,14 +55,14 @@ export default async function AdminLoginPage({ searchParams }: AdminLoginPagePro
 
   return (
     <I18nProvider locale={locale}>
-      <main className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4 py-10 text-white sm:px-6 lg:px-8">
+      <main className="camo-pattern camo-auth relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-10 text-brand-offwhite sm:px-6 lg:px-8">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.22),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(14,116,144,0.2),transparent_50%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(196,178,139,0.16),transparent_52%),radial-gradient(ellipse_at_bottom_left,rgba(89,107,66,0.34),transparent_56%)]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.05] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:56px_56px]"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.05] [background-image:linear-gradient(to_right,#f0efe8_1px,transparent_1px),linear-gradient(to_bottom,#f0efe8_1px,transparent_1px)] [background-size:56px_56px]"
         />
 
         <div className="absolute end-4 top-4 z-10 sm:end-6 sm:top-6">
@@ -70,42 +70,44 @@ export default async function AdminLoginPage({ searchParams }: AdminLoginPagePro
         </div>
 
         <div className="w-full max-w-5xl">
-          <div className="grid overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 shadow-2xl shadow-black/40 backdrop-blur lg:grid-cols-[1.05fr_1fr]">
-            <section className="relative hidden flex-col justify-between overflow-hidden border-e border-white/10 bg-gradient-to-br from-slate-900 via-slate-900 to-orange-950/50 p-10 lg:flex xl:p-12">
+          <div className="grid overflow-hidden rounded-3xl border border-brand-sand/20 bg-brand-ink/70 shadow-2xl shadow-black/45 backdrop-blur-md lg:grid-cols-[1.05fr_1fr]">
+            <section className="camo-pattern camo-auth-panel relative hidden flex-col justify-between overflow-hidden border-e border-brand-sand/15 p-10 lg:flex xl:p-12">
               <div>
                 <div className="flex items-center gap-3">
-                  <BrandMark className="size-11" />
+                  <BrandMark className="h-12 w-28" priority />
                   <div>
-                    <p className="text-base font-semibold tracking-tight text-white">FlamingStore</p>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-orange-400/90">
+                    <p className="text-base font-semibold tracking-tight text-brand-offwhite">
+                      FlamingStore
+                    </p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-sand/85">
                       {t.admin.shell.adminConsole}
                     </p>
                   </div>
                 </div>
 
-                <h2 className="mt-16 max-w-sm text-4xl font-semibold leading-[1.12] tracking-tight text-white">
+                <h2 className="mt-16 max-w-sm text-4xl font-semibold leading-[1.12] tracking-tight text-brand-offwhite">
                   {t.admin.login.sideTitle}
                 </h2>
-                <p className="mt-5 max-w-sm text-base leading-7 text-slate-400">
+                <p className="mt-5 max-w-sm text-base leading-7 text-brand-offwhite/65">
                   {t.admin.login.sideDescription}
                 </p>
               </div>
 
-              <ul className="mt-16 space-y-4 text-sm text-slate-300">
+              <ul className="mt-16 space-y-4 text-sm text-brand-offwhite/80">
                 <li className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-orange-400/15 text-orange-300">
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-sand/15 text-brand-sand ring-1 ring-inset ring-brand-sand/20">
                     <ShieldCheckIcon className="size-3.5" />
                   </span>
                   {t.admin.login.featureAdminOnly}
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-orange-400/15 text-orange-300">
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-sand/15 text-brand-sand ring-1 ring-inset ring-brand-sand/20">
                     <ShieldCheckIcon className="size-3.5" />
                   </span>
                   {t.admin.login.featureSessions}
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-orange-400/15 text-orange-300">
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-sand/15 text-brand-sand ring-1 ring-inset ring-brand-sand/20">
                     <ShieldCheckIcon className="size-3.5" />
                   </span>
                   {t.admin.login.featureBuiltFor}
@@ -113,25 +115,27 @@ export default async function AdminLoginPage({ searchParams }: AdminLoginPagePro
               </ul>
             </section>
 
-            <section className="p-7 sm:p-10 xl:p-12">
+            <section className="bg-brand-ink/45 p-7 sm:p-10 xl:p-12">
               <div className="mb-9 flex items-center gap-3 lg:hidden">
-                <BrandMark className="size-10" />
+                <BrandMark className="h-11 w-24" priority />
                 <div>
-                  <p className="text-sm font-semibold tracking-tight text-white">FlamingStore</p>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-orange-400/90">
+                  <p className="text-sm font-semibold tracking-tight text-brand-offwhite">
+                    FlamingStore
+                  </p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-sand/85">
                     {t.admin.shell.adminConsole}
                   </p>
                 </div>
               </div>
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-400">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-sand">
                   {t.admin.login.restrictedAccess}
                 </p>
-                <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white">
+                <h1 className="mt-2 text-3xl font-semibold tracking-tight text-brand-offwhite">
                   {t.admin.login.title}
                 </h1>
-                <p className="mt-3 text-sm leading-6 text-slate-400">
+                <p className="mt-3 text-sm leading-6 text-brand-offwhite/65">
                   {t.admin.login.subtitle}
                 </p>
               </div>
@@ -139,7 +143,7 @@ export default async function AdminLoginPage({ searchParams }: AdminLoginPagePro
               {notice ? (
                 <div
                   role="status"
-                  className="mt-6 rounded-xl border border-amber-400/25 bg-amber-400/10 px-4 py-3 text-sm leading-6 text-amber-100"
+                  className="mt-6 rounded-xl border border-brand-sand/25 bg-brand-sand/10 px-4 py-3 text-sm leading-6 text-brand-offwhite/90"
                 >
                   {notice}
                 </div>
@@ -149,7 +153,7 @@ export default async function AdminLoginPage({ searchParams }: AdminLoginPagePro
                 <AdminLoginForm />
               </div>
 
-              <p className="mt-8 border-t border-white/10 pt-6 text-xs leading-5 text-slate-500">
+              <p className="mt-8 border-t border-brand-sand/15 pt-6 text-xs leading-5 text-brand-offwhite/50">
                 {t.admin.login.footnoteBefore}
                 <span dir="ltr" className="font-mono">admin_users</span>
                 {t.admin.login.footnoteAfter}
@@ -157,7 +161,7 @@ export default async function AdminLoginPage({ searchParams }: AdminLoginPagePro
             </section>
           </div>
 
-          <p className="mt-6 text-center text-xs text-slate-500">
+          <p className="mt-6 text-center text-xs text-brand-offwhite/50">
             {t.admin.login.footer}
           </p>
         </div>

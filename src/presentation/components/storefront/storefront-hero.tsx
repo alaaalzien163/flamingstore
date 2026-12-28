@@ -15,9 +15,9 @@ function HeroBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -z-20 overflow-hidden bg-[radial-gradient(circle_at_18%_22%,rgba(168,120,48,0.24),transparent_38%),radial-gradient(circle_at_82%_78%,rgba(89,67,37,0.28),transparent_46%),linear-gradient(135deg,#15120d_0%,#090807_56%,#1d1810_100%)]"
+      className="camo-pattern camo-hero pointer-events-none absolute inset-0 -z-20 overflow-hidden"
     >
-      <div className="absolute inset-0 opacity-[0.08] [background-image:linear-gradient(to_right,#e7ddc8_1px,transparent_1px),linear-gradient(to_bottom,#e7ddc8_1px,transparent_1px)] [background-size:64px_64px]" />
+      <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,#f0efe8_1px,transparent_1px),linear-gradient(to_bottom,#f0efe8_1px,transparent_1px)] [background-size:64px_64px]" />
       <StorefrontBrandMark className="absolute -bottom-10 start-[8%] size-64 rotate-[-8deg] opacity-25 blur-[0.5px] lg:size-80" />
     </div>
   );
@@ -40,34 +40,40 @@ export async function StorefrontHero() {
       className="relative isolate flex min-h-[34rem] items-center overflow-hidden bg-sf-background text-sf-text-primary lg:min-h-[38rem]"
     >
       {heroImageUrl ? (
-        <div className="absolute inset-0 -z-20">
-          <StorefrontImage
-            src={heroImageUrl}
-            alt={heroTitle}
-            sizes="100vw"
-            variant="hero"
-            eager
-            highPriority
+        <>
+          <div className="absolute inset-0 -z-20">
+            <StorefrontImage
+              src={heroImageUrl}
+              alt={heroTitle}
+              sizes="100vw"
+              variant="hero"
+              eager
+              highPriority
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            className="camo-veil pointer-events-none absolute inset-0 -z-20 opacity-[0.22]"
           />
-        </div>
+        </>
       ) : (
         <HeroBackdrop />
       )}
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[#090807]/82 md:bg-gradient-to-l md:from-[#090807]/96 md:via-[#090807]/78 md:to-[#090807]/30 md:ltr:bg-gradient-to-r"
+        className="absolute inset-0 -z-10 bg-brand-ink/80 md:bg-gradient-to-l md:from-brand-ink/95 md:via-brand-ink/70 md:to-brand-ink/25 md:ltr:bg-gradient-to-r"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-l from-transparent via-sf-gold-border/70 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-l from-transparent via-brand-sand/45 to-transparent"
       />
 
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="max-w-2xl">
           <p className="sf-eyebrow">
             <span>{profile.storeName}</span>
-            <span aria-hidden="true" className="text-sf-gold-border">
+            <span aria-hidden="true" className="text-brand-sand/70">
               •
             </span>
             <span>{copy.eyebrowTagline}</span>
@@ -88,7 +94,7 @@ export async function StorefrontHero() {
           <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
             <Link
               href="#categories"
-              className="sf-button-gold px-5 py-3 text-sm sm:px-6 sm:py-3.5"
+              className="sf-button-primary px-5 py-3 text-sm sm:px-6 sm:py-3.5"
             >
               {copy.browseCategories}
               <ArrowLeftIcon className="size-4" />
@@ -111,11 +117,11 @@ export function StorefrontHeroFallback() {
   return (
     <section
       aria-busy="true"
-      className="relative isolate flex min-h-[34rem] items-center overflow-hidden bg-sf-background text-sf-text-primary lg:min-h-[38rem]"
+      className="camo-pattern camo-hero relative isolate flex min-h-[34rem] items-center overflow-hidden text-sf-text-primary lg:min-h-[38rem]"
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_18%_22%,rgba(168,120,48,0.16),transparent_38%),linear-gradient(135deg,#15120d_0%,#090807_58%,#1d1810_100%)]"
+        className="absolute inset-0 -z-20 bg-brand-ink/30"
       />
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="max-w-2xl space-y-5">
@@ -135,11 +141,11 @@ export function StorefrontHeroFallback() {
           <div className="flex gap-3 pt-2">
             <div
               aria-hidden="true"
-              className="h-12 w-36 animate-pulse rounded-xl bg-sf-gold/35 motion-reduce:animate-none"
+              className="h-12 w-36 animate-pulse rounded-xl bg-sf-accent/35 motion-reduce:animate-none"
             />
             <div
               aria-hidden="true"
-              className="h-12 w-32 animate-pulse rounded-xl border border-sf-gold-border/50 bg-sf-surface motion-reduce:animate-none"
+              className="h-12 w-32 animate-pulse rounded-xl border border-sf-border/50 bg-sf-surface motion-reduce:animate-none"
             />
           </div>
         </div>

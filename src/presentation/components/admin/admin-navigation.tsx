@@ -58,10 +58,10 @@ function MobileNavigation({ pathname }: { readonly pathname: string }) {
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 ${
+                className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sand ${
                   active
-                    ? 'bg-orange-400 text-slate-950'
-                    : 'bg-white/[0.06] text-slate-300 hover:bg-white/[0.1] hover:text-white'
+                    ? 'bg-brand-sand text-brand-ink shadow-sm shadow-black/25'
+                    : 'bg-brand-offwhite/[0.07] text-brand-offwhite/75 hover:bg-brand-offwhite/[0.12] hover:text-brand-offwhite'
                 }`}
               >
                 <NavIcon name={item.icon} className="size-4" />
@@ -94,17 +94,17 @@ export function AdminNavigation({ variant = 'sidebar' }: AdminNavigationProps) {
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 ${
+                className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sand ${
                   active
-                    ? 'bg-white/[0.07] text-white'
-                    : 'text-slate-400 hover:bg-white/[0.04] hover:text-white'
+                    ? 'bg-brand-offwhite/[0.09] text-brand-offwhite ring-1 ring-inset ring-brand-sand/20'
+                    : 'text-brand-offwhite/65 hover:bg-brand-offwhite/[0.06] hover:text-brand-offwhite'
                 }`}
               >
                 <span
                   className={`flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
                     active
-                      ? 'bg-orange-500 text-white shadow-sm shadow-orange-950/30'
-                      : 'bg-white/[0.04] text-slate-400 group-hover:text-slate-200'
+                      ? 'bg-brand-sand text-brand-ink shadow-sm shadow-black/25'
+                      : 'bg-brand-offwhite/[0.05] text-brand-sand/60 group-hover:bg-brand-offwhite/[0.09] group-hover:text-brand-sand'
                   }`}
                 >
                   <NavIcon name={item.icon} className="size-5" />

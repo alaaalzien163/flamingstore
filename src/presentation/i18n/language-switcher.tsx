@@ -68,7 +68,7 @@ export function LanguageSwitcher({
     <div
       role="group"
       aria-label={t.common.language.switcherLabel}
-      className={`inline-flex items-center rounded-full border border-[#c9a24b]/45 bg-[#0b0a08]/95 p-0.5 shadow-[0_6px_20px_rgba(0,0,0,0.28)] ${className}`}
+      className={`inline-flex items-center rounded-full border border-brand-sand/30 bg-brand-ink/80 p-0.5 shadow-[0_6px_20px_rgba(0,0,0,0.28)] backdrop-blur ${className}`}
     >
       {LOCALES.map((item, index) => {
         const active = item === locale;
@@ -79,7 +79,7 @@ export function LanguageSwitcher({
             {index > 0 ? (
               <span
                 aria-hidden="true"
-                className="px-0.5 text-[0.68rem] font-medium text-[#c9a24b]/45"
+                className="px-0.5 text-[0.68rem] font-medium text-brand-sand/35"
               >
                 |
               </span>
@@ -95,10 +95,10 @@ export function LanguageSwitcher({
                   ? `${LOCALE_LABELS[item]} — ${t.common.language.currentLanguage}`
                   : `${t.common.language.switcherLabel}: ${LOCALE_LABELS[item]}`
               }
-              className={`rounded-full px-2.5 py-1.5 text-[0.7rem] font-semibold leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3c67a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0a08] disabled:cursor-wait sm:text-xs ${
+              className={`rounded-full px-2.5 py-1.5 text-[0.7rem] font-semibold leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sand focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink disabled:cursor-wait sm:text-xs ${
                 active
-                  ? 'bg-gradient-to-b from-[#e3c67a] to-[#b98c3e] text-[#130f09] shadow-[0_2px_8px_rgba(0,0,0,0.35)]'
-                  : 'text-[#e9ddc3] hover:bg-[#c9a24b]/15 hover:text-[#fff6df]'
+                  ? 'bg-gradient-to-b from-[#d8c8a4] to-brand-sand text-brand-ink shadow-[0_2px_8px_rgba(0,0,0,0.35)]'
+                  : 'text-brand-offwhite/75 hover:bg-brand-sand/15 hover:text-brand-offwhite'
               }`}
             >
               {isPendingTarget ? (

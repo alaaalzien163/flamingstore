@@ -24,16 +24,16 @@ const INITIAL_STATE: StoreProfileFormState = { status: 'idle' };
 const ACCEPTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 const INPUT_CLASS_NAME =
-  'block w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 aria-invalid:border-red-500';
-const LABEL_CLASS_NAME = 'mb-2 block text-sm font-semibold text-slate-900';
-const FIELD_ERROR_CLASS_NAME = 'mt-2 text-sm text-red-600';
-const HELP_CLASS_NAME = 'mt-2 text-xs leading-5 text-slate-500';
+  'admin-field';
+const LABEL_CLASS_NAME = 'admin-label';
+const FIELD_ERROR_CLASS_NAME = 'admin-error';
+const HELP_CLASS_NAME = 'admin-help';
 const SECTION_CLASS_NAME =
-  'rounded-2xl border border-stone-200 bg-white p-5 shadow-sm shadow-stone-200/60 sm:p-7';
+  'admin-card p-5 sm:p-7';
 const LINK_BUTTON_CLASS_NAME =
-  'font-semibold text-orange-700 underline underline-offset-2 hover:text-orange-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60';
+  'font-semibold text-brand-olive underline underline-offset-2 hover:text-brand-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60';
 const FILE_INPUT_CLASS_NAME =
-  'block w-full cursor-pointer rounded-xl border border-stone-300 bg-white text-sm text-slate-600 shadow-sm outline-none file:me-4 file:cursor-pointer file:border-0 file:border-e file:border-solid file:border-stone-200 file:bg-stone-50 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-slate-800 hover:file:bg-stone-100 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 aria-invalid:border-red-500 disabled:cursor-not-allowed disabled:opacity-60';
+  'admin-file-field';
 
 export interface EditableStoreProfile {
   readonly storeName: string;
@@ -191,7 +191,7 @@ function StoreImageField({
       <div className="grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-start">
         <div className="min-w-0">
           <div
-            className={`relative flex items-center justify-center overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 ${previewFrameClassName}`}
+            className={`relative flex items-center justify-center overflow-hidden rounded-2xl border border-admin-border-soft bg-admin-surface-soft ${previewFrameClassName}`}
           >
             {showNewPreview && picker.previewUrl ? (
               // Local blob preview; next/image cannot optimize object URLs.
@@ -210,7 +210,7 @@ function StoreImageField({
                 className={`h-full w-full ${previewImageClassName}`}
               />
             ) : (
-              <div className="flex flex-col items-center gap-2 px-4 text-center text-slate-400">
+              <div className="flex flex-col items-center gap-2 px-4 text-center text-admin-subtle">
                 <ImageIcon className="size-8" />
                 <span className="text-xs font-medium">
                   {interpolate(copy.emptyImage, { label: imageLabel })}
@@ -219,10 +219,10 @@ function StoreImageField({
             )}
           </div>
 
-          <div className="mt-3 flex flex-wrap items-start justify-between gap-2 text-xs leading-5 text-slate-500">
+          <div className="mt-3 flex flex-wrap items-start justify-between gap-2 text-xs leading-5 text-admin-muted">
             {showNewPreview && picker.selectedFileName ? (
               <>
-                <span className="font-medium text-slate-700">
+                <span className="font-medium text-[#374331]">
                   {copy.newPreview}{' '}
                   <span className="break-all font-normal">
                     {picker.selectedFileName}
@@ -274,7 +274,7 @@ function StoreImageField({
         <div className="min-w-0">
           <label htmlFor={id} className={LABEL_CLASS_NAME}>
             {label}{' '}
-            <span className="font-normal text-slate-500">{common.optional}</span>
+            <span className="font-normal text-admin-muted">{common.optional}</span>
           </label>
           <input
             key={picker.inputKey}
@@ -369,25 +369,25 @@ export function StoreProfileForm({
       {state.status === 'error' && state.message ? (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-800"
+          className="admin-notice admin-notice-error"
         >
-          <AlertIcon className="mt-0.5 size-5 shrink-0 text-red-600" />
+          <AlertIcon className="mt-0.5 size-5 shrink-0 text-[#a13326]" />
           <p>{state.message}</p>
         </div>
       ) : null}
 
       <section aria-labelledby="store-identity-heading" className={SECTION_CLASS_NAME}>
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-olive">
             {copy.identityEyebrow}
           </p>
           <h2
             id="store-identity-heading"
-            className="mt-2 text-lg font-semibold tracking-tight text-slate-950"
+            className="mt-2 text-lg font-semibold tracking-tight text-admin-ink"
           >
             {copy.identityHeading}
           </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
+          <p className="mt-2 text-sm leading-6 text-admin-muted">
             {copy.identityDescription}
           </p>
         </div>
@@ -395,7 +395,7 @@ export function StoreProfileForm({
         <div className="mt-7 grid gap-6">
           <div>
             <label htmlFor="store-name" className={LABEL_CLASS_NAME}>
-              {copy.storeNameLabel} <span className="text-orange-600">*</span>
+              {copy.storeNameLabel} <span className="text-brand-olive">*</span>
             </label>
             <input
               id="store-name"
@@ -442,16 +442,16 @@ export function StoreProfileForm({
 
       <section aria-labelledby="store-hero-heading" className={SECTION_CLASS_NAME}>
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-olive">
             {copy.heroEyebrow}
           </p>
           <h2
             id="store-hero-heading"
-            className="mt-2 text-lg font-semibold tracking-tight text-slate-950"
+            className="mt-2 text-lg font-semibold tracking-tight text-admin-ink"
           >
             {copy.heroHeading}
           </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
+          <p className="mt-2 text-sm leading-6 text-admin-muted">
             {copy.heroDescription}
           </p>
         </div>
@@ -460,7 +460,7 @@ export function StoreProfileForm({
           <div>
             <label htmlFor="store-hero-title" className={LABEL_CLASS_NAME}>
               {copy.heroTitleLabel}{' '}
-              <span className="font-normal text-slate-500">{common.optional}</span>
+              <span className="font-normal text-admin-muted">{common.optional}</span>
             </label>
             <input
               id="store-hero-title"
@@ -492,7 +492,7 @@ export function StoreProfileForm({
           <div>
             <label htmlFor="store-hero-description" className={LABEL_CLASS_NAME}>
               {copy.heroDescriptionLabel}{' '}
-              <span className="font-normal text-slate-500">{common.optional}</span>
+              <span className="font-normal text-admin-muted">{common.optional}</span>
             </label>
             <textarea
               id="store-hero-description"
@@ -544,16 +544,16 @@ export function StoreProfileForm({
 
       <section aria-labelledby="store-contact-heading" className={SECTION_CLASS_NAME}>
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-olive">
             {copy.contactEyebrow}
           </p>
           <h2
             id="store-contact-heading"
-            className="mt-2 text-lg font-semibold tracking-tight text-slate-950"
+            className="mt-2 text-lg font-semibold tracking-tight text-admin-ink"
           >
             {copy.contactHeading}
           </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
+          <p className="mt-2 text-sm leading-6 text-admin-muted">
             {copy.contactDescription}
           </p>
         </div>
@@ -582,7 +582,7 @@ export function StoreProfileForm({
               placeholder={copy.whatsappPlaceholder}
               className={`${INPUT_CLASS_NAME} text-start`}
             />
-            <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50/70 px-4 py-3 text-xs leading-5 text-orange-950">
+            <div className="admin-notice admin-notice-warning mt-3 flex-col gap-0 text-xs">
               <p className="font-semibold">{copy.whatsappNoticeTitle}</p>
               <p className="mt-1">{copy.whatsappNoticeBody}</p>
             </div>
@@ -599,7 +599,7 @@ export function StoreProfileForm({
           <div>
             <label htmlFor="store-instagram" className={LABEL_CLASS_NAME}>
               {copy.instagramLabel}{' '}
-              <span className="font-normal text-slate-500">{common.optional}</span>
+              <span className="font-normal text-admin-muted">{common.optional}</span>
             </label>
             <input
               id="store-instagram"
@@ -632,7 +632,7 @@ export function StoreProfileForm({
           <div>
             <label htmlFor="store-facebook" className={LABEL_CLASS_NAME}>
               {copy.facebookLabel}{' '}
-              <span className="font-normal text-slate-500">{common.optional}</span>
+              <span className="font-normal text-admin-muted">{common.optional}</span>
             </label>
             <input
               id="store-facebook"
@@ -666,23 +666,23 @@ export function StoreProfileForm({
 
       <section aria-labelledby="store-currency-heading" className={SECTION_CLASS_NAME}>
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-olive">
             {copy.currencyEyebrow}
           </p>
           <h2
             id="store-currency-heading"
-            className="mt-2 text-lg font-semibold tracking-tight text-slate-950"
+            className="mt-2 text-lg font-semibold tracking-tight text-admin-ink"
           >
             {copy.currencyHeading}
           </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
+          <p className="mt-2 text-sm leading-6 text-admin-muted">
             {copy.currencyDescription}
           </p>
         </div>
 
         <div className="mt-7 max-w-md">
           <label htmlFor="store-currency" className={LABEL_CLASS_NAME}>
-            {copy.currencyLabel} <span className="text-orange-600">*</span>
+            {copy.currencyLabel} <span className="text-brand-olive">*</span>
           </label>
           <select
             id="store-currency"
@@ -716,17 +716,17 @@ export function StoreProfileForm({
       </section>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs leading-5 text-slate-500">{copy.footerNote}</p>
+        <p className="text-xs leading-5 text-admin-muted">{copy.footerNote}</p>
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-orange-950/15 transition hover:from-orange-400 hover:to-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+          className="admin-button-primary w-full px-5 sm:w-auto"
         >
           {pending ? (
             <>
               <span
                 aria-hidden="true"
-                className="size-4 animate-spin rounded-full border-2 border-slate-950/25 border-t-slate-950"
+                className="size-4 animate-spin rounded-full border-2 border-brand-ink/25 border-t-brand-ink"
               />
               {copy.savingButton}
             </>

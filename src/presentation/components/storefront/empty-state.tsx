@@ -7,10 +7,10 @@ interface EmptyStateProps {
 
 export function EmptyState({ title, description }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-sf-gold-border/55 bg-sf-surface/70 px-6 py-14 text-center shadow-[0_18px_45px_rgba(0,0,0,0.22)]">
+    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-sf-border/55 bg-sf-surface/70 px-6 py-14 text-center shadow-[0_18px_45px_rgba(0,0,0,0.22)]">
       <span
         aria-hidden="true"
-        className="flex size-12 items-center justify-center rounded-2xl border border-sf-gold-border/45 bg-sf-surface-accent/55 text-sf-gold-light"
+        className="flex size-12 items-center justify-center rounded-2xl border border-sf-border/45 bg-sf-surface-accent/55 text-sf-accent-light"
       >
         <ImagePlaceholderIcon className="size-5" />
       </span>

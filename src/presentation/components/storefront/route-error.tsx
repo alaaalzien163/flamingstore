@@ -72,7 +72,7 @@ export function StorefrontRouteError({
         <button
           type="button"
           onClick={reset}
-          className="sf-button-gold px-5 py-2.5 text-sm"
+          className="sf-button-primary px-5 py-2.5 text-sm"
         >
           <RefreshIcon className="size-4" />
           {t.retry}

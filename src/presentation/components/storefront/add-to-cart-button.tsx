@@ -94,7 +94,7 @@ export function AddToCartButton({
         type="button"
         onClick={handleAddToCart}
         aria-label={interpolate(t.addToCartAria, { name: productName })}
-        className="sf-button-gold w-full px-4 py-2.5 text-sm"
+        className="sf-button-primary w-full px-4 py-2.5 text-sm"
       >
         <CartIcon className="size-4" />
         {t.addToCart}

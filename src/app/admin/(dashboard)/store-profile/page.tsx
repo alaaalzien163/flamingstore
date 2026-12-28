@@ -38,7 +38,7 @@ interface StoreProfilePageProps {
 }
 
 const STOREFRONT_BUTTON_CLASS =
-  'inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2';
+  'admin-button-secondary px-4';
 
 function buildCurrencyOptions(locale: Locale): readonly StoreCurrencyOption[] {
   let displayNames: Intl.DisplayNames | null = null;
@@ -91,9 +91,9 @@ export default async function StoreProfilePage({
 
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-800"
+          className="admin-notice admin-notice-error"
         >
-          <AlertIcon className="mt-0.5 size-5 shrink-0 text-red-600" />
+          <AlertIcon className="mt-0.5 size-5 shrink-0 text-[#a13326]" />
           <div>
             <p className="font-semibold">{copy.unavailableTitle}</p>
             <p className="mt-0.5">{copy.unavailableDescription}</p>

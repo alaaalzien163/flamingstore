@@ -41,9 +41,9 @@ export function StoreProfileNotice({ notice }: StoreProfileNoticeProps) {
     return (
       <div
         role="alert"
-        className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900"
+        className="admin-notice admin-notice-warning"
       >
-        <AlertIcon className="mt-0.5 size-5 shrink-0 text-amber-600" />
+        <AlertIcon className="mt-0.5 size-5 shrink-0 text-[#8a6a3d]" />
         <p>{notice.message}</p>
       </div>
     );
@@ -52,9 +52,9 @@ export function StoreProfileNotice({ notice }: StoreProfileNoticeProps) {
   return (
     <div
       role="status"
-      className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm leading-6 text-emerald-900"
+      className="admin-notice admin-notice-success"
     >
-      <CheckCircleIcon className="mt-0.5 size-5 shrink-0 text-emerald-600" />
+      <CheckCircleIcon className="mt-0.5 size-5 shrink-0 text-brand-olive" />
       <p>{notice.message}</p>
     </div>
   );

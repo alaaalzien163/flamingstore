@@ -27,7 +27,7 @@ export function ProductCard({
   const t = getDictionary(locale).storefront;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sf-gold-border/55 bg-gradient-to-b from-sf-surface-secondary to-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition duration-300 hover:-translate-y-1 hover:border-sf-gold-light/60 hover:shadow-[0_24px_55px_rgba(0,0,0,0.4)] motion-reduce:transform-none motion-reduce:transition-none">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sf-border/55 bg-gradient-to-b from-sf-surface-secondary to-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition duration-300 hover:-translate-y-1 hover:border-sf-accent-light/60 hover:shadow-[0_24px_55px_rgba(0,0,0,0.4)] motion-reduce:transform-none motion-reduce:transition-none">
       <div className="relative aspect-square w-full overflow-hidden bg-sf-surface">
         <StorefrontImage
           src={imageUrl}
@@ -46,7 +46,7 @@ export function ProductCard({
         <h3 className="break-words text-base font-semibold leading-7 tracking-tight text-sf-text-primary">
           {product.name}
         </h3>
-        <p className="mt-auto text-lg font-bold tabular-nums text-sf-gold-light">
+        <p className="mt-auto text-lg font-bold tabular-nums text-sf-accent-light">
           <bdi dir="ltr">
             {formatProductPrice(product.price, currencyCode, locale)}
           </bdi>

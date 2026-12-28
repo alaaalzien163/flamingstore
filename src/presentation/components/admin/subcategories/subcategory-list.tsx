@@ -39,7 +39,7 @@ function SubcategoryThumbnail({
   readonly alt: string;
 }) {
   return (
-    <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
+    <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-admin-border-soft bg-admin-surface-soft">
       {imageUrl ? (
         // Admin thumbnail from the public Supabase Storage object.
         // eslint-disable-next-line @next/next/no-img-element
@@ -50,7 +50,7 @@ function SubcategoryThumbnail({
           className="size-full object-cover"
         />
       ) : (
-        <ImageIcon className="size-5 text-slate-400" />
+        <ImageIcon className="size-5 text-admin-subtle" />
       )}
     </div>
   );
@@ -67,15 +67,11 @@ function StatusBadge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${
-        isActive
-          ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
-          : 'bg-stone-100 text-slate-600 ring-stone-200'
-      }`}
+      className={`admin-badge ${isActive ? 'admin-badge-active' : 'admin-badge-inactive'}`}
     >
       <span
         aria-hidden="true"
-        className={`size-1.5 rounded-full ${isActive ? 'bg-emerald-500' : 'bg-slate-400'}`}
+        className={`size-1.5 rounded-full ${isActive ? 'bg-brand-olive' : 'bg-[#9b9f94]'}`}
       />
       {isActive ? activeLabel : inactiveLabel}
     </span>
@@ -84,7 +80,7 @@ function StatusBadge({
 
 function InactiveParentBadge({ label }: { readonly label: string }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+    <span className="admin-badge admin-badge-warning">
       <AlertIcon className="size-3" />
       {label}
     </span>
@@ -102,7 +98,7 @@ function ParentCategory({
 }) {
   return (
     <div className="min-w-0 space-y-1">
-      <p className="max-w-[13rem] break-words text-sm font-medium text-slate-700">
+      <p className="max-w-[13rem] break-words text-sm font-medium text-[#374331]">
         {name}
       </p>
       {!isActive ? <InactiveParentBadge label={inactiveLabel} /> : null}
@@ -124,60 +120,60 @@ export function SubcategoryList({ items, locale }: SubcategoryListProps) {
 
   return (
     <>
-      <div className="hidden overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm shadow-stone-200/60 2xl:block">
+      <div className="hidden overflow-hidden rounded-2xl border border-admin-border-soft bg-admin-surface shadow-sm shadow-black/5 2xl:block">
         <div className="overflow-x-auto">
-          <table className="min-w-[64rem] w-full divide-y divide-stone-200">
-            <thead className="bg-stone-50">
+          <table className="min-w-[64rem] w-full divide-y divide-admin-border-soft">
+            <thead className="bg-admin-surface-soft">
               <tr>
                 <th
                   scope="col"
-                  className="px-5 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-5 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.image}
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.subcategory}
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.mainCategory}
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.status}
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.sortOrder}
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.created}
                 </th>
                 <th
                   scope="col"
-                  className="px-5 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-5 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.actions}
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-admin-border-soft">
               {items.map((item) => (
                 <tr
                   key={item.id}
-                  className="align-top transition-colors hover:bg-stone-50/70"
+                  className="align-top transition-colors hover:bg-admin-surface-soft/70"
                 >
                   <td className="px-5 py-4">
                     <SubcategoryThumbnail
@@ -186,7 +182,7 @@ export function SubcategoryList({ items, locale }: SubcategoryListProps) {
                     />
                   </td>
                   <td className="px-4 py-4">
-                    <p className="max-w-[13rem] break-words text-sm font-semibold text-slate-950">
+                    <p className="max-w-[13rem] break-words text-sm font-semibold text-admin-ink">
                       {item.name}
                     </p>
                   </td>
@@ -204,10 +200,10 @@ export function SubcategoryList({ items, locale }: SubcategoryListProps) {
                       inactiveLabel={inactiveLabel}
                     />
                   </td>
-                  <td className="px-4 py-4 text-sm tabular-nums text-slate-600">
+                  <td className="px-4 py-4 text-sm tabular-nums text-admin-muted">
                     <bdi>{formatNumber(item.sortOrder, locale)}</bdi>
                   </td>
-                  <td className="px-4 py-4 text-sm text-slate-600">
+                  <td className="px-4 py-4 text-sm text-admin-muted">
                     <time dateTime={item.createdAt}>
                       {formatCreatedAt(item.createdAt, locale, common.unknown)}
                     </time>
@@ -230,7 +226,7 @@ export function SubcategoryList({ items, locale }: SubcategoryListProps) {
         {items.map((item) => (
           <li
             key={item.id}
-            className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm shadow-stone-200/60 sm:p-5"
+            className="rounded-2xl border border-admin-border-soft bg-admin-surface p-4 shadow-sm shadow-black/5 sm:p-5"
           >
             <div className="flex items-start gap-4">
               <SubcategoryThumbnail
@@ -239,7 +235,7 @@ export function SubcategoryList({ items, locale }: SubcategoryListProps) {
               />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h2 className="break-words text-base font-semibold text-slate-950">
+                  <h2 className="break-words text-base font-semibold text-admin-ink">
                     {item.name}
                   </h2>
                   <StatusBadge
@@ -249,9 +245,9 @@ export function SubcategoryList({ items, locale }: SubcategoryListProps) {
                   />
                 </div>
 
-                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-admin-muted">
                   <span className="font-medium">{copy.mainCategoryLabel}</span>
-                  <span className="break-words font-semibold text-slate-700">
+                  <span className="break-words font-semibold text-[#374331]">
                     {item.mainCategoryName}
                   </span>
                   {!item.mainCategoryIsActive ? (
@@ -259,16 +255,16 @@ export function SubcategoryList({ items, locale }: SubcategoryListProps) {
                   ) : null}
                 </div>
 
-                <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
+                <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs text-admin-muted">
                   <div className="flex items-center gap-1.5">
-                    <dt className="font-medium text-slate-500">{copy.sortOrder}</dt>
-                    <dd className="font-semibold tabular-nums text-slate-700">
+                    <dt className="font-medium text-admin-muted">{copy.sortOrder}</dt>
+                    <dd className="font-semibold tabular-nums text-[#374331]">
                       <bdi>{formatNumber(item.sortOrder, locale)}</bdi>
                     </dd>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <dt className="font-medium text-slate-500">{copy.created}</dt>
-                    <dd className="text-slate-700">
+                    <dt className="font-medium text-admin-muted">{copy.created}</dt>
+                    <dd className="text-[#374331]">
                       <time dateTime={item.createdAt}>
                         {formatCreatedAt(item.createdAt, locale, common.unknown)}
                       </time>
@@ -277,7 +273,7 @@ export function SubcategoryList({ items, locale }: SubcategoryListProps) {
                 </dl>
               </div>
             </div>
-            <div className="mt-4 border-t border-stone-100 pt-4">
+            <div className="mt-4 border-t border-admin-border-soft pt-4">
               <SubcategoryRowActions
                 subcategoryId={item.id}
                 subcategoryName={item.name}

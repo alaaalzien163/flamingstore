@@ -42,7 +42,7 @@ function ProductThumbnail({
   readonly alt: string;
 }) {
   return (
-    <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
+    <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-admin-border-soft bg-admin-surface-soft">
       {imageUrl ? (
         // Admin thumbnail from the public Supabase Storage object.
         // eslint-disable-next-line @next/next/no-img-element
@@ -53,7 +53,7 @@ function ProductThumbnail({
           className="size-full object-cover"
         />
       ) : (
-        <ImageIcon className="size-5 text-slate-400" />
+        <ImageIcon className="size-5 text-admin-subtle" />
       )}
     </div>
   );
@@ -70,15 +70,11 @@ function StatusBadge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${
-        isActive
-          ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
-          : 'bg-stone-100 text-slate-600 ring-stone-200'
-      }`}
+      className={`admin-badge ${isActive ? 'admin-badge-active' : 'admin-badge-inactive'}`}
     >
       <span
         aria-hidden="true"
-        className={`size-1.5 rounded-full ${isActive ? 'bg-emerald-500' : 'bg-slate-400'}`}
+        className={`size-1.5 rounded-full ${isActive ? 'bg-brand-olive' : 'bg-[#9b9f94]'}`}
       />
       {isActive ? activeLabel : inactiveLabel}
     </span>
@@ -87,7 +83,7 @@ function StatusBadge({
 
 function InactiveBadge({ label }: { readonly label: string }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">
+    <span className="admin-badge admin-badge-warning">
       <AlertIcon className="size-3" />
       {label}
     </span>
@@ -114,66 +110,66 @@ export function ProductList({ items, locale, currencyCode }: ProductListProps) {
 
   return (
     <>
-      <div className="hidden overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm shadow-stone-200/60 2xl:block">
+      <div className="hidden overflow-hidden rounded-2xl border border-admin-border-soft bg-admin-surface shadow-sm shadow-black/5 2xl:block">
         <div className="overflow-x-auto">
-          <table className="min-w-[64rem] w-full divide-y divide-stone-200">
-            <thead className="bg-stone-50">
+          <table className="min-w-[64rem] w-full divide-y divide-admin-border-soft">
+            <thead className="bg-admin-surface-soft">
               <tr>
                 <th
                   scope="col"
-                  className="px-5 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-5 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.image}
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.product}
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.price}
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.category}
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.status}
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.sortOrder}
                 </th>
                 <th
                   scope="col"
-                  className="px-5 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-5 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.created}
                 </th>
                 <th
                   scope="col"
-                  className="px-5 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-5 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.actions}
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-admin-border-soft">
               {items.map((item) => (
                 <tr
                   key={item.id}
-                  className="align-top transition-colors hover:bg-stone-50/70"
+                  className="align-top transition-colors hover:bg-admin-surface-soft/70"
                 >
                   <td className="px-5 py-4">
                     <ProductThumbnail
@@ -182,24 +178,24 @@ export function ProductList({ items, locale, currencyCode }: ProductListProps) {
                     />
                   </td>
                   <td className="px-4 py-4">
-                    <p className="max-w-[12rem] break-words text-sm font-semibold text-slate-950">
+                    <p className="max-w-[12rem] break-words text-sm font-semibold text-admin-ink">
                       {item.name}
                     </p>
                   </td>
                   <td className="px-4 py-4">
-                    <p className="whitespace-nowrap text-sm font-semibold tabular-nums text-slate-800">
+                    <p className="whitespace-nowrap text-sm font-semibold tabular-nums text-admin-ink">
                       <bdi dir="ltr">{formatPrice(item.price)}</bdi>
                     </p>
-                    <p className="mt-0.5 text-[11px] text-slate-400">
+                    <p className="mt-0.5 text-[11px] text-admin-subtle">
                       {storeCurrencyLabel}
                     </p>
                   </td>
                   <td className="px-4 py-4">
                     <div className="min-w-0 space-y-1">
-                      <p className="max-w-[12rem] break-words text-sm font-medium text-slate-800">
+                      <p className="max-w-[12rem] break-words text-sm font-medium text-admin-ink">
                         {item.subcategoryName}
                       </p>
-                      <p className="max-w-[12rem] break-words text-xs text-slate-500">
+                      <p className="max-w-[12rem] break-words text-xs text-admin-muted">
                         {interpolate(copy.inCategory, { name: item.mainCategoryName })}
                       </p>
                       {!item.mainCategoryIsActive || !item.subcategoryIsActive ? (
@@ -221,10 +217,10 @@ export function ProductList({ items, locale, currencyCode }: ProductListProps) {
                       inactiveLabel={inactiveLabel}
                     />
                   </td>
-                  <td className="px-4 py-4 text-sm tabular-nums text-slate-600">
+                  <td className="px-4 py-4 text-sm tabular-nums text-admin-muted">
                     <bdi>{formatNumber(item.sortOrder, locale)}</bdi>
                   </td>
-                  <td className="px-4 py-4 text-sm text-slate-600">
+                  <td className="px-4 py-4 text-sm text-admin-muted">
                     <time dateTime={item.createdAt}>
                       {formatCreatedAt(item.createdAt, locale, common.unknown)}
                     </time>
@@ -247,7 +243,7 @@ export function ProductList({ items, locale, currencyCode }: ProductListProps) {
         {items.map((item) => (
           <li
             key={item.id}
-            className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm shadow-stone-200/60 sm:p-5"
+            className="rounded-2xl border border-admin-border-soft bg-admin-surface p-4 shadow-sm shadow-black/5 sm:p-5"
           >
             <div className="flex items-start gap-4">
               <ProductThumbnail
@@ -256,7 +252,7 @@ export function ProductList({ items, locale, currencyCode }: ProductListProps) {
               />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h2 className="break-words text-base font-semibold text-slate-950">
+                  <h2 className="break-words text-base font-semibold text-admin-ink">
                     {item.name}
                   </h2>
                   <StatusBadge
@@ -266,19 +262,19 @@ export function ProductList({ items, locale, currencyCode }: ProductListProps) {
                   />
                 </div>
 
-                <p className="mt-1.5 text-sm font-semibold tabular-nums text-slate-800">
+                <p className="mt-1.5 text-sm font-semibold tabular-nums text-admin-ink">
                   <bdi dir="ltr">{formatPrice(item.price)}</bdi>{' '}
-                  <span className="text-xs font-normal text-slate-500">
+                  <span className="text-xs font-normal text-admin-muted">
                     {storeCurrencyLabel}
                   </span>
                 </p>
 
-                <dl className="mt-3 grid gap-x-6 gap-y-2 text-xs text-slate-500 sm:grid-cols-2">
+                <dl className="mt-3 grid gap-x-6 gap-y-2 text-xs text-admin-muted sm:grid-cols-2">
                   <div className="min-w-0">
-                    <dt className="font-medium text-slate-500">
+                    <dt className="font-medium text-admin-muted">
                       {copy.mainCategoryLabel}
                     </dt>
-                    <dd className="mt-0.5 flex flex-wrap items-center gap-1.5 break-words font-semibold text-slate-700">
+                    <dd className="mt-0.5 flex flex-wrap items-center gap-1.5 break-words font-semibold text-[#374331]">
                       <span>{item.mainCategoryName}</span>
                       {!item.mainCategoryIsActive ? (
                         <InactiveBadge label={copy.inactiveMainCategory} />
@@ -286,10 +282,10 @@ export function ProductList({ items, locale, currencyCode }: ProductListProps) {
                     </dd>
                   </div>
                   <div className="min-w-0">
-                    <dt className="font-medium text-slate-500">
+                    <dt className="font-medium text-admin-muted">
                       {copy.subcategoryLabel}
                     </dt>
-                    <dd className="mt-0.5 flex flex-wrap items-center gap-1.5 break-words font-semibold text-slate-700">
+                    <dd className="mt-0.5 flex flex-wrap items-center gap-1.5 break-words font-semibold text-[#374331]">
                       <span>{item.subcategoryName}</span>
                       {!item.subcategoryIsActive ? (
                         <InactiveBadge label={copy.inactiveSubcategory} />
@@ -297,14 +293,14 @@ export function ProductList({ items, locale, currencyCode }: ProductListProps) {
                     </dd>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <dt className="font-medium text-slate-500">{copy.sortOrder}</dt>
-                    <dd className="font-semibold tabular-nums text-slate-700">
+                    <dt className="font-medium text-admin-muted">{copy.sortOrder}</dt>
+                    <dd className="font-semibold tabular-nums text-[#374331]">
                       <bdi>{formatNumber(item.sortOrder, locale)}</bdi>
                     </dd>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <dt className="font-medium text-slate-500">{copy.created}</dt>
-                    <dd className="text-slate-700">
+                    <dt className="font-medium text-admin-muted">{copy.created}</dt>
+                    <dd className="text-[#374331]">
                       <time dateTime={item.createdAt}>
                         {formatCreatedAt(item.createdAt, locale, common.unknown)}
                       </time>
@@ -313,7 +309,7 @@ export function ProductList({ items, locale, currencyCode }: ProductListProps) {
                 </dl>
               </div>
             </div>
-            <div className="mt-4 border-t border-stone-100 pt-4">
+            <div className="mt-4 border-t border-admin-border-soft pt-4">
               <ProductRowActions
                 productId={item.id}
                 productName={item.name}

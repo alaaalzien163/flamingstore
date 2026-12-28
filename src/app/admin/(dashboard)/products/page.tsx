@@ -57,10 +57,10 @@ interface ProductsPageProps {
 }
 
 const PRIMARY_BUTTON_CLASS =
-  'inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-orange-950/15 transition hover:from-orange-400 hover:to-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2';
+  'admin-button-primary px-4';
 
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center justify-center rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2';
+  'admin-button-secondary px-4';
 
 function describeProductSort(
   sort: ProductListSort,
@@ -149,7 +149,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
       <ProductNotice notice={notice} />
 
       <section aria-label={copy.sectionAria} className="space-y-5">
-        <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm shadow-stone-200/60 sm:p-5">
+        <div className="rounded-2xl border border-admin-border-soft bg-admin-surface p-4 shadow-sm shadow-black/5 sm:p-5">
           <ProductListFilters
             key={formResetKey}
             mainCategories={mainCategoryOptions}
@@ -158,11 +158,11 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             hasActiveFilters={filtersActive}
           />
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-4">
-            <p role="status" className="text-sm text-slate-500">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-admin-border-soft pt-4">
+            <p role="status" className="text-sm text-admin-muted">
               {countLabel}
             </p>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-admin-subtle">
               {describeProductSort(query.sort, copy)}
             </p>
           </div>
@@ -175,14 +175,14 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             currencyCode={storefrontProfile.currencyCode}
           />
         ) : hasFilterCriteria ? (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-14 text-center">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-stone-100 text-slate-500">
+          <div className="admin-card border-dashed px-6 py-14 text-center">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-admin-surface-soft text-admin-muted">
               <SearchIcon className="size-5" />
             </div>
-            <h2 className="mt-4 text-lg font-semibold tracking-tight text-slate-950">
+            <h2 className="mt-4 text-lg font-semibold tracking-tight text-admin-ink">
               {copy.noFoundTitle}
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-admin-muted">
               {copy.noFoundDescription}
             </p>
             <Link href="/admin/products" className={`mt-6 ${SECONDARY_BUTTON_CLASS}`}>
@@ -190,14 +190,14 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             </Link>
           </div>
         ) : !hasMainCategories ? (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-14 text-center">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-orange-50 text-orange-600 ring-1 ring-inset ring-orange-100">
+          <div className="admin-card border-dashed px-6 py-14 text-center">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-brand-olive/10 text-brand-olive ring-1 ring-inset ring-brand-olive/15">
               <MainCategoriesIcon className="size-5" />
             </div>
-            <h2 className="mt-4 text-lg font-semibold tracking-tight text-slate-950">
+            <h2 className="mt-4 text-lg font-semibold tracking-tight text-admin-ink">
               {copy.createMainCategoryTitle}
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-admin-muted">
               {copy.createMainCategoryDescription}
             </p>
             <Link
@@ -209,14 +209,14 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             </Link>
           </div>
         ) : !hasSubcategories ? (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-14 text-center">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-orange-50 text-orange-600 ring-1 ring-inset ring-orange-100">
+          <div className="admin-card border-dashed px-6 py-14 text-center">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-brand-olive/10 text-brand-olive ring-1 ring-inset ring-brand-olive/15">
               <SubcategoriesIcon className="size-5" />
             </div>
-            <h2 className="mt-4 text-lg font-semibold tracking-tight text-slate-950">
+            <h2 className="mt-4 text-lg font-semibold tracking-tight text-admin-ink">
               {copy.createSubcategoryTitle}
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-admin-muted">
               {copy.createSubcategoryDescription}
             </p>
             <Link
@@ -228,14 +228,14 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             </Link>
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-14 text-center">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-orange-50 text-orange-600 ring-1 ring-inset ring-orange-100">
+          <div className="admin-card border-dashed px-6 py-14 text-center">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-brand-olive/10 text-brand-olive ring-1 ring-inset ring-brand-olive/15">
               <ProductsIcon className="size-5" />
             </div>
-            <h2 className="mt-4 text-lg font-semibold tracking-tight text-slate-950">
+            <h2 className="mt-4 text-lg font-semibold tracking-tight text-admin-ink">
               {copy.emptyTitle}
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-admin-muted">
               {copy.emptyDescription}
             </p>
             <Link href="/admin/products/new" className={`mt-6 ${PRIMARY_BUTTON_CLASS}`}>

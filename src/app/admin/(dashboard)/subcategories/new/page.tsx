@@ -45,7 +45,7 @@ export default async function NewSubcategoryPage() {
     <div className="space-y-8">
       <Link
         href="/admin/subcategories"
-        className="inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-slate-600 transition hover:text-orange-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+        className="inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-admin-muted transition hover:text-brand-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive focus-visible:ring-offset-2"
       >
         <ArrowLeftIcon className="size-4" />
         {copy.back}
@@ -58,19 +58,19 @@ export default async function NewSubcategoryPage() {
       />
 
       {options.length === 0 ? (
-        <section className="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-14 text-center">
-          <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-orange-50 text-orange-600 ring-1 ring-inset ring-orange-100">
+        <section className="admin-card border-dashed px-6 py-14 text-center">
+          <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-brand-olive/10 text-brand-olive ring-1 ring-inset ring-brand-olive/15">
             <MainCategoriesIcon className="size-5" />
           </div>
-          <h2 className="mt-4 text-lg font-semibold tracking-tight text-slate-950">
+          <h2 className="mt-4 text-lg font-semibold tracking-tight text-admin-ink">
             {sectionCopy.createFirstTitle}
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-admin-muted">
             {sectionCopy.createFirstDescription}
           </p>
           <Link
             href="/admin/main-categories/new"
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-orange-950/15 transition hover:from-orange-400 hover:to-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2"
+            className="admin-button-primary mt-6 px-4"
           >
             <PlusIcon className="size-4" />
             {sectionCopy.createMainCategoryButton}

@@ -47,7 +47,7 @@ function readSearchQuery(value: string | string[] | undefined): string {
 }
 
 const PRIMARY_BUTTON_CLASS =
-  'inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-orange-950/15 transition hover:from-orange-400 hover:to-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2';
+  'admin-button-primary px-4';
 
 export default async function MainCategoriesPage({
   searchParams,
@@ -99,7 +99,7 @@ export default async function MainCategoriesPage({
       <MainCategoryNotice notice={notice} />
 
       <section aria-label={copy.sectionAria} className="space-y-5">
-        <div className="flex flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm shadow-stone-200/60 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <div className="flex flex-col gap-4 rounded-2xl border border-admin-border-soft bg-admin-surface p-4 shadow-sm shadow-black/5 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <form
             method="get"
             action="/admin/main-categories"
@@ -112,7 +112,7 @@ export default async function MainCategoriesPage({
               </label>
               <SearchIcon
                 aria-hidden="true"
-                className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-admin-subtle"
               />
               <input
                 id="category-search"
@@ -121,13 +121,13 @@ export default async function MainCategoriesPage({
                 defaultValue={query}
                 maxLength={MAX_SEARCH_LENGTH}
                 placeholder={copy.searchPlaceholder}
-                className="block w-full rounded-xl border border-stone-300 bg-white py-2.5 ps-9 pe-3 text-sm text-slate-950 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"
+                className="admin-field ps-9 pe-3"
               />
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+                className="admin-button-primary px-4"
               >
                 <SearchIcon className="size-4" />
                 {copy.searchButton}
@@ -135,7 +135,7 @@ export default async function MainCategoriesPage({
               {query ? (
                 <Link
                   href="/admin/main-categories"
-                  className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-stone-100 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+                  className="rounded-xl px-3 py-2.5 text-sm font-semibold text-admin-muted transition hover:bg-admin-surface-soft hover:text-admin-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive focus-visible:ring-offset-2"
                 >
                   {copy.clear}
                 </Link>
@@ -143,7 +143,7 @@ export default async function MainCategoriesPage({
             </div>
           </form>
 
-          <p role="status" className="shrink-0 text-sm text-slate-500">
+          <p role="status" className="shrink-0 text-sm text-admin-muted">
             {countLabel}
           </p>
         </div>
@@ -151,32 +151,32 @@ export default async function MainCategoriesPage({
         {items.length > 0 ? (
           <MainCategoryList items={items} locale={locale} />
         ) : query ? (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-14 text-center">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-stone-100 text-slate-500">
+          <div className="admin-card border-dashed px-6 py-14 text-center">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-admin-surface-soft text-admin-muted">
               <SearchIcon className="size-5" />
             </div>
-            <h2 className="mt-4 text-lg font-semibold tracking-tight text-slate-950">
+            <h2 className="mt-4 text-lg font-semibold tracking-tight text-admin-ink">
               {copy.noFoundTitle}
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-admin-muted">
               {interpolate(copy.noFoundDescription, { query })}
             </p>
             <Link
               href="/admin/main-categories"
-              className="mt-6 inline-flex items-center justify-center rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+              className="admin-button-secondary mt-6 px-4"
             >
               {copy.clearSearch}
             </Link>
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-14 text-center">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-orange-50 text-orange-600 ring-1 ring-inset ring-orange-100">
+          <div className="admin-card border-dashed px-6 py-14 text-center">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-brand-olive/10 text-brand-olive ring-1 ring-inset ring-brand-olive/15">
               <ImageIcon className="size-5" />
             </div>
-            <h2 className="mt-4 text-lg font-semibold tracking-tight text-slate-950">
+            <h2 className="mt-4 text-lg font-semibold tracking-tight text-admin-ink">
               {copy.emptyTitle}
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-admin-muted">
               {copy.emptyDescription}
             </p>
             <Link href="/admin/main-categories/new" className={`mt-6 ${PRIMARY_BUTTON_CLASS}`}>

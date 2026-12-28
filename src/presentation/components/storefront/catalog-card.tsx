@@ -16,7 +16,7 @@ export function CatalogCard({ href, name, imageUrl, alt }: CatalogCardProps) {
   return (
     <Link
       href={href}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sf-gold-border/55 bg-gradient-to-b from-sf-surface-secondary to-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition duration-300 hover:-translate-y-1 hover:border-sf-gold-light/65 hover:shadow-[0_24px_55px_rgba(0,0,0,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-sf-background motion-reduce:transform-none motion-reduce:transition-none"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sf-border/55 bg-gradient-to-b from-sf-surface-secondary to-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition duration-300 hover:-translate-y-1 hover:border-sf-accent-light/65 hover:shadow-[0_24px_55px_rgba(0,0,0,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-accent-light focus-visible:ring-offset-2 focus-visible:ring-offset-sf-background motion-reduce:transform-none motion-reduce:transition-none"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-sf-surface">
         <StorefrontImage
@@ -31,12 +31,12 @@ export function CatalogCard({ href, name, imageUrl, alt }: CatalogCardProps) {
         />
       </div>
       <div className="flex flex-1 items-center justify-between gap-3 px-5 py-4">
-        <h3 className="break-words text-base font-semibold tracking-tight text-sf-text-primary transition-colors group-hover:text-sf-gold-light sm:text-lg">
+        <h3 className="break-words text-base font-semibold tracking-tight text-sf-text-primary transition-colors group-hover:text-sf-accent-light sm:text-lg">
           {name}
         </h3>
         <span
           aria-hidden="true"
-          className="h-px w-5 shrink-0 bg-sf-gold-border/80 transition-all duration-300 group-hover:w-8 group-hover:bg-sf-gold-light motion-reduce:transition-none"
+          className="h-px w-5 shrink-0 bg-sf-border/80 transition-all duration-300 group-hover:w-8 group-hover:bg-sf-accent-light motion-reduce:transition-none"
         />
       </div>
     </Link>

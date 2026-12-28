@@ -72,9 +72,9 @@ export function isSupabaseStorageImageUrl(src: string): boolean {
 
 const FALLBACK_CLASSES: Readonly<Record<StorefrontImageVariant, string>> = {
   default:
-    'bg-gradient-to-br from-sf-surface-secondary via-sf-surface to-sf-background text-sf-gold-border',
-  logo: 'bg-gradient-to-br from-sf-surface-accent via-sf-surface-secondary to-sf-background text-sf-gold-light',
-  hero: 'bg-gradient-to-br from-sf-background via-sf-surface to-sf-surface-accent text-sf-gold',
+    'bg-gradient-to-br from-sf-surface-secondary via-sf-surface to-sf-background text-sf-border',
+  logo: 'bg-gradient-to-br from-sf-surface-accent via-sf-surface-secondary to-sf-background text-sf-accent-light',
+  hero: 'bg-gradient-to-br from-sf-background via-sf-surface to-sf-surface-accent text-sf-accent',
 };
 
 /**

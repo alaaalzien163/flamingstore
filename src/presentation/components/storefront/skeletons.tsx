@@ -27,7 +27,7 @@ export function CategoryGridSkeleton({ count = 6 }: { readonly count?: number })
           <li
             key={index}
             aria-hidden="true"
-            className="overflow-hidden rounded-2xl border border-sf-gold-border/45 bg-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.22)]"
+            className="overflow-hidden rounded-2xl border border-sf-border/45 bg-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.22)]"
           >
             <div className="aspect-[4/3] w-full animate-pulse bg-sf-surface-accent/45 motion-reduce:animate-none" />
             <div className="px-5 py-4">
@@ -52,7 +52,7 @@ export function ProductGridSkeleton({ count = 6 }: { readonly count?: number }) 
           <li
             key={index}
             aria-hidden="true"
-            className="overflow-hidden rounded-2xl border border-sf-gold-border/45 bg-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.22)]"
+            className="overflow-hidden rounded-2xl border border-sf-border/45 bg-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.22)]"
           >
             <div className="aspect-square w-full animate-pulse bg-sf-surface-accent/45 motion-reduce:animate-none" />
             <div className="space-y-3 px-5 py-5">
@@ -74,7 +74,7 @@ export function BreadcrumbsSkeleton() {
   return (
     <div aria-hidden="true" className="flex items-center gap-2">
       <SkeletonPulse className="h-4 w-14" />
-      <span className="text-sf-gold-border">/</span>
+      <span className="text-sf-border">/</span>
       <SkeletonPulse className="h-4 w-28" />
     </div>
   );

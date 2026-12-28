@@ -52,50 +52,16 @@ function getFocusableElements(container: HTMLElement): HTMLElement[] {
   );
 }
 
-function SplashMountainBackdrop() {
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 1440 520"
-      preserveAspectRatio="none"
-      className="sf-splash-mountains pointer-events-none absolute inset-x-0 bottom-0 -z-20 h-[58%] w-full"
-    >
-      <defs>
-        <linearGradient id="sf-splash-mountain-far" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#594325" stopOpacity="0.52" />
-          <stop offset="55%" stopColor="#1d1810" stopOpacity="0.86" />
-          <stop offset="100%" stopColor="#090807" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="sf-splash-mountain-near" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#15120d" stopOpacity="0.92" />
-          <stop offset="100%" stopColor="#090807" stopOpacity="0.98" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M0 395 170 235 315 335 505 130 695 330 860 205 1035 360 1225 220 1440 355V520H0Z"
-        fill="url(#sf-splash-mountain-far)"
-      />
-      <path
-        d="M0 455 140 365 300 425 470 300 640 420 820 330 1000 435 1195 345 1440 450V520H0Z"
-        fill="url(#sf-splash-mountain-near)"
-      />
-    </svg>
-  );
-}
-
 interface WelcomeSplashOverlayProps {
   readonly locale: Locale;
   readonly storeName: string;
   readonly logoSrc: string;
-  readonly heroImageSrc: string | null;
 }
 
 export function WelcomeSplashOverlay({
   locale,
   storeName,
   logoSrc,
-  heroImageSrc,
 }: WelcomeSplashOverlayProps) {
   const [dismissed, setDismissed] = useState(false);
   const t = getDictionary(locale).storefront;
@@ -108,14 +74,24 @@ export function WelcomeSplashOverlay({
   // sessionStorage is browser-only state, so read it after mounting instead of
   // during render. This keeps the server and first client render identical.
   useEffect(() => {
+    let cancelled = false;
+
     try {
       if (hasDismissedSplashInStorage()) {
-        setDismissed(true);
+        queueMicrotask(() => {
+          if (!cancelled) {
+            setDismissed(true);
+          }
+        });
       }
     } catch {
       // Storage may be unavailable in private mode or with strict settings;
       // keep the splash visible for this visit.
     }
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -225,46 +201,21 @@ export function WelcomeSplashOverlay({
       aria-labelledby="welcome-splash-heading"
       aria-describedby="welcome-splash-description"
       onKeyDown={handleKeyDown}
-      className="sf-welcome-splash sf-splash-overlay fixed inset-0 z-[100] flex min-h-svh flex-col overflow-y-auto overflow-x-hidden bg-[#090807] text-sf-text-primary"
+      className="camo-pattern camo-auth sf-welcome-splash sf-splash-overlay isolate fixed inset-0 z-[100] flex min-h-svh flex-col overflow-y-auto overflow-x-hidden text-brand-offwhite"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-30 bg-[radial-gradient(circle_at_16%_18%,rgba(168,120,48,0.3),transparent_36%),radial-gradient(circle_at_84%_80%,rgba(89,67,37,0.36),transparent_44%),linear-gradient(135deg,#15120d_0%,#090807_56%,#1d1810_100%)]"
-      />
-
-      {heroImageSrc ? (
-        <div className="sf-splash-backdrop pointer-events-none absolute inset-0 -z-20 overflow-hidden">
-          <StorefrontImage
-            src={heroImageSrc}
-            alt={copy.backgroundAlt}
-            sizes="100vw"
-            variant="hero"
-            eager
-            highPriority
-            imageClassName="object-cover object-center"
-          />
-        </div>
-      ) : (
-        <SplashMountainBackdrop />
-      )}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,8,7,0.86)_0%,rgba(9,8,7,0.45)_42%,rgba(9,8,7,0.95)_100%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(196,178,139,0.16),transparent_52%),radial-gradient(ellipse_at_bottom_left,rgba(89,107,66,0.34),transparent_56%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(270deg,rgba(9,8,7,0.94)_0%,rgba(9,8,7,0.72)_44%,rgba(9,8,7,0.3)_100%)] ltr:bg-[linear-gradient(90deg,rgba(9,8,7,0.94)_0%,rgba(9,8,7,0.72)_44%,rgba(9,8,7,0.3)_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-4 -z-10 border border-[#c5964b]/15 sm:inset-6 lg:inset-8"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.05] [background-image:linear-gradient(to_right,#f0efe8_1px,transparent_1px),linear-gradient(to_bottom,#f0efe8_1px,transparent_1px)] [background-size:56px_56px]"
       />
 
       <div className="relative z-10 mx-auto flex min-h-svh w-full max-w-6xl flex-col px-5 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-10">
-        <header className="sf-splash-enter flex items-center justify-between gap-4 border-b border-[#594325]/40 pb-5 sm:pb-6">
+        <header className="sf-splash-enter flex items-center justify-between gap-4 border-b border-brand-sand/20 pb-5 sm:pb-6">
           <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-            <span className="relative h-11 w-[5.25rem] shrink-0 overflow-hidden rounded-lg border border-sf-gold-border/50 bg-[#090807]/75 shadow-[0_10px_28px_rgba(0,0,0,0.4)] sm:h-12 sm:w-[5.75rem]">
+            <span className="relative h-11 w-[5.25rem] shrink-0 overflow-hidden rounded-lg border border-brand-sand/25 bg-brand-ink/70 shadow-[0_10px_28px_rgba(0,0,0,0.4)] sm:h-12 sm:w-[5.75rem]">
               <StorefrontImage
                 src={logoSrc}
                 alt={interpolate(t.header.logoAlt, { storeName })}
@@ -309,16 +260,16 @@ export function WelcomeSplashOverlay({
                 ref={ctaRef}
                 type="button"
                 onClick={handleDismiss}
-                className="sf-button-gold min-h-14 w-full px-8 py-4 text-base sm:w-auto sm:px-10 sm:text-lg"
+                className="sf-button-primary min-h-14 w-full px-8 py-4 text-base sm:w-auto sm:px-10 sm:text-lg"
               >
                 <span>{copy.cta}</span>
                 <ArrowLeftIcon className="size-5 shrink-0" />
               </button>
             </div>
 
-            <div className="sf-splash-enter sf-splash-enter-delay-3 mt-10 max-w-xl border-t border-[#594325]/45 pt-5 sm:mt-12">
+            <div className="sf-splash-enter sf-splash-enter-delay-3 mt-10 max-w-xl border-t border-brand-sand/20 pt-5 sm:mt-12">
               <div className="flex items-start gap-3 text-xs leading-6 text-sf-text-secondary sm:text-sm">
-                <AlertIcon className="mt-1 size-4 shrink-0 text-sf-gold-light" />
+                <AlertIcon className="mt-1 size-4 shrink-0 text-sf-accent-light" />
                 <p>{copy.responsibleNotice}</p>
               </div>
             </div>

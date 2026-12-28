@@ -24,10 +24,10 @@ import {
 import { StorefrontImage } from './storefront-image';
 import { useCartProductDetails } from './use-cart-product-details';
 
-const PRIMARY_BUTTON_CLASS = 'sf-button-gold w-full px-5 py-3 text-sm';
+const PRIMARY_BUTTON_CLASS = 'sf-button-primary w-full px-5 py-3 text-sm';
 const SECONDARY_BUTTON_CLASS = 'sf-button-outline w-full px-5 py-3 text-sm';
 const ICON_BUTTON_CLASS =
-  'inline-flex size-8 items-center justify-center rounded-lg text-sf-text-primary transition-colors hover:bg-sf-surface-accent/70 hover:text-sf-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-gold-light disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-sf-text-primary';
+  'inline-flex size-8 items-center justify-center rounded-lg text-sf-text-primary transition-colors hover:bg-sf-surface-accent/70 hover:text-sf-accent-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-accent-light disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-sf-text-primary';
 const REMOVE_BUTTON_CLASS =
   'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-sf-text-secondary transition-colors hover:bg-sf-danger/10 hover:text-sf-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-danger';
 
@@ -40,7 +40,7 @@ function LoadingPanel({ label }: { readonly label: string }) {
     >
       <span
         aria-hidden="true"
-        className="size-5 animate-spin rounded-full border-2 border-sf-gold-border/60 border-t-sf-gold-light motion-reduce:animate-none"
+        className="size-5 animate-spin rounded-full border-2 border-sf-border/60 border-t-sf-accent-light motion-reduce:animate-none"
       />
       <span>{label}</span>
     </div>
@@ -101,7 +101,7 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
       <div className="sf-panel mx-auto flex max-w-lg flex-col items-center border-dashed px-6 py-14 text-center">
         <span
           aria-hidden="true"
-          className="flex size-14 items-center justify-center rounded-2xl border border-sf-gold-border/45 bg-sf-surface-accent/55 text-sf-gold-light"
+          className="flex size-14 items-center justify-center rounded-2xl border border-sf-border/45 bg-sf-surface-accent/55 text-sf-accent-light"
         >
           <CartIcon className="size-6" />
         </span>
@@ -113,7 +113,7 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
         </p>
         <Link
           href="/#categories"
-          className="sf-button-gold mt-6 px-5 py-3 text-sm"
+          className="sf-button-primary mt-6 px-5 py-3 text-sm"
         >
           {t.continueShopping}
           <ArrowLeftIcon className="size-4" />
@@ -223,10 +223,10 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
               return (
                 <li
                   key={line.productId}
-                  className="rounded-2xl border border-sf-gold-border/45 bg-sf-surface p-4 shadow-[0_16px_40px_rgba(0,0,0,0.22)] sm:p-5"
+                  className="rounded-2xl border border-sf-border/45 bg-sf-surface p-4 shadow-[0_16px_40px_rgba(0,0,0,0.22)] sm:p-5"
                 >
                   <div className="flex gap-4">
-                    <div className="relative size-20 shrink-0 overflow-hidden rounded-xl border border-sf-gold-border/40 bg-sf-surface-secondary sm:size-24">
+                    <div className="relative size-20 shrink-0 overflow-hidden rounded-xl border border-sf-border/40 bg-sf-surface-secondary sm:size-24">
                       <StorefrontImage
                         src={product.imageUrl}
                         alt={interpolate(t.productImageAlt, {
@@ -255,7 +255,7 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
                             </span>
                           </p>
                         </div>
-                        <p className="shrink-0 text-base font-semibold tabular-nums text-sf-gold-light">
+                        <p className="shrink-0 text-base font-semibold tabular-nums text-sf-accent-light">
                           <bdi dir="ltr">
                             {line.lineSubtotalCents === null
                               ? '—'
@@ -275,7 +275,7 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
                           aria-label={interpolate(t.quantityGroupAria, {
                             name: product.name,
                           })}
-                          className="inline-flex items-center rounded-xl border border-sf-gold-border/45 bg-sf-background/50 p-1"
+                          className="inline-flex items-center rounded-xl border border-sf-border/45 bg-sf-background/50 p-1"
                         >
                           <button
                             type="button"
@@ -351,7 +351,7 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
           aria-labelledby="cart-summary-heading"
           className="lg:sticky lg:top-24"
         >
-          <div className="rounded-2xl border border-sf-gold-border/55 bg-sf-surface p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] sm:p-6">
+          <div className="rounded-2xl border border-sf-border/55 bg-sf-surface p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] sm:p-6">
             <h2
               id="cart-summary-heading"
               className="text-lg font-semibold tracking-tight text-sf-text-primary"
@@ -381,11 +381,11 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
                   </dd>
                 </div>
               ) : null}
-              <div className="flex items-center justify-between gap-4 border-t border-sf-gold-border/40 pt-3">
+              <div className="flex items-center justify-between gap-4 border-t border-sf-border/40 pt-3">
                 <dt className="font-semibold text-sf-text-primary">
                   {t.subtotal}
                 </dt>
-                <dd className="text-lg font-semibold tabular-nums text-sf-gold-light">
+                <dd className="text-lg font-semibold tabular-nums text-sf-accent-light">
                   <bdi dir="ltr">
                     {summary.hasPricingError
                       ? '—'
@@ -435,7 +435,7 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
               </Link>
             </div>
 
-            <div className="mt-5 border-t border-sf-gold-border/40 pt-4">
+            <div className="mt-5 border-t border-sf-border/40 pt-4">
               {confirmingClear ? (
                 <div
                   role="group"
@@ -449,14 +449,14 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
                     <button
                       type="button"
                       onClick={handleConfirmClear}
-                      className="inline-flex items-center rounded-lg bg-sf-danger px-3 py-1.5 text-xs font-semibold text-[#130f09] transition-colors hover:bg-[#e5ab99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-danger focus-visible:ring-offset-2 focus-visible:ring-offset-sf-surface"
+                      className="inline-flex items-center rounded-lg bg-sf-danger px-3 py-1.5 text-xs font-semibold text-brand-ink transition-colors hover:bg-[#e5ab99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-danger focus-visible:ring-offset-2 focus-visible:ring-offset-sf-surface"
                     >
                       {t.clearConfirmYes}
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmingClear(false)}
-                      className="inline-flex items-center rounded-lg border border-sf-gold-border/50 bg-sf-background/40 px-3 py-1.5 text-xs font-semibold text-sf-text-primary transition-colors hover:bg-sf-surface-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-gold-light"
+                      className="inline-flex items-center rounded-lg border border-sf-border/50 bg-sf-background/40 px-3 py-1.5 text-xs font-semibold text-sf-text-primary transition-colors hover:bg-sf-surface-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-accent-light"
                     >
                       {copy.common.actions.cancel}
                     </button>
@@ -481,7 +481,7 @@ export function CartPageContent({ locale = 'ar' }: CartPageContentProps) {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-      <header className="max-w-2xl">
+      <header className="camo-pattern camo-page-header max-w-3xl rounded-3xl border border-brand-sand/25 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.28)] sm:p-8">
         <p className="sf-eyebrow">{t.eyebrow}</p>
         <h1 className="sf-heading-display mt-3 text-3xl sm:text-4xl lg:text-5xl">
           {t.title}

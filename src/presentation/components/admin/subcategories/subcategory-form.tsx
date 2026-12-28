@@ -25,7 +25,7 @@ const INITIAL_STATE: SubcategoryFormState = { status: 'idle' };
 const ACCEPTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 const INPUT_CLASS_NAME =
-  'block w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 aria-invalid:border-red-500';
+  'admin-field';
 
 export interface SubcategoryMainCategoryOption {
   readonly id: string;
@@ -178,21 +178,21 @@ export function SubcategoryForm({
       {state.status === 'error' && state.message ? (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-800"
+          className="admin-notice admin-notice-error"
         >
-          <AlertIcon className="mt-0.5 size-5 shrink-0 text-red-600" />
+          <AlertIcon className="mt-0.5 size-5 shrink-0 text-[#a13326]" />
           <p>{state.message}</p>
         </div>
       ) : null}
 
       {isEdit ? <input type="hidden" name="id" value={subcategory?.id ?? ''} /> : null}
 
-      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm shadow-stone-200/60 sm:p-7">
+      <section className="rounded-2xl border border-admin-border-soft bg-admin-surface p-5 shadow-sm shadow-black/5 sm:p-7">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-olive">
             {copy.detailsEyebrow}
           </p>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
+          <p className="mt-2 text-sm leading-6 text-admin-muted">
             {isEdit ? copy.editDescription : copy.createDescription}
           </p>
         </div>
@@ -201,9 +201,9 @@ export function SubcategoryForm({
           <div className="sm:col-span-2">
             <label
               htmlFor="subcategory-main-category"
-              className="mb-2 block text-sm font-semibold text-slate-900"
+              className="mb-2 block text-sm font-semibold text-admin-ink"
             >
-              {copy.parentLabel} <span className="text-orange-600">*</span>
+              {copy.parentLabel} <span className="text-brand-olive">*</span>
             </label>
             <select
               id="subcategory-main-category"
@@ -229,7 +229,7 @@ export function SubcategoryForm({
             </select>
             <p
               id="subcategory-parent-help"
-              className="mt-2 text-xs leading-5 text-slate-500"
+              className="admin-help"
             >
               {copy.parentHelp}
             </p>
@@ -238,15 +238,15 @@ export function SubcategoryForm({
               <div
                 id="subcategory-parent-inactive-note"
                 role="status"
-                className="mt-3 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-3 text-xs leading-5 text-amber-900"
+                className="mt-3 flex items-start gap-2.5 rounded-xl border border-[#e0d0ac] bg-[#f7f0df] px-3.5 py-3 text-xs leading-5 text-[#5f4a2e]"
               >
-                <AlertIcon className="mt-0.5 size-4 shrink-0 text-amber-600" />
+                <AlertIcon className="mt-0.5 size-4 shrink-0 text-[#8a6a3d]" />
                 <p>{copy.parentInactiveNote}</p>
               </div>
             ) : null}
 
             {mainCategoryError ? (
-              <p id="subcategory-parent-error" className="mt-2 text-sm text-red-600">
+              <p id="subcategory-parent-error" className="admin-error">
                 {mainCategoryError}
               </p>
             ) : null}
@@ -255,9 +255,9 @@ export function SubcategoryForm({
           <div className="sm:col-span-2">
             <label
               htmlFor="subcategory-name"
-              className="mb-2 block text-sm font-semibold text-slate-900"
+              className="mb-2 block text-sm font-semibold text-admin-ink"
             >
-              {copy.nameLabel} <span className="text-orange-600">*</span>
+              {copy.nameLabel} <span className="text-brand-olive">*</span>
             </label>
             <input
               id="subcategory-name"
@@ -274,7 +274,7 @@ export function SubcategoryForm({
               className={INPUT_CLASS_NAME}
             />
             {nameError ? (
-              <p id="subcategory-name-error" className="mt-2 text-sm text-red-600">
+              <p id="subcategory-name-error" className="admin-error">
                 {nameError}
               </p>
             ) : null}
@@ -283,7 +283,7 @@ export function SubcategoryForm({
           <div>
             <label
               htmlFor="subcategory-sort-order"
-              className="mb-2 block text-sm font-semibold text-slate-900"
+              className="mb-2 block text-sm font-semibold text-admin-ink"
             >
               {common.sortOrder}
             </label>
@@ -305,14 +305,14 @@ export function SubcategoryForm({
             />
             <p
               id="subcategory-sort-order-help"
-              className="mt-2 text-xs leading-5 text-slate-500"
+              className="admin-help"
             >
               {common.sortOrderHelp}
             </p>
             {sortOrderError ? (
               <p
                 id="subcategory-sort-order-error"
-                className="mt-2 text-sm text-red-600"
+                className="admin-error"
               >
                 {sortOrderError}
               </p>
@@ -320,12 +320,12 @@ export function SubcategoryForm({
           </div>
 
           <div>
-            <span className="mb-2 block text-sm font-semibold text-slate-900">
+            <span className="mb-2 block text-sm font-semibold text-admin-ink">
               {common.status}
             </span>
             <label
               htmlFor="subcategory-active"
-              className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-3"
+              className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-admin-border-soft bg-admin-surface-soft px-3.5 py-3"
             >
               <input
                 id="subcategory-active"
@@ -334,13 +334,13 @@ export function SubcategoryForm({
                 value="true"
                 checked={isActive}
                 onChange={(event) => setIsActive(event.target.checked)}
-                className="mt-0.5 size-4 shrink-0 rounded border-stone-300 accent-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+                className="mt-0.5 size-4 shrink-0 rounded border-admin-border accent-brand-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive focus-visible:ring-offset-2"
               />
               <span>
-                <span className="block text-sm font-medium text-slate-900">
+                <span className="block text-sm font-medium text-admin-ink">
                   {isActive ? common.active : common.inactive}
                 </span>
-                <span className="mt-0.5 block text-xs leading-5 text-slate-500">
+                <span className="mt-0.5 block text-xs leading-5 text-admin-muted">
                   {copy.statusHelp}
                 </span>
               </span>
@@ -349,22 +349,22 @@ export function SubcategoryForm({
         </div>
       </section>
 
-      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm shadow-stone-200/60 sm:p-7">
+      <section className="rounded-2xl border border-admin-border-soft bg-admin-surface p-5 shadow-sm shadow-black/5 sm:p-7">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-olive">
             {copy.imageEyebrow}
           </p>
-          <h2 className="mt-2 text-lg font-semibold tracking-tight text-slate-950">
+          <h2 className="mt-2 text-lg font-semibold tracking-tight text-admin-ink">
             {isEdit ? copy.imageEditTitle : copy.imageCreateTitle}
           </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
+          <p className="mt-2 text-sm leading-6 text-admin-muted">
             {copy.imageDescription}
           </p>
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-start">
           <div>
-            <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
+            <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-2xl border border-admin-border-soft bg-admin-surface-soft">
               {hasNewImage && previewUrl ? (
                 // Local blob preview; next/image cannot optimize object URLs.
                 // eslint-disable-next-line @next/next/no-img-element
@@ -384,7 +384,7 @@ export function SubcategoryForm({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex flex-col items-center gap-2 px-4 text-center text-slate-400">
+                <div className="flex flex-col items-center gap-2 px-4 text-center text-admin-subtle">
                   <ImageIcon className="size-8" />
                   <span className="text-xs font-medium">
                     {isEdit ? copy.noImageStored : copy.noImageSelected}
@@ -393,17 +393,17 @@ export function SubcategoryForm({
               )}
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-admin-muted">
               {hasNewImage && selectedFileName ? (
                 <>
-                  <span className="font-medium text-slate-700">
+                  <span className="font-medium text-[#374331]">
                     {common.newImagePreview}{' '}
                     <span className="font-normal">{selectedFileName}</span>
                   </span>
                   <button
                     type="button"
                     onClick={clearSelectedImage}
-                    className="font-semibold text-orange-700 underline underline-offset-2 hover:text-orange-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+                    className="font-semibold text-brand-olive underline underline-offset-2 hover:text-brand-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive focus-visible:ring-offset-2"
                   >
                     {isEdit && existingImageUrl
                       ? common.keepCurrentImage
@@ -421,13 +421,13 @@ export function SubcategoryForm({
           <div>
             <label
               htmlFor="subcategory-image"
-              className="mb-2 block text-sm font-semibold text-slate-900"
+              className="mb-2 block text-sm font-semibold text-admin-ink"
             >
               {copy.imageLabel}{' '}
               {isEdit ? (
-                <span className="font-normal text-slate-500">{common.optional}</span>
+                <span className="font-normal text-admin-muted">{common.optional}</span>
               ) : (
-                <span className="text-orange-600">*</span>
+                <span className="text-brand-olive">*</span>
               )}
             </label>
             <input
@@ -439,17 +439,17 @@ export function SubcategoryForm({
               onChange={handleFileChange}
               aria-invalid={imageError ? true : undefined}
               aria-describedby={imageDescribedBy}
-              className="block w-full cursor-pointer rounded-xl border border-stone-300 bg-white text-sm text-slate-600 shadow-sm outline-none file:me-4 file:cursor-pointer file:border-0 file:border-e file:border-solid file:border-stone-200 file:bg-stone-50 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-slate-800 hover:file:bg-stone-100 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 aria-invalid:border-red-500"
+              className="admin-file-field"
             />
             <p
               id="subcategory-image-help"
-              className="mt-2 text-xs leading-5 text-slate-500"
+              className="admin-help"
             >
               {common.imageHelp}{' '}
               {isEdit ? common.imageHelpEdit : common.imageHelpCreate}
             </p>
             {imageError ? (
-              <p id="subcategory-image-error" className="mt-2 text-sm text-red-600">
+              <p id="subcategory-image-error" className="admin-error">
                 {imageError}
               </p>
             ) : null}
@@ -460,20 +460,20 @@ export function SubcategoryForm({
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
         <Link
           href={cancelHref}
-          className="inline-flex items-center justify-center rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+          className="admin-button-secondary px-4"
         >
           {common.cancel}
         </Link>
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-orange-950/15 transition hover:from-orange-400 hover:to-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+          className="admin-button-primary px-5"
         >
           {pending ? (
             <>
               <span
                 aria-hidden="true"
-                className="size-4 animate-spin rounded-full border-2 border-slate-950/25 border-t-slate-950"
+                className="size-4 animate-spin rounded-full border-2 border-brand-ink/25 border-t-brand-ink"
               />
               {isEdit ? common.savingChanges : copy.creatingButton}
             </>

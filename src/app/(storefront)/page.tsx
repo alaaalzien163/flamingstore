@@ -36,7 +36,6 @@ export default async function HomePage() {
   const copy = t.storefront.home;
   const splashLogoSrc =
     resolveStorefrontImageUrl(profile.logoPath) ?? DEFAULT_PUBLIC_LOGO_URL;
-  const splashHeroImageSrc = resolveStorefrontImageUrl(profile.heroImagePath);
 
   return (
     <>
@@ -44,7 +43,6 @@ export default async function HomePage() {
         locale={locale}
         storeName={profile.storeName}
         logoSrc={splashLogoSrc}
-        heroImageSrc={splashHeroImageSrc}
       />
 
       <Suspense fallback={<StorefrontHeroFallback />}>
@@ -54,16 +52,16 @@ export default async function HomePage() {
       <section
         id="categories"
         aria-labelledby="categories-heading"
-        className="relative isolate scroll-mt-24 overflow-hidden border-t border-sf-gold-border/20 bg-sf-background"
+        className="camo-pattern camo-section relative isolate scroll-mt-24 overflow-hidden border-t border-brand-sand/15"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-20 bg-sf-background bg-cover bg-center"
+          className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center opacity-[0.14] mix-blend-luminosity"
           style={{ backgroundImage: "url('/shop.jfif')" }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(9,8,7,0.92)_0%,rgba(9,8,7,0.76)_36%,rgba(9,8,7,0.88)_100%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,22,18,0.7)_0%,rgba(18,22,18,0.3)_36%,rgba(18,22,18,0.78)_100%)]"
         />
 
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">

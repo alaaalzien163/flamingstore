@@ -31,7 +31,7 @@ export function Breadcrumbs({ items, locale = 'ar' }: BreadcrumbsProps) {
               className="flex min-w-0 items-center gap-1.5"
             >
               {index > 0 ? (
-                <ChevronLeftIcon className="size-3.5 shrink-0 text-sf-gold-border" />
+                <ChevronLeftIcon className="size-3.5 shrink-0 text-sf-border" />
               ) : null}
               {isLast || !item.href ? (
                 <span
@@ -43,7 +43,7 @@ export function Breadcrumbs({ items, locale = 'ar' }: BreadcrumbsProps) {
               ) : (
                 <Link
                   href={item.href}
-                  className="rounded-md transition-colors hover:text-sf-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-sf-background"
+                  className="rounded-md transition-colors hover:text-sf-accent-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-accent-light focus-visible:ring-offset-2 focus-visible:ring-offset-sf-background"
                 >
                   {item.label}
                 </Link>

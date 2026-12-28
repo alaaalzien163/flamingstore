@@ -8,8 +8,7 @@ import { AlertIcon, ArrowRightIcon } from './icons';
 
 const INITIAL_STATE: LoginFormState = { status: 'idle' };
 
-const INPUT_CLASS_NAME =
-  'block w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/25 aria-invalid:border-red-400';
+const INPUT_CLASS_NAME = 'admin-login-field';
 
 export function AdminLoginForm() {
   const { t } = useI18n();
@@ -28,15 +27,15 @@ export function AdminLoginForm() {
       {state.status === 'error' && state.message ? (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-100"
+          className="flex items-start gap-3 rounded-xl border border-[#d7917b]/35 bg-[#a13326]/20 px-4 py-3 text-sm leading-6 text-[#f3d5cf]"
         >
-          <AlertIcon className="mt-0.5 size-5 shrink-0 text-red-300" />
+          <AlertIcon className="mt-0.5 size-5 shrink-0 text-[#e2a091]" />
           <p>{state.message}</p>
         </div>
       ) : null}
 
       <div>
-        <label htmlFor="admin-email" className="mb-2 block text-sm font-medium text-slate-200">
+        <label htmlFor="admin-email" className="mb-2 block text-sm font-medium text-brand-offwhite/85">
           {copy.emailLabel}
         </label>
         <input
@@ -56,7 +55,7 @@ export function AdminLoginForm() {
           className={`${INPUT_CLASS_NAME} text-start`}
         />
         {emailError ? (
-          <p id="admin-email-error" className="mt-2 text-sm text-red-300">
+          <p id="admin-email-error" className="mt-2 text-sm text-[#e2a091]">
             {emailError}
           </p>
         ) : null}
@@ -65,7 +64,7 @@ export function AdminLoginForm() {
       <div>
         <label
           htmlFor="admin-password"
-          className="mb-2 block text-sm font-medium text-slate-200"
+          className="mb-2 block text-sm font-medium text-brand-offwhite/85"
         >
           {copy.passwordLabel}
         </label>
@@ -88,13 +87,13 @@ export function AdminLoginForm() {
             onClick={() => setShowPassword((visible) => !visible)}
             aria-label={showPassword ? copy.hidePassword : copy.showPassword}
             aria-pressed={showPassword}
-            className="absolute inset-y-0 end-0 rounded-e-xl px-4 text-xs font-semibold uppercase tracking-wide text-slate-400 transition hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-400"
+            className="absolute inset-y-0 end-0 rounded-e-xl px-4 text-xs font-semibold uppercase tracking-wide text-brand-sand/65 transition hover:text-brand-offwhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-sand"
           >
             {showPassword ? copy.hide : copy.show}
           </button>
         </div>
         {passwordError ? (
-          <p id="admin-password-error" className="mt-2 text-sm text-red-300">
+          <p id="admin-password-error" className="mt-2 text-sm text-[#e2a091]">
             {passwordError}
           </p>
         ) : null}
@@ -103,13 +102,13 @@ export function AdminLoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-400 to-amber-400 px-4 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-orange-950/20 transition hover:from-orange-300 hover:to-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-70"
+        className="admin-login-submit"
       >
         {pending ? (
           <>
             <span
               aria-hidden="true"
-              className="size-4 animate-spin rounded-full border-2 border-slate-950/25 border-t-slate-950"
+              className="size-4 animate-spin rounded-full border-2 border-brand-ink/25 border-t-brand-ink"
             />
             {copy.submitting}
           </>

@@ -16,7 +16,7 @@ import { StorefrontImage } from './storefront-image';
 const DEFAULT_PUBLIC_LOGO_URL = '/logo.PNG';
 
 const NAV_LINK_CLASS =
-  'rounded-lg px-2.5 py-2 text-xs font-semibold text-sf-text-secondary transition-colors hover:bg-sf-surface-secondary/70 hover:text-sf-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-gold-light sm:px-3.5 sm:text-sm';
+  'rounded-lg px-2.5 py-2 text-xs font-semibold text-sf-text-secondary transition-colors hover:bg-brand-olive/25 hover:text-sf-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-accent-light sm:px-3.5 sm:text-sm';
 
 interface HeaderContentProps {
   readonly storeName: string;
@@ -33,16 +33,16 @@ function HeaderContent({ storeName, logoUrl, locale }: HeaderContentProps) {
   ] as const;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-sf-gold-border/55 bg-sf-background/95 text-sf-text-primary backdrop-blur-md supports-[backdrop-filter]:bg-sf-background/88">
+    <header className="sticky top-0 z-40 border-b border-brand-sand/20 bg-sf-background/95 text-sf-text-primary shadow-[0_10px_30px_rgba(0,0,0,0.2)] backdrop-blur-md supports-[backdrop-filter]:bg-sf-background/88">
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-6 md:min-h-[4.5rem] md:flex-nowrap md:gap-y-0 lg:px-8">
         <div className="order-1 flex min-w-0 flex-1 items-center">
           <Link
             href="/"
             aria-label={interpolate(t.header.homeLinkAria, { storeName })}
-            className="group flex min-w-0 items-center gap-2.5 rounded-xl py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-gold-light sm:gap-3"
+            className="group flex min-w-0 items-center gap-2.5 rounded-xl py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-accent-light sm:gap-3"
           >
             {logoUrl ? (
-              <span className="relative h-10 w-[4.8rem] shrink-0 overflow-hidden rounded-lg border border-sf-gold-border/45 bg-sf-background shadow-[0_8px_20px_rgba(0,0,0,0.35)] sm:h-12 sm:w-[5.75rem]">
+              <span className="relative h-10 w-[4.8rem] shrink-0 overflow-hidden rounded-lg border border-brand-sand/25 bg-brand-ink shadow-[0_8px_20px_rgba(0,0,0,0.35)] sm:h-12 sm:w-[5.75rem]">
                 <StorefrontImage
                   src={logoUrl}
                   alt={interpolate(t.header.logoAlt, { storeName })}
@@ -55,7 +55,7 @@ function HeaderContent({ storeName, logoUrl, locale }: HeaderContentProps) {
             ) : (
               <>
                 <StorefrontBrandMark className="size-9 sm:size-10" />
-                <span className="max-w-[7rem] truncate text-sm font-bold tracking-tight text-sf-text-primary transition-colors group-hover:text-sf-gold-light sm:max-w-[18rem] sm:text-base">
+                <span className="max-w-[7rem] truncate text-sm font-bold tracking-tight text-sf-text-primary transition-colors group-hover:text-sf-accent-light sm:max-w-[18rem] sm:text-base">
                   {storeName}
                 </span>
               </>
@@ -65,7 +65,7 @@ function HeaderContent({ storeName, logoUrl, locale }: HeaderContentProps) {
 
         <nav
           aria-label={t.a11y.mainNavigation}
-          className="order-3 flex w-full items-center justify-center gap-1 border-t border-sf-gold-border/25 pt-2 md:order-2 md:w-auto md:flex-none md:border-t-0 md:pt-0"
+          className="order-3 flex w-full items-center justify-center gap-1 border-t border-brand-sand/15 pt-2 md:order-2 md:w-auto md:flex-none md:border-t-0 md:pt-0"
         >
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href} className={NAV_LINK_CLASS}>

@@ -75,7 +75,7 @@ export default async function EditProductPage({ params }: EditProductPageProps) 
     <div className="space-y-8">
       <Link
         href="/admin/products"
-        className="inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-slate-600 transition hover:text-orange-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+        className="inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-admin-muted transition hover:text-brand-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive focus-visible:ring-offset-2"
       >
         <ArrowLeftIcon className="size-4" />
         {copy.back}

@@ -28,10 +28,10 @@ interface ProductListFiltersProps {
 }
 
 const FILTER_LABEL_CLASS =
-  'mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-slate-500';
+  'mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-admin-muted';
 
 const SELECT_CLASS_NAME =
-  'block w-full cursor-pointer rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-slate-950 shadow-sm outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20';
+  'admin-field cursor-pointer';
 
 export function ProductListFilters({
   mainCategories,
@@ -75,7 +75,7 @@ export function ProductListFilters({
         <div className="relative">
           <SearchIcon
             aria-hidden="true"
-            className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-admin-subtle"
           />
           <input
             id="product-search"
@@ -84,7 +84,7 @@ export function ProductListFilters({
             defaultValue={query.search}
             maxLength={MAX_SEARCH_LENGTH}
             placeholder={copy.searchPlaceholder}
-            className="block w-full rounded-xl border border-stone-300 bg-white py-2.5 ps-9 pe-3 text-sm text-slate-950 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"
+            className="admin-field ps-9 pe-3"
           />
         </div>
       </div>
@@ -174,7 +174,7 @@ export function ProductListFilters({
       <div className="flex items-center gap-2 sm:col-span-2 lg:col-span-2 lg:justify-end">
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+          className="admin-button-primary px-4"
         >
           <SearchIcon className="size-4" />
           {copy.apply}
@@ -182,7 +182,7 @@ export function ProductListFilters({
         {hasActiveFilters ? (
           <Link
             href="/admin/products"
-            className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-stone-100 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+            className="rounded-xl px-3 py-2.5 text-sm font-semibold text-admin-muted transition hover:bg-admin-surface-soft hover:text-admin-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive focus-visible:ring-offset-2"
           >
             {copy.clearAll}
           </Link>

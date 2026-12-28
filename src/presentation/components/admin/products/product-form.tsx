@@ -28,7 +28,7 @@ const INITIAL_STATE: ProductFormState = { status: 'idle' };
 const ACCEPTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 const INPUT_CLASS_NAME =
-  'block w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 aria-invalid:border-red-500 disabled:cursor-not-allowed disabled:bg-stone-100 disabled:text-slate-500';
+  'admin-field';
 
 export interface ProductMainCategoryOption {
   readonly id: string;
@@ -240,21 +240,21 @@ export function ProductForm({
       {state.status === 'error' && state.message ? (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-800"
+          className="admin-notice admin-notice-error"
         >
-          <AlertIcon className="mt-0.5 size-5 shrink-0 text-red-600" />
+          <AlertIcon className="mt-0.5 size-5 shrink-0 text-[#a13326]" />
           <p>{state.message}</p>
         </div>
       ) : null}
 
       {isEdit ? <input type="hidden" name="id" value={product?.id ?? ''} /> : null}
 
-      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm shadow-stone-200/60 sm:p-7">
+      <section className="rounded-2xl border border-admin-border-soft bg-admin-surface p-5 shadow-sm shadow-black/5 sm:p-7">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-olive">
             {copy.detailsEyebrow}
           </p>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
+          <p className="mt-2 text-sm leading-6 text-admin-muted">
             {isEdit ? copy.editDescription : copy.createDescription}
           </p>
         </div>
@@ -263,9 +263,9 @@ export function ProductForm({
           <div>
             <label
               htmlFor="product-main-category"
-              className="mb-2 block text-sm font-semibold text-slate-900"
+              className="mb-2 block text-sm font-semibold text-admin-ink"
             >
-              {copy.mainCategoryLabel} <span className="text-orange-600">*</span>
+              {copy.mainCategoryLabel} <span className="text-brand-olive">*</span>
             </label>
             <select
               id="product-main-category"
@@ -291,7 +291,7 @@ export function ProductForm({
             </select>
             <p
               id="product-main-category-help"
-              className="mt-2 text-xs leading-5 text-slate-500"
+              className="admin-help"
             >
               {selectedMainCategory
                 ? interpolate(copy.mainCategoryHelpSelected, {
@@ -303,7 +303,7 @@ export function ProductForm({
             {mainCategoryError ? (
               <p
                 id="product-main-category-error"
-                className="mt-2 text-sm text-red-600"
+                className="admin-error"
               >
                 {mainCategoryError}
               </p>
@@ -313,9 +313,9 @@ export function ProductForm({
           <div>
             <label
               htmlFor="product-subcategory"
-              className="mb-2 block text-sm font-semibold text-slate-900"
+              className="mb-2 block text-sm font-semibold text-admin-ink"
             >
-              {copy.subcategoryLabel} <span className="text-orange-600">*</span>
+              {copy.subcategoryLabel} <span className="text-brand-olive">*</span>
             </label>
             <select
               id="product-subcategory"
@@ -346,7 +346,7 @@ export function ProductForm({
             </select>
             <p
               id="product-subcategory-help"
-              className="mt-2 text-xs leading-5 text-slate-500"
+              className="admin-help"
             >
               {!mainCategoryId ? (
                 copy.subcategoryHelpSelectMain
@@ -355,7 +355,7 @@ export function ProductForm({
                   {copy.subcategoryHelpNoneBefore}
                   <Link
                     href="/admin/subcategories/new"
-                    className="font-semibold text-orange-700 underline underline-offset-2 hover:text-orange-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+                    className="font-semibold text-brand-olive underline underline-offset-2 hover:text-brand-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive focus-visible:ring-offset-2"
                   >
                     {copy.subcategoryHelpNoneLink}
                   </Link>
@@ -375,7 +375,7 @@ export function ProductForm({
             {subcategoryError ? (
               <p
                 id="product-subcategory-error"
-                className="mt-2 text-sm text-red-600"
+                className="admin-error"
               >
                 {subcategoryError}
               </p>
@@ -386,9 +386,9 @@ export function ProductForm({
             <div
               id="product-inactive-warning"
               role="status"
-              className="flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-3 text-xs leading-5 text-amber-900 sm:col-span-2"
+              className="flex items-start gap-2.5 rounded-xl border border-[#e0d0ac] bg-[#f7f0df] px-3.5 py-3 text-xs leading-5 text-[#5f4a2e] sm:col-span-2"
             >
-              <AlertIcon className="mt-0.5 size-4 shrink-0 text-amber-600" />
+              <AlertIcon className="mt-0.5 size-4 shrink-0 text-[#8a6a3d]" />
               <div className="space-y-1">
                 {selectedMainCategoryInactive ? (
                   <p>{copy.mainCategoryInactiveWarning}</p>
@@ -403,9 +403,9 @@ export function ProductForm({
           <div className="sm:col-span-2">
             <label
               htmlFor="product-name"
-              className="mb-2 block text-sm font-semibold text-slate-900"
+              className="mb-2 block text-sm font-semibold text-admin-ink"
             >
-              {copy.nameLabel} <span className="text-orange-600">*</span>
+              {copy.nameLabel} <span className="text-brand-olive">*</span>
             </label>
             <input
               id="product-name"
@@ -422,7 +422,7 @@ export function ProductForm({
               className={INPUT_CLASS_NAME}
             />
             {nameError ? (
-              <p id="product-name-error" className="mt-2 text-sm text-red-600">
+              <p id="product-name-error" className="admin-error">
                 {nameError}
               </p>
             ) : null}
@@ -431,9 +431,9 @@ export function ProductForm({
           <div>
             <label
               htmlFor="product-price"
-              className="mb-2 block text-sm font-semibold text-slate-900"
+              className="mb-2 block text-sm font-semibold text-admin-ink"
             >
-              {copy.priceLabel} <span className="text-orange-600">*</span>
+              {copy.priceLabel} <span className="text-brand-olive">*</span>
             </label>
             <div className="relative">
               <input
@@ -451,18 +451,18 @@ export function ProductForm({
                 dir="ltr"
                 className={`${INPUT_CLASS_NAME} pe-32 text-start`}
               />
-              <span className="pointer-events-none absolute inset-y-0 end-3.5 flex items-center text-xs font-medium text-slate-500">
+              <span className="pointer-events-none absolute inset-y-0 end-3.5 flex items-center text-xs font-medium text-admin-muted">
                 {copy.priceCurrencySuffix}
               </span>
             </div>
             <p
               id="product-price-help"
-              className="mt-2 text-xs leading-5 text-slate-500"
+              className="admin-help"
             >
               {interpolate(copy.priceHelp, { max: MAX_PRODUCT_PRICE_DISPLAY })}
             </p>
             {priceError ? (
-              <p id="product-price-error" className="mt-2 text-sm text-red-600">
+              <p id="product-price-error" className="admin-error">
                 {priceError}
               </p>
             ) : null}
@@ -471,7 +471,7 @@ export function ProductForm({
           <div>
             <label
               htmlFor="product-sort-order"
-              className="mb-2 block text-sm font-semibold text-slate-900"
+              className="mb-2 block text-sm font-semibold text-admin-ink"
             >
               {common.sortOrder}
             </label>
@@ -489,14 +489,14 @@ export function ProductForm({
             />
             <p
               id="product-sort-order-help"
-              className="mt-2 text-xs leading-5 text-slate-500"
+              className="admin-help"
             >
               {common.sortOrderHelp}
             </p>
             {sortOrderError ? (
               <p
                 id="product-sort-order-error"
-                className="mt-2 text-sm text-red-600"
+                className="admin-error"
               >
                 {sortOrderError}
               </p>
@@ -504,12 +504,12 @@ export function ProductForm({
           </div>
 
           <div className="sm:col-span-2">
-            <span className="mb-2 block text-sm font-semibold text-slate-900">
+            <span className="mb-2 block text-sm font-semibold text-admin-ink">
               {common.status}
             </span>
             <label
               htmlFor="product-active"
-              className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-3"
+              className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-admin-border-soft bg-admin-surface-soft px-3.5 py-3"
             >
               <input
                 id="product-active"
@@ -518,13 +518,13 @@ export function ProductForm({
                 value="true"
                 checked={isActive}
                 onChange={(event) => setIsActive(event.target.checked)}
-                className="mt-0.5 size-4 shrink-0 rounded border-stone-300 accent-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+                className="mt-0.5 size-4 shrink-0 rounded border-admin-border accent-brand-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive focus-visible:ring-offset-2"
               />
               <span>
-                <span className="block text-sm font-medium text-slate-900">
+                <span className="block text-sm font-medium text-admin-ink">
                   {isActive ? common.active : common.inactive}
                 </span>
-                <span className="mt-0.5 block text-xs leading-5 text-slate-500">
+                <span className="mt-0.5 block text-xs leading-5 text-admin-muted">
                   {copy.statusHelp}
                 </span>
               </span>
@@ -533,22 +533,22 @@ export function ProductForm({
         </div>
       </section>
 
-      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm shadow-stone-200/60 sm:p-7">
+      <section className="rounded-2xl border border-admin-border-soft bg-admin-surface p-5 shadow-sm shadow-black/5 sm:p-7">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-olive">
             {copy.imageEyebrow}
           </p>
-          <h2 className="mt-2 text-lg font-semibold tracking-tight text-slate-950">
+          <h2 className="mt-2 text-lg font-semibold tracking-tight text-admin-ink">
             {isEdit ? copy.imageEditTitle : copy.imageCreateTitle}
           </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
+          <p className="mt-2 text-sm leading-6 text-admin-muted">
             {copy.imageDescription}
           </p>
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-start">
           <div>
-            <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
+            <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-2xl border border-admin-border-soft bg-admin-surface-soft">
               {hasNewImage && previewUrl ? (
                 // Local blob preview; next/image cannot optimize object URLs.
                 // eslint-disable-next-line @next/next/no-img-element
@@ -568,7 +568,7 @@ export function ProductForm({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex flex-col items-center gap-2 px-4 text-center text-slate-400">
+                <div className="flex flex-col items-center gap-2 px-4 text-center text-admin-subtle">
                   <ImageIcon className="size-8" />
                   <span className="text-xs font-medium">
                     {isEdit ? copy.noImageStored : copy.noImageSelected}
@@ -577,17 +577,17 @@ export function ProductForm({
               )}
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-admin-muted">
               {hasNewImage && selectedFileName ? (
                 <>
-                  <span className="font-medium text-slate-700">
+                  <span className="font-medium text-[#374331]">
                     {common.newImagePreview}{' '}
                     <span className="font-normal">{selectedFileName}</span>
                   </span>
                   <button
                     type="button"
                     onClick={clearSelectedImage}
-                    className="font-semibold text-orange-700 underline underline-offset-2 hover:text-orange-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+                    className="font-semibold text-brand-olive underline underline-offset-2 hover:text-brand-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive focus-visible:ring-offset-2"
                   >
                     {isEdit && existingImageUrl
                       ? common.keepCurrentImage
@@ -605,13 +605,13 @@ export function ProductForm({
           <div>
             <label
               htmlFor="product-image"
-              className="mb-2 block text-sm font-semibold text-slate-900"
+              className="mb-2 block text-sm font-semibold text-admin-ink"
             >
               {copy.imageLabel}{' '}
               {isEdit ? (
-                <span className="font-normal text-slate-500">{common.optional}</span>
+                <span className="font-normal text-admin-muted">{common.optional}</span>
               ) : (
-                <span className="text-orange-600">*</span>
+                <span className="text-brand-olive">*</span>
               )}
             </label>
             <input
@@ -623,17 +623,17 @@ export function ProductForm({
               onChange={handleFileChange}
               aria-invalid={imageError ? true : undefined}
               aria-describedby={imageDescribedBy}
-              className="block w-full cursor-pointer rounded-xl border border-stone-300 bg-white text-sm text-slate-600 shadow-sm outline-none file:me-4 file:cursor-pointer file:border-0 file:border-e file:border-solid file:border-stone-200 file:bg-stone-50 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-slate-800 hover:file:bg-stone-100 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 aria-invalid:border-red-500"
+              className="admin-file-field"
             />
             <p
               id="product-image-help"
-              className="mt-2 text-xs leading-5 text-slate-500"
+              className="admin-help"
             >
               {common.imageHelp}{' '}
               {isEdit ? common.imageHelpEdit : common.imageHelpCreate}
             </p>
             {imageError ? (
-              <p id="product-image-error" className="mt-2 text-sm text-red-600">
+              <p id="product-image-error" className="admin-error">
                 {imageError}
               </p>
             ) : null}
@@ -644,20 +644,20 @@ export function ProductForm({
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
         <Link
           href={cancelHref}
-          className="inline-flex items-center justify-center rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+          className="admin-button-secondary px-4"
         >
           {common.cancel}
         </Link>
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-orange-950/15 transition hover:from-orange-400 hover:to-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+          className="admin-button-primary px-5"
         >
           {pending ? (
             <>
               <span
                 aria-hidden="true"
-                className="size-4 animate-spin rounded-full border-2 border-slate-950/25 border-t-slate-950"
+                className="size-4 animate-spin rounded-full border-2 border-brand-ink/25 border-t-brand-ink"
               />
               {isEdit ? common.savingChanges : copy.creatingButton}
             </>

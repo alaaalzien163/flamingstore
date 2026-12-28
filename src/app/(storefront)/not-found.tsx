@@ -19,7 +19,7 @@ export default function StorefrontNotFound() {
         {t.description}
       </p>
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <Link href="/" className="sf-button-gold px-5 py-3 text-sm">
+        <Link href="/" className="sf-button-primary px-5 py-3 text-sm">
           {t.backHome}
           <ArrowLeftIcon className="size-4" />
         </Link>

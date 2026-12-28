@@ -36,7 +36,7 @@ function CategoryThumbnail({
   readonly alt: string;
 }) {
   return (
-    <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
+    <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-admin-border-soft bg-admin-surface-soft">
       {imageUrl ? (
         // Admin thumbnail from the public Supabase Storage object.
         // eslint-disable-next-line @next/next/no-img-element
@@ -47,7 +47,7 @@ function CategoryThumbnail({
           className="size-full object-cover"
         />
       ) : (
-        <ImageIcon className="size-5 text-slate-400" />
+        <ImageIcon className="size-5 text-admin-subtle" />
       )}
     </div>
   );
@@ -64,15 +64,11 @@ function StatusBadge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${
-        isActive
-          ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
-          : 'bg-stone-100 text-slate-600 ring-stone-200'
-      }`}
+      className={`admin-badge ${isActive ? 'admin-badge-active' : 'admin-badge-inactive'}`}
     >
       <span
         aria-hidden="true"
-        className={`size-1.5 rounded-full ${isActive ? 'bg-emerald-500' : 'bg-slate-400'}`}
+        className={`size-1.5 rounded-full ${isActive ? 'bg-brand-olive' : 'bg-[#9b9f94]'}`}
       />
       {isActive ? activeLabel : inactiveLabel}
     </span>
@@ -93,52 +89,52 @@ export function MainCategoryList({ items, locale }: MainCategoryListProps) {
 
   return (
     <>
-      <div className="hidden overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm shadow-stone-200/60 xl:block">
+      <div className="admin-card hidden overflow-hidden xl:block">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-stone-200">
-            <thead className="bg-stone-50">
+          <table className="min-w-full divide-y divide-admin-border-soft">
+            <thead className="bg-admin-surface-soft">
               <tr>
                 <th
                   scope="col"
-                  className="px-5 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-5 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.image}
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.category}
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.status}
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.sortOrder}
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.created}
                 </th>
                 <th
                   scope="col"
-                  className="px-5 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500"
+                  className="px-5 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.14em] text-admin-muted"
                 >
                   {copy.actions}
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-admin-border-soft">
               {items.map((item) => (
-                <tr key={item.id} className="align-top transition-colors hover:bg-stone-50/70">
+                <tr key={item.id} className="align-top transition-colors hover:bg-admin-surface-soft/70">
                   <td className="px-5 py-4">
                     <CategoryThumbnail
                       imageUrl={item.imageUrl}
@@ -146,7 +142,7 @@ export function MainCategoryList({ items, locale }: MainCategoryListProps) {
                     />
                   </td>
                   <td className="px-4 py-4">
-                    <p className="max-w-[14rem] break-words text-sm font-semibold text-slate-950">
+                    <p className="max-w-[14rem] break-words text-sm font-semibold text-admin-ink">
                       {item.name}
                     </p>
                   </td>
@@ -157,10 +153,10 @@ export function MainCategoryList({ items, locale }: MainCategoryListProps) {
                       inactiveLabel={inactiveLabel}
                     />
                   </td>
-                  <td className="px-4 py-4 text-sm tabular-nums text-slate-600">
+                  <td className="px-4 py-4 text-sm tabular-nums text-admin-muted">
                     <bdi>{formatNumber(item.sortOrder, locale)}</bdi>
                   </td>
-                  <td className="px-4 py-4 text-sm text-slate-600">
+                  <td className="px-4 py-4 text-sm text-admin-muted">
                     <time dateTime={item.createdAt}>
                       {formatCreatedAt(item.createdAt, locale, common.unknown)}
                     </time>
@@ -183,7 +179,7 @@ export function MainCategoryList({ items, locale }: MainCategoryListProps) {
         {items.map((item) => (
           <li
             key={item.id}
-            className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm shadow-stone-200/60 sm:p-5"
+            className="rounded-2xl border border-admin-border-soft bg-admin-surface p-4 shadow-sm shadow-black/5 sm:p-5"
           >
             <div className="flex items-start gap-4">
               <CategoryThumbnail
@@ -192,7 +188,7 @@ export function MainCategoryList({ items, locale }: MainCategoryListProps) {
               />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h2 className="break-words text-base font-semibold text-slate-950">
+                  <h2 className="break-words text-base font-semibold text-admin-ink">
                     {item.name}
                   </h2>
                   <StatusBadge
@@ -201,16 +197,16 @@ export function MainCategoryList({ items, locale }: MainCategoryListProps) {
                     inactiveLabel={inactiveLabel}
                   />
                 </div>
-                <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
+                <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs text-admin-muted">
                   <div className="flex items-center gap-1.5">
-                    <dt className="font-medium text-slate-500">{copy.sortOrder}</dt>
-                    <dd className="font-semibold tabular-nums text-slate-700">
+                    <dt className="font-medium text-admin-muted">{copy.sortOrder}</dt>
+                    <dd className="font-semibold tabular-nums text-[#374331]">
                       <bdi>{formatNumber(item.sortOrder, locale)}</bdi>
                     </dd>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <dt className="font-medium text-slate-500">{copy.created}</dt>
-                    <dd className="text-slate-700">
+                    <dt className="font-medium text-admin-muted">{copy.created}</dt>
+                    <dd className="text-[#374331]">
                       <time dateTime={item.createdAt}>
                         {formatCreatedAt(item.createdAt, locale, common.unknown)}
                       </time>
@@ -219,7 +215,7 @@ export function MainCategoryList({ items, locale }: MainCategoryListProps) {
                 </dl>
               </div>
             </div>
-            <div className="mt-4 border-t border-stone-100 pt-4">
+            <div className="mt-4 border-t border-admin-border-soft pt-4">
               <CategoryRowActions
                 categoryId={item.id}
                 categoryName={item.name}

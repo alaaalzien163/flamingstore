@@ -23,16 +23,16 @@ export function AdminShell({ session, locale, children }: AdminShellProps) {
   const initial = accountLabel.charAt(0).toUpperCase();
 
   return (
-    <div className="min-h-screen bg-stone-100">
-      <aside className="fixed inset-y-0 start-0 z-30 hidden w-72 flex-col border-e border-white/5 bg-slate-950 lg:flex">
-        <div className="px-6 py-6">
+    <div className="min-h-screen bg-admin-base text-admin-ink">
+      <aside className="camo-pattern camo-sidebar fixed inset-y-0 start-0 z-30 hidden w-72 flex-col border-e border-brand-sand/15 text-brand-offwhite shadow-[12px_0_40px_rgba(23,26,23,0.18)] lg:flex">
+        <div className="border-b border-brand-sand/15 px-6 py-6">
           <div className="flex items-center gap-3">
-            <BrandMark className="size-10" />
+            <BrandMark className="h-12 w-24" priority />
             <div className="min-w-0">
-              <p className="truncate text-base font-semibold tracking-tight text-white">
+              <p className="truncate text-base font-semibold tracking-tight text-brand-offwhite">
                 FlamingStore
               </p>
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-orange-400/90">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-sand/85">
                 {t.shell.adminConsole}
               </p>
             </div>
@@ -42,22 +42,24 @@ export function AdminShell({ session, locale, children }: AdminShellProps) {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto py-2">
-          <p className="px-6 pb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+        <div className="flex-1 overflow-y-auto py-5">
+          <p className="px-6 pb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-sand/55">
             {t.shell.workspace}
           </p>
           <AdminNavigation />
         </div>
 
-        <div className="border-t border-white/5 p-4">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+        <div className="border-t border-brand-sand/15 p-4">
+          <div className="rounded-2xl border border-brand-sand/15 bg-brand-offwhite/[0.05] p-4 backdrop-blur-sm">
             <div className="flex items-center gap-3">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-orange-500/15 text-sm font-semibold text-orange-300 ring-1 ring-inset ring-orange-400/20">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-sand/15 text-sm font-semibold text-brand-sand ring-1 ring-inset ring-brand-sand/25">
                 {initial}
               </span>
               <div className="min-w-0">
-                <p className="truncate text-sm font-medium text-white">{accountLabel}</p>
-                <p className="truncate text-xs text-slate-500">{accountDetail}</p>
+                <p className="truncate text-sm font-medium text-brand-offwhite">
+                  {accountLabel}
+                </p>
+                <p className="truncate text-xs text-brand-sand/55">{accountDetail}</p>
               </div>
             </div>
             <div className="mt-4">
@@ -68,13 +70,15 @@ export function AdminShell({ session, locale, children }: AdminShellProps) {
       </aside>
 
       <div className="flex min-h-screen flex-col lg:ps-72">
-        <header className="sticky top-0 z-20 border-b border-white/10 bg-slate-950 text-white lg:hidden">
+        <header className="camo-pattern camo-admin-header sticky top-0 z-20 border-b border-brand-sand/20 text-brand-offwhite shadow-[0_10px_30px_rgba(23,26,23,0.22)] lg:hidden">
           <div className="flex items-center justify-between gap-4 px-4 py-3">
             <div className="flex min-w-0 items-center gap-3">
-              <BrandMark className="size-9" />
-              <div className="min-w-0">
-                <p className="truncate text-sm font-semibold tracking-tight">FlamingStore</p>
-                <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-orange-400/90">
+              <BrandMark className="h-10 w-20" priority />
+              <div className="hidden min-w-0 sm:block">
+                <p className="truncate text-sm font-semibold tracking-tight">
+                  FlamingStore
+                </p>
+                <p className="truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-sand/85">
                   {t.shell.adminConsole}
                 </p>
               </div>
@@ -84,7 +88,7 @@ export function AdminShell({ session, locale, children }: AdminShellProps) {
               <AdminLogoutButton compact />
             </div>
           </div>
-          <div className="border-t border-white/10 pt-3">
+          <div className="border-t border-brand-sand/15 pt-3">
             <AdminNavigation variant="mobile" />
           </div>
         </header>

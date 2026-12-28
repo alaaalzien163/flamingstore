@@ -38,7 +38,7 @@ const INITIAL_STATE: CheckoutFormState = { status: 'idle' };
 const INPUT_CLASS_NAME = 'sf-field';
 const LABEL_CLASS_NAME = 'sf-label';
 const FIELD_ERROR_CLASS_NAME = 'mt-2 text-sm text-sf-danger';
-const PRIMARY_BUTTON_CLASS = 'sf-button-gold w-full px-5 py-3 text-sm';
+const PRIMARY_BUTTON_CLASS = 'sf-button-primary w-full px-5 py-3 text-sm';
 
 function LoadingPanel({ label }: { readonly label: string }) {
   return (
@@ -49,7 +49,7 @@ function LoadingPanel({ label }: { readonly label: string }) {
     >
       <span
         aria-hidden="true"
-        className="size-5 animate-spin rounded-full border-2 border-sf-gold-border/60 border-t-sf-gold-light motion-reduce:animate-none"
+        className="size-5 animate-spin rounded-full border-2 border-sf-border/60 border-t-sf-accent-light motion-reduce:animate-none"
       />
       <span>{label}</span>
     </div>
@@ -67,7 +67,7 @@ function CheckoutSection({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-      <header className="max-w-2xl">
+      <header className="camo-pattern camo-page-header max-w-3xl rounded-3xl border border-brand-sand/25 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.28)] sm:p-8">
         <p className="sf-eyebrow">{t.eyebrow}</p>
         <h1 className="sf-heading-display mt-3 text-3xl sm:text-4xl lg:text-5xl">
           {t.title}
@@ -221,7 +221,7 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
                 </button>
                 <Link
                   href="/cart"
-                  className="inline-flex items-center gap-2 rounded-lg border border-sf-gold-border/50 bg-sf-background/40 px-3 py-2 text-sm font-semibold text-sf-text-primary transition-colors hover:bg-sf-surface-accent/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-gold-light"
+                  className="inline-flex items-center gap-2 rounded-lg border border-sf-border/50 bg-sf-background/40 px-3 py-2 text-sm font-semibold text-sf-text-primary transition-colors hover:bg-sf-surface-accent/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-accent-light"
                 >
                   {t.backToCart}
                 </Link>
@@ -285,7 +285,7 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
           <form
             action={formAction}
             noValidate
-            className="rounded-2xl border border-sf-gold-border/55 bg-sf-surface p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] sm:p-6"
+            className="rounded-2xl border border-sf-border/55 bg-sf-surface p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] sm:p-6"
           >
             <input type="hidden" name="cartItems" value={checkoutCartJson} />
 
@@ -315,7 +315,7 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
                     {!state.fieldErrors ? (
                       <Link
                         href="/cart"
-                        className="mt-3 inline-flex items-center gap-1.5 font-semibold text-sf-gold-light underline underline-offset-2 transition-colors hover:text-sf-text-primary"
+                        className="mt-3 inline-flex items-center gap-1.5 font-semibold text-sf-accent-light underline underline-offset-2 transition-colors hover:text-sf-text-primary"
                       >
                         {state.unavailableProductIds &&
                         state.unavailableProductIds.length > 0
@@ -515,7 +515,7 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
                 <>
                   <span
                     aria-hidden="true"
-                    className="size-4 animate-spin rounded-full border-2 border-[#130f09]/30 border-t-[#130f09] motion-reduce:animate-none"
+                    className="size-4 animate-spin rounded-full border-2 border-brand-ink/30 border-t-brand-ink motion-reduce:animate-none"
                   />
                   {t.submitPending}
                 </>
@@ -527,7 +527,7 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
               )}
             </button>
 
-            <div className="mt-4 rounded-xl border border-sf-gold-border/40 bg-sf-background/45 p-4 text-sm leading-7 text-sf-text-secondary">
+            <div className="mt-4 rounded-xl border border-sf-border/40 bg-sf-background/45 p-4 text-sm leading-7 text-sf-text-secondary">
               <p className="font-semibold text-sf-text-primary">
                 {t.howItWorksTitle}
               </p>
@@ -550,7 +550,7 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
           aria-labelledby="checkout-summary-heading"
           className="lg:sticky lg:top-24"
         >
-          <div className="rounded-2xl border border-sf-gold-border/55 bg-sf-surface p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] sm:p-6">
+          <div className="rounded-2xl border border-sf-border/55 bg-sf-surface p-5 shadow-[0_18px_45px_rgba(0,0,0,0.28)] sm:p-6">
             <h2
               id="checkout-summary-heading"
               className="text-lg font-semibold tracking-tight text-sf-text-primary"
@@ -558,7 +558,7 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
               {t.summaryTitle}
             </h2>
 
-            <ul role="list" className="mt-4 divide-y divide-sf-gold-border/25">
+            <ul role="list" className="mt-4 divide-y divide-sf-border/25">
               {availableLines.map((line) => {
                 const product = productsById.get(line.productId);
 
@@ -609,7 +609,7 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
               </p>
             ) : null}
 
-            <dl className="mt-3 border-t border-sf-gold-border/40 pt-4 text-sm">
+            <dl className="mt-3 border-t border-sf-border/40 pt-4 text-sm">
               <div className="flex items-center justify-between gap-4">
                 <dt className="text-sf-text-secondary">
                   {summary.availableItemCount === 1
@@ -622,7 +622,7 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
               </div>
               <div className="mt-3 flex items-center justify-between gap-4">
                 <dt className="font-semibold text-sf-text-primary">{t.total}</dt>
-                <dd className="text-lg font-semibold tabular-nums text-sf-gold-light">
+                <dd className="text-lg font-semibold tabular-nums text-sf-accent-light">
                   <bdi dir="ltr">
                     {summary.hasPricingError
                       ? '—'

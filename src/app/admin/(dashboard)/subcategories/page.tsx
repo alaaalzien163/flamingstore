@@ -48,16 +48,16 @@ interface SubcategoriesPageProps {
 }
 
 const PRIMARY_BUTTON_CLASS =
-  'inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-orange-950/15 transition hover:from-orange-400 hover:to-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2';
+  'admin-button-primary px-4';
 
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center justify-center rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2';
+  'admin-button-secondary px-4';
 
 const FILTER_LABEL_CLASS =
-  'mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-slate-500';
+  'mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-admin-muted';
 
 const SELECT_CLASS_NAME =
-  'block w-full cursor-pointer rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-slate-950 shadow-sm outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20';
+  'admin-field cursor-pointer';
 
 export default async function SubcategoriesPage({
   searchParams,
@@ -113,7 +113,7 @@ export default async function SubcategoriesPage({
       <SubcategoryNotice notice={notice} />
 
       <section aria-label={copy.sectionAria} className="space-y-5">
-        <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm shadow-stone-200/60 sm:p-5">
+        <div className="rounded-2xl border border-admin-border-soft bg-admin-surface p-4 shadow-sm shadow-black/5 sm:p-5">
           <form
             key={formResetKey}
             method="get"
@@ -128,7 +128,7 @@ export default async function SubcategoriesPage({
               <div className="relative">
                 <SearchIcon
                   aria-hidden="true"
-                  className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+                  className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-admin-subtle"
                 />
                 <input
                   id="subcategory-search"
@@ -137,7 +137,7 @@ export default async function SubcategoriesPage({
                   defaultValue={query.search}
                   maxLength={MAX_SEARCH_LENGTH}
                   placeholder={copy.searchPlaceholder}
-                  className="block w-full rounded-xl border border-stone-300 bg-white py-2.5 ps-9 pe-3 text-sm text-slate-950 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"
+                  className="admin-field ps-9 pe-3"
                 />
               </div>
             </div>
@@ -196,7 +196,7 @@ export default async function SubcategoriesPage({
             <div className="flex items-center gap-2 sm:col-span-2 xl:col-span-1 xl:justify-end">
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+                className="admin-button-primary px-4"
               >
                 <SearchIcon className="size-4" />
                 {copy.apply}
@@ -204,7 +204,7 @@ export default async function SubcategoriesPage({
               {filtersActive ? (
                 <Link
                   href="/admin/subcategories"
-                  className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-stone-100 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+                  className="rounded-xl px-3 py-2.5 text-sm font-semibold text-admin-muted transition hover:bg-admin-surface-soft hover:text-admin-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive focus-visible:ring-offset-2"
                 >
                   {copy.clearAll}
                 </Link>
@@ -212,11 +212,11 @@ export default async function SubcategoriesPage({
             </div>
           </form>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-4">
-            <p role="status" className="text-sm text-slate-500">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-admin-border-soft pt-4">
+            <p role="status" className="text-sm text-admin-muted">
               {countLabel}
             </p>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-admin-subtle">
               {query.sort === 'desc' ? copy.sortedDesc : copy.sortedAsc}
             </p>
           </div>
@@ -225,14 +225,14 @@ export default async function SubcategoriesPage({
         {items.length > 0 ? (
           <SubcategoryList items={items} locale={locale} />
         ) : hasFilterCriteria ? (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-14 text-center">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-stone-100 text-slate-500">
+          <div className="admin-card border-dashed px-6 py-14 text-center">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-admin-surface-soft text-admin-muted">
               <SearchIcon className="size-5" />
             </div>
-            <h2 className="mt-4 text-lg font-semibold tracking-tight text-slate-950">
+            <h2 className="mt-4 text-lg font-semibold tracking-tight text-admin-ink">
               {copy.noFoundTitle}
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-admin-muted">
               {copy.noFoundDescription}
             </p>
             <Link href="/admin/subcategories" className={`mt-6 ${SECONDARY_BUTTON_CLASS}`}>
@@ -240,14 +240,14 @@ export default async function SubcategoriesPage({
             </Link>
           </div>
         ) : !hasMainCategories ? (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-14 text-center">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-orange-50 text-orange-600 ring-1 ring-inset ring-orange-100">
+          <div className="admin-card border-dashed px-6 py-14 text-center">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-brand-olive/10 text-brand-olive ring-1 ring-inset ring-brand-olive/15">
               <MainCategoriesIcon className="size-5" />
             </div>
-            <h2 className="mt-4 text-lg font-semibold tracking-tight text-slate-950">
+            <h2 className="mt-4 text-lg font-semibold tracking-tight text-admin-ink">
               {copy.createFirstTitle}
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-admin-muted">
               {copy.createFirstDescription}
             </p>
             <Link href="/admin/main-categories/new" className={`mt-6 ${PRIMARY_BUTTON_CLASS}`}>
@@ -256,14 +256,14 @@ export default async function SubcategoriesPage({
             </Link>
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-14 text-center">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-orange-50 text-orange-600 ring-1 ring-inset ring-orange-100">
+          <div className="admin-card border-dashed px-6 py-14 text-center">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-brand-olive/10 text-brand-olive ring-1 ring-inset ring-brand-olive/15">
               <SubcategoriesIcon className="size-5" />
             </div>
-            <h2 className="mt-4 text-lg font-semibold tracking-tight text-slate-950">
+            <h2 className="mt-4 text-lg font-semibold tracking-tight text-admin-ink">
               {copy.emptyTitle}
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-admin-muted">
               {copy.emptyDescription}
             </p>
             <Link href="/admin/subcategories/new" className={`mt-6 ${PRIMARY_BUTTON_CLASS}`}>
