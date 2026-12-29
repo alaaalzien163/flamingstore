@@ -157,17 +157,14 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
   const addressError = fieldErrors?.address;
   const notesError = fieldErrors?.notes;
 
-  const unavailableProductNames =
+  const unavailableProducts =
     state.status === 'error' && state.unavailableProductIds
-      ? Array.from(
-          new Set(
-            state.unavailableProductIds.map(
-              (productId) =>
-                productsById.get(productId)?.name ??
-                t.unavailableProductFallback,
-            ),
-          ),
-        )
+      ? Array.from(new Set(state.unavailableProductIds)).map((productId) => ({
+          id: productId,
+          name:
+            productsById.get(productId)?.name ??
+            t.unavailableProductFallback,
+        }))
       : [];
 
   if (!hydrated) {
@@ -312,15 +309,19 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
                   <AlertIcon className="mt-0.5 size-5 shrink-0 text-sf-danger" />
                   <div className="min-w-0">
                     <p dir="auto">{state.message}</p>
-                    {unavailableProductNames.length > 0 ? (
+                    {unavailableProducts.length > 0 ? (
                       <div className="mt-2">
                         <p className="font-semibold text-sf-text-primary">
                           {t.unavailableProductsLabel}
                         </p>
                         <ul className="mt-1 list-disc space-y-0.5 ps-5">
-                          {unavailableProductNames.map((name) => (
-                            <li key={name} dir="auto" className="break-words">
-                              {name}
+                          {unavailableProducts.map((product) => (
+                            <li
+                              key={product.id}
+                              dir="auto"
+                              className="break-words"
+                            >
+                              {product.name}
                             </li>
                           ))}
                         </ul>

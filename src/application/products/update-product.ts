@@ -1,7 +1,4 @@
-import {
-  ProductNameConflictError,
-  ProductSubcategoryNotFoundError,
-} from '@/domain/errors/product-errors';
+import { ProductSubcategoryNotFoundError } from '@/domain/errors/product-errors';
 import type {
   Product,
   ProductImage,
@@ -272,9 +269,7 @@ export class UpdateProductUseCase {
     } catch (error) {
       let saveFieldErrors: ProductFieldErrors | null = null;
 
-      if (error instanceof ProductNameConflictError) {
-        saveFieldErrors = { name: messages.product.nameConflict };
-      } else if (error instanceof ProductSubcategoryNotFoundError) {
+      if (error instanceof ProductSubcategoryNotFoundError) {
         saveFieldErrors = {
           subcategoryId: messages.product.subcategoryMissing,
         };

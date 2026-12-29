@@ -56,7 +56,6 @@ const ar = {
     priceTooManyDecimals: 'يمكن أن يحتوي السعر على منزلتين عشريتين كحد أقصى.',
     priceTooLarge: 'يجب ألا يتجاوز السعر {max}.',
     imageRequired: 'اختر صورة للمنتج.',
-    nameConflict: 'يوجد بالفعل منتج بهذا الاسم ضمن هذا القسم الفرعي.',
     mainCategoryMissing:
       'القسم الرئيسي المحدد لم يعد موجوداً. اختر قسماً رئيسياً آخر.',
     subcategoryMissing:
@@ -277,7 +276,6 @@ const en = {
     priceTooManyDecimals: 'Price can have at most 2 decimal places.',
     priceTooLarge: 'Price must be {max} or less.',
     imageRequired: 'Choose a product image.',
-    nameConflict: 'This subcategory already has a product with that name.',
     mainCategoryMissing:
       'The selected main category no longer exists. Choose another main category.',
     subcategoryMissing:

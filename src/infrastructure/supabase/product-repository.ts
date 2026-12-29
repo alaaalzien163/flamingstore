@@ -7,10 +7,7 @@ import type {
   ProductImage,
   ProductImageWrite,
 } from '@/domain/entities/product';
-import {
-  ProductNameConflictError,
-  ProductSubcategoryNotFoundError,
-} from '@/domain/errors/product-errors';
+import { ProductSubcategoryNotFoundError } from '@/domain/errors/product-errors';
 import type {
   ProductListFilters,
   ProductRepository,
@@ -95,10 +92,6 @@ function mapWriteError(
   message: string,
   status?: number,
 ): Error {
-  if (error.code === '23505') {
-    return new ProductNameConflictError();
-  }
-
   if (error.code === '23503') {
     return new ProductSubcategoryNotFoundError();
   }

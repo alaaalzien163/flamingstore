@@ -1,7 +1,4 @@
-import {
-  ProductNameConflictError,
-  ProductSubcategoryNotFoundError,
-} from '@/domain/errors/product-errors';
+import { ProductSubcategoryNotFoundError } from '@/domain/errors/product-errors';
 import type { NewProductImage, Product } from '@/domain/entities/product';
 import type { MainCategoryRepository } from '@/domain/repositories/main-category-repository';
 import type { ProductRepository } from '@/domain/repositories/product-repository';
@@ -220,9 +217,7 @@ export class CreateProductUseCase {
     } catch (error) {
       let saveFieldErrors: ProductFieldErrors | null = null;
 
-      if (error instanceof ProductNameConflictError) {
-        saveFieldErrors = { name: messages.product.nameConflict };
-      } else if (error instanceof ProductSubcategoryNotFoundError) {
+      if (error instanceof ProductSubcategoryNotFoundError) {
         saveFieldErrors = {
           subcategoryId: messages.product.subcategoryMissing,
         };

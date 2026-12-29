@@ -20,12 +20,6 @@ export { isValidUuid, MAX_PRODUCT_IMAGE_COUNT };
 export const MAX_PRODUCT_NAME_LENGTH = MAX_ENTITY_NAME_LENGTH;
 export const MAX_PRODUCT_PRICE_DISPLAY = '9,999,999,999.99';
 
-export function getProductNameConflictMessage(
-  locale: Locale = DEFAULT_LOCALE,
-): string {
-  return getMessages(locale).product.nameConflict;
-}
-
 export function getProductMainCategoryMissingMessage(
   locale: Locale = DEFAULT_LOCALE,
 ): string {
