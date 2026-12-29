@@ -59,6 +59,33 @@ export type Database = {
         };
         Relationships: [];
       };
+      product_images: {
+        Row: {
+          created_at: string;
+          display_order: number;
+          id: string;
+          is_primary: boolean;
+          product_id: string;
+          storage_path: string;
+        };
+        Insert: {
+          created_at?: string;
+          display_order?: number;
+          id?: string;
+          is_primary?: boolean;
+          product_id: string;
+          storage_path: string;
+        };
+        Update: {
+          created_at?: string;
+          display_order?: number;
+          id?: string;
+          is_primary?: boolean;
+          product_id?: string;
+          storage_path?: string;
+        };
+        Relationships: [];
+      };
       products: {
         Row: {
           created_at: string;

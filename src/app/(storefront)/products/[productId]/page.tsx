@@ -5,7 +5,7 @@ import { formatProductPrice } from '@/application/storefront/store-profile';
 import { interpolate } from '@/i18n/format';
 import { AddToCartButton } from '@/presentation/components/storefront/add-to-cart-button';
 import { Breadcrumbs } from '@/presentation/components/storefront/breadcrumbs';
-import { StorefrontImage } from '@/presentation/components/storefront/storefront-image';
+import { ProductGallery } from '@/presentation/components/storefront/product-gallery';
 import { getI18n } from '@/presentation/i18n/server';
 import {
   getStorefrontProduct,
@@ -62,9 +62,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   const profile = await getStorefrontProfile();
   const copy = t.storefront;
-  const { product, subcategory, mainCategory } = details;
+  const { product, subcategory, mainCategory, images } = details;
   const description = product.description?.trim() ?? '';
-  const imageUrl = resolveStorefrontImageUrl(product.imagePath);
+  const galleryImages = images.map((image) => ({
+    id: image.id,
+    url: resolveStorefrontImageUrl(image.storagePath),
+    isPrimary: image.isPrimary,
+  }));
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
@@ -79,16 +83,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
       />
 
       <div className="mt-7 grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8">
-        <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-sf-border/55 bg-gradient-to-b from-sf-surface-secondary to-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.28)]">
-          <StorefrontImage
-            src={imageUrl}
-            alt={interpolate(copy.product.imageAlt, { name: product.name })}
-            sizes="(min-width: 1024px) 560px, 100vw"
-            eager
-            highPriority
-            imageClassName="object-cover"
-          />
-        </div>
+        <ProductGallery
+          key={product.id}
+          productName={product.name}
+          images={galleryImages}
+          locale={locale}
+        />
 
         <div className="flex flex-col rounded-3xl border border-sf-border/55 bg-gradient-to-b from-sf-surface-secondary to-sf-surface p-6 shadow-[0_18px_45px_rgba(0,0,0,0.28)] sm:p-8">
           <p className="sf-eyebrow flex flex-wrap items-center gap-x-2 gap-y-1">

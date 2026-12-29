@@ -2,6 +2,8 @@ import type {
   NewProduct,
   Product,
   ProductChanges,
+  ProductDetails,
+  ProductImage,
 } from '@/domain/entities/product';
 
 export type ProductStatusFilter = 'all' | 'active' | 'inactive';
@@ -34,6 +36,10 @@ export interface ProductRepository {
    */
   findActiveByIds(ids: readonly string[]): Promise<Product[]>;
   findById(id: string): Promise<Product | null>;
+  findByIdWithImages(id: string): Promise<ProductDetails | null>;
+  findImagesByProductId(productId: string): Promise<ProductImage[]>;
+  /** True when any product record still points at this Storage object path. */
+  isImagePathReferenced(storagePath: string): Promise<boolean>;
   create(input: NewProduct): Promise<Product>;
   update(id: string, changes: ProductChanges): Promise<Product | null>;
   /** Returns false when no row matched. */

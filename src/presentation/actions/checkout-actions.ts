@@ -42,7 +42,8 @@ export async function submitWhatsAppOrderAction(
       customer: {
         fullName: readFormField(formData, 'fullName'),
         phoneNumber: readFormField(formData, 'phoneNumber'),
-        city: readFormField(formData, 'city'),
+        deliveryArea: readFormField(formData, 'deliveryArea'),
+        neighborhood: readFormField(formData, 'neighborhood'),
         address: readFormField(formData, 'address'),
         notes: readFormField(formData, 'notes'),
       },

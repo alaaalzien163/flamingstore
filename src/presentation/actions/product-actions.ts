@@ -15,7 +15,11 @@ import {
 import { getLocale } from '@/presentation/i18n/server';
 import { requireAdminSession } from '@/presentation/server/require-admin';
 import { getMessages } from '@/i18n/messages';
-import { readFormField, readImageFile } from './action-form-data';
+import { readFormField, readImageFiles } from './action-form-data';
+import {
+  readProductImageLayout,
+  readProductPrimaryImage,
+} from './product-image-form-data';
 import type {
   ProductFormState,
   ProductRowActionState,
@@ -50,12 +54,24 @@ export async function createProductAction(
   void previousState;
   await requireAdminSession();
   const locale = await getLocale();
-  const messages = getMessages(locale).actions;
+  const fullMessages = getMessages(locale);
+  const messages = fullMessages.actions;
 
   let result: CreateProductResult;
 
   try {
-    const image = await readImageFile(formData);
+    const images = await readImageFiles(formData);
+    const layout = readProductImageLayout(formData);
+    const primary = readProductPrimaryImage(formData);
+
+    if (!layout.ok || !primary.ok) {
+      return {
+        status: 'error',
+        message: messages.invalidInput,
+        fieldErrors: { images: fullMessages.images.invalidSelection },
+      };
+    }
+
     const useCase = await getCreateProductUseCase();
     result = await useCase.execute(
       {
@@ -66,7 +82,9 @@ export async function createProductAction(
         price: readFormField(formData, 'price'),
         sortOrder: readFormField(formData, 'sortOrder'),
         isActive: readFormField(formData, 'isActive') === 'true',
-        image,
+        images,
+        imageLayout: layout.layout,
+        primaryImage: primary.primary,
       },
       locale,
     );
@@ -85,19 +103,26 @@ export async function createProductAction(
         message: withCleanupWarning(
           messages.invalidInput,
           result.imageCleanup,
-          messages.imageCleanupWarning,
+          messages.newImageCleanupWarning,
         ),
         fieldErrors: result.fieldErrors,
       };
     case 'upload-failed':
-      return { status: 'error', message: messages.imageUploadFailed };
+      return {
+        status: 'error',
+        message: withCleanupWarning(
+          messages.imageUploadFailed,
+          result.imageCleanup,
+          messages.newImageCleanupWarning,
+        ),
+      };
     case 'save-failed':
       return {
         status: 'error',
         message: withCleanupWarning(
           messages.product.saveFailed,
           result.imageCleanup,
-          messages.imageCleanupWarning,
+          messages.newImageCleanupWarning,
         ),
       };
   }
@@ -110,13 +135,25 @@ export async function updateProductAction(
   void previousState;
   await requireAdminSession();
   const locale = await getLocale();
-  const messages = getMessages(locale).actions;
+  const fullMessages = getMessages(locale);
+  const messages = fullMessages.actions;
 
   const id = readFormField(formData, 'id');
   let result: UpdateProductResult;
 
   try {
-    const image = await readImageFile(formData);
+    const images = await readImageFiles(formData);
+    const layout = readProductImageLayout(formData);
+    const primary = readProductPrimaryImage(formData);
+
+    if (!layout.ok || !primary.ok) {
+      return {
+        status: 'error',
+        message: messages.invalidInput,
+        fieldErrors: { images: fullMessages.images.invalidSelection },
+      };
+    }
+
     const useCase = await getUpdateProductUseCase();
     result = await useCase.execute(
       {
@@ -128,7 +165,9 @@ export async function updateProductAction(
         price: readFormField(formData, 'price'),
         sortOrder: readFormField(formData, 'sortOrder'),
         isActive: readFormField(formData, 'isActive') === 'true',
-        image,
+        images,
+        imageLayout: layout.layout,
+        primaryImage: primary.primary,
       },
       locale,
     );
@@ -151,7 +190,7 @@ export async function updateProductAction(
         message: withCleanupWarning(
           messages.invalidInput,
           result.imageCleanup,
-          messages.imageCleanupWarning,
+          messages.newImageCleanupWarning,
         ),
         fieldErrors: result.fieldErrors,
       };
@@ -161,18 +200,25 @@ export async function updateProductAction(
         message: withCleanupWarning(
           messages.product.notFound,
           result.imageCleanup,
-          messages.imageCleanupWarning,
+          messages.newImageCleanupWarning,
         ),
       };
     case 'upload-failed':
-      return { status: 'error', message: messages.imageUploadFailed };
+      return {
+        status: 'error',
+        message: withCleanupWarning(
+          messages.imageUploadFailed,
+          result.imageCleanup,
+          messages.newImageCleanupWarning,
+        ),
+      };
     case 'save-failed':
       return {
         status: 'error',
         message: withCleanupWarning(
           messages.product.saveFailed,
           result.imageCleanup,
-          messages.imageCleanupWarning,
+          messages.newImageCleanupWarning,
         ),
       };
   }

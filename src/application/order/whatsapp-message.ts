@@ -32,14 +32,20 @@ export function buildWhatsAppOrderMessage({
   totalCents,
   locale = DEFAULT_LOCALE,
 }: WhatsAppOrderMessageInput): string {
-  const messages = getMessages(locale).whatsapp;
+  const copy = getMessages(locale);
+  const messages = copy.whatsapp;
   const localizedStoreName =
     locale === 'ar' ? storeName : storeName.toUpperCase();
   const header = interpolate(messages.header, { store: localizedStoreName });
   const customerLines = [
     interpolate(messages.name, { value: customer.fullName }),
     interpolate(messages.phone, { value: customer.phoneNumber }),
-    interpolate(messages.city, { value: customer.city }),
+    interpolate(messages.deliveryArea, {
+      value: copy.deliveryAreas[customer.deliveryArea],
+    }),
+    interpolate(messages.neighborhood, {
+      value: customer.neighborhood,
+    }),
   ];
 
   if (customer.address) {

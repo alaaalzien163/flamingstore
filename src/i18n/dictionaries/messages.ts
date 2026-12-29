@@ -9,6 +9,24 @@ const ar = {
     tooLarge: 'يجب ألا يتجاوز حجم الصورة 5 ميغابايت.',
     unsupportedType: 'اختر صورة بصيغة JPEG أو PNG أو WebP.',
     invalidContent: 'الملف المحدد ليس صورة صالحة بصيغة JPEG أو PNG أو WebP.',
+    tooMany: 'يمكن رفع {max} صور كحد أقصى للمنتج.',
+    duplicate:
+      'تم اختيار الصورة نفسها أكثر من مرة. احذف التكرار وحاول مرة أخرى.',
+    invalidSelection:
+      'تعذّر التحقق من اختيار الصور. يرجى تحديث الصفحة والمحاولة مرة أخرى.',
+    primaryInvalid: 'اختر صورة رئيسية صالحة من صور المنتج.',
+  },
+  deliveryAreas: {
+    latakia: 'اللاذقية وريفها',
+    baniyas: 'بانياس',
+    tartus: 'طرطوس وريفها',
+    'rural-damascus': 'ريف دمشق – منطقة القلمون بالكامل',
+    hama: 'حماة وريفها',
+    aleppo: 'حلب وريفها',
+    homs: 'حمص وريفها',
+    quneitra: 'القنيطرة وريفها',
+    daraa: 'درعا وريفها',
+    idlib: 'إدلب وريفها',
   },
   mainCategory: {
     nameRequired: 'أدخل اسم القسم.',
@@ -69,8 +87,11 @@ const ar = {
       'أدخل رقم هاتف صالحاً باستخدام الأرقام والتنسيق الهاتفي المعتاد.',
     phoneInvalidInternational:
       'أدخل رقم هاتف دولياً صالحاً مكوناً من 7 إلى 15 رقماً.',
-    cityRequired: 'أدخل مدينتك.',
-    cityTooLong: 'يجب ألا يتجاوز اسم المدينة {max} حرفاً.',
+    deliveryAreaRequired: 'اختر منطقة التوصيل.',
+    deliveryAreaInvalid: 'اختر منطقة توصيل صالحة.',
+    neighborhoodRequired: 'اكتب اسم الحي أو البلدة بالتفصيل.',
+    neighborhoodTooLong:
+      'يجب ألا يتجاوز اسم الحي أو المنطقة {max} حرفاً.',
     addressTooLong: 'يجب ألا يتجاوز العنوان {max} حرفاً.',
     notesTooLong: 'يجب ألا تتجاوز الملاحظات الإضافية {max} حرفاً.',
     invalidInput: 'يرجى تصحيح الحقول المحددة.',
@@ -109,7 +130,8 @@ const ar = {
     customerInformation: '*معلومات العميل*',
     name: 'الاسم: {value}',
     phone: 'الهاتف: {value}',
-    city: 'المدينة: {value}',
+    deliveryArea: 'منطقة التوصيل: {value}',
+    neighborhood: 'اسم الحي أو المنطقة: {value}',
     address: 'العنوان: {value}',
     orderDetails: '*تفاصيل الطلب*',
     line: '{index}. {product}',
@@ -207,6 +229,25 @@ const en = {
     tooLarge: 'Image must be 5 MB or smaller.',
     unsupportedType: 'Choose a JPEG, PNG, or WebP image.',
     invalidContent: 'The selected file is not a valid JPEG, PNG, or WebP image.',
+    tooMany: 'You can upload up to {max} images per product.',
+    duplicate:
+      'The same image was selected more than once. Remove duplicates and try again.',
+    invalidSelection:
+      'The image selection could not be verified. Please refresh the page and try again.',
+    primaryInvalid: 'Choose a valid primary image for the product.',
+  },
+  deliveryAreas: {
+    latakia: 'Latakia and its countryside',
+    baniyas: 'Baniyas',
+    tartus: 'Tartus and its countryside',
+    'rural-damascus':
+      'Rural Damascus (Rif Dimashq) – the entire Qalamoun region',
+    hama: 'Hama and its countryside',
+    aleppo: 'Aleppo and its countryside',
+    homs: 'Homs and its countryside',
+    quneitra: 'Quneitra and its countryside',
+    daraa: 'Daraa and its countryside',
+    idlib: 'Idlib and its countryside',
   },
   mainCategory: {
     nameRequired: 'Enter a category name.',
@@ -267,8 +308,11 @@ const en = {
       'Enter a valid phone number using digits and standard phone formatting.',
     phoneInvalidInternational:
       'Enter a valid international phone number with 7 to 15 digits.',
-    cityRequired: 'Enter your city.',
-    cityTooLong: 'City must be {max} characters or fewer.',
+    deliveryAreaRequired: 'Choose a delivery area.',
+    deliveryAreaInvalid: 'Choose a valid delivery area.',
+    neighborhoodRequired: 'Enter your neighborhood or town.',
+    neighborhoodTooLong:
+      'Neighborhood / detailed area must be {max} characters or fewer.',
     addressTooLong: 'Address must be {max} characters or fewer.',
     notesTooLong: 'Additional notes must be {max} characters or fewer.',
     invalidInput: 'Please correct the highlighted fields.',
@@ -311,7 +355,8 @@ const en = {
     customerInformation: '*CUSTOMER INFORMATION*',
     name: 'Name: {value}',
     phone: 'Phone: {value}',
-    city: 'City: {value}',
+    deliveryArea: 'Delivery Area: {value}',
+    neighborhood: 'Neighborhood / Detailed Area: {value}',
     address: 'Address: {value}',
     orderDetails: '*ORDER DETAILS*',
     line: '{index}. {product}',

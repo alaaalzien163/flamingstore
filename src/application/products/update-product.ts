@@ -2,12 +2,18 @@ import {
   ProductNameConflictError,
   ProductSubcategoryNotFoundError,
 } from '@/domain/errors/product-errors';
-import type { Product } from '@/domain/entities/product';
+import type {
+  Product,
+  ProductImage,
+  ProductImageWrite,
+} from '@/domain/entities/product';
 import type { MainCategoryRepository } from '@/domain/repositories/main-category-repository';
 import type { ProductRepository } from '@/domain/repositories/product-repository';
 import type { SubcategoryRepository } from '@/domain/repositories/subcategory-repository';
 import {
-  removeProductImageIfPresent,
+  getEffectiveProductImages,
+  removeProductImagesIfPresent,
+  removeUnreferencedProductImages,
   type ProductImageCleanupResult,
 } from './image-cleanup';
 import { logProductFailure } from './logging';
@@ -16,9 +22,12 @@ import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales';
 import { getMessages } from '@/i18n/messages';
 import {
   isValidUuid,
-  validateProductInput,
+  resolveProductImageLayout,
+  validateProductFields,
+  validateProductImageUploads,
   type ProductFieldErrors,
   type ProductImageInput,
+  type ProductImageTarget,
 } from './validation';
 import { verifyProductHierarchySelection } from './verify-selection';
 
@@ -31,7 +40,10 @@ export interface UpdateProductInput {
   readonly price: string;
   readonly sortOrder: string;
   readonly isActive: boolean;
-  readonly image: ProductImageInput | null;
+  /** New image files, indexed for ProductImageTarget uploadIndex tokens. */
+  readonly images: readonly (ProductImageInput | null)[];
+  readonly imageLayout?: readonly ProductImageTarget[] | null;
+  readonly primaryImage?: ProductImageTarget | null;
 }
 
 export type UpdateProductResult =
@@ -46,7 +58,7 @@ export type UpdateProductResult =
       readonly imageCleanup: ProductImageCleanupResult;
     }
   | { readonly status: 'not-found'; readonly imageCleanup: ProductImageCleanupResult }
-  | { readonly status: 'upload-failed' }
+  | { readonly status: 'upload-failed'; readonly imageCleanup: ProductImageCleanupResult }
   | {
       readonly status: 'save-failed';
       readonly imageCleanup: ProductImageCleanupResult;
@@ -72,8 +84,9 @@ export class UpdateProductUseCase {
     }
 
     const id = rawId.toLowerCase();
+    const fieldErrors: ProductFieldErrors = {};
 
-    const validation = validateProductInput(
+    const fieldsResult = validateProductFields(
       {
         mainCategoryId: input.mainCategoryId,
         subcategoryId: input.subcategoryId,
@@ -81,16 +94,24 @@ export class UpdateProductUseCase {
         description: input.description,
         price: input.price,
         sortOrder: input.sortOrder,
-        image: input.image,
-        imageRequired: false,
       },
       locale,
     );
 
-    if (!validation.valid) {
+    if (!fieldsResult.valid) {
+      Object.assign(fieldErrors, fieldsResult.fieldErrors);
+    }
+
+    const uploadsResult = validateProductImageUploads(input.images, locale);
+
+    if (!uploadsResult.valid) {
+      fieldErrors.images = uploadsResult.error;
+    }
+
+    if (Object.keys(fieldErrors).length > 0 || !fieldsResult.valid || !uploadsResult.valid) {
       return {
         status: 'invalid-input',
-        fieldErrors: validation.fieldErrors,
+        fieldErrors,
         imageCleanup: 'none',
       };
     }
@@ -102,8 +123,7 @@ export class UpdateProductUseCase {
       description,
       price,
       sortOrder,
-      image,
-    } = validation.value;
+    } = fieldsResult.value;
 
     let existing: Product | null;
 
@@ -116,6 +136,35 @@ export class UpdateProductUseCase {
 
     if (!existing) {
       return { status: 'not-found', imageCleanup: 'none' };
+    }
+
+    let storedImages: ProductImage[];
+
+    try {
+      storedImages = await this.repository.findImagesByProductId(id);
+    } catch (error) {
+      logProductFailure('Failed to load product images for update', error);
+      return { status: 'save-failed', imageCleanup: 'none' };
+    }
+
+    const existingImages = getEffectiveProductImages(existing, storedImages);
+    const layoutResult = resolveProductImageLayout(
+      {
+        existingImages,
+        uploadCount: uploadsResult.images.length,
+        layout: input.imageLayout,
+        primary: input.primaryImage,
+        allowEmpty: true,
+      },
+      locale,
+    );
+
+    if (!layoutResult.valid) {
+      return {
+        status: 'invalid-input',
+        fieldErrors: { images: layoutResult.error },
+        imageCleanup: 'none',
+      };
     }
 
     let relationshipErrors: ProductFieldErrors;
@@ -144,15 +193,68 @@ export class UpdateProductUseCase {
       };
     }
 
-    let newImagePath: string | null = null;
+    const uploadedPaths: string[] = [];
 
-    if (image) {
-      try {
-        newImagePath = await this.imageStorage.uploadProductImage(image);
-      } catch (error) {
-        logProductFailure('Replacement product image upload failed', error);
-        return { status: 'upload-failed' };
+    try {
+      for (const image of uploadsResult.images) {
+        const path = await this.imageStorage.uploadProductImage(image);
+        uploadedPaths.push(path);
       }
+    } catch (error) {
+      logProductFailure('Product image upload failed during update', error);
+      const imageCleanup = await removeProductImagesIfPresent(
+        this.imageStorage,
+        uploadedPaths,
+        'Failed to remove newly uploaded product images after update upload failure',
+      );
+      return { status: 'upload-failed', imageCleanup };
+    }
+
+    const imageWrites: ProductImageWrite[] = [];
+    let invalidLayout = false;
+
+    for (const item of layoutResult.items) {
+      if (item.kind === 'existing' && item.existingImage) {
+        const existingImage = item.existingImage;
+
+        imageWrites.push({
+          ...(existingImage.id.startsWith('legacy-')
+            ? {}
+            : { id: existingImage.id }),
+          storagePath: existingImage.storagePath,
+          displayOrder: item.displayOrder,
+          isPrimary: item.isPrimary,
+        });
+      } else if (item.kind === 'new' && item.uploadIndex !== undefined) {
+        const storagePath = uploadedPaths[item.uploadIndex];
+
+        if (!storagePath) {
+          invalidLayout = true;
+          break;
+        }
+
+        imageWrites.push({
+          storagePath,
+          displayOrder: item.displayOrder,
+          isPrimary: item.isPrimary,
+        });
+      } else {
+        invalidLayout = true;
+        break;
+      }
+    }
+
+    if (invalidLayout || imageWrites.length !== layoutResult.items.length) {
+      const imageCleanup = await removeProductImagesIfPresent(
+        this.imageStorage,
+        uploadedPaths,
+        'Failed to remove uploaded product images after invalid gallery layout',
+      );
+      return {
+        status: 'invalid-input',
+        fieldErrors: { images: messages.images.invalidSelection },
+        imageCleanup,
+      };
     }
 
     let updated: Product | null;
@@ -165,54 +267,64 @@ export class UpdateProductUseCase {
         price,
         sortOrder,
         isActive: input.isActive,
-        ...(newImagePath ? { imagePath: newImagePath } : {}),
+        images: imageWrites,
       });
     } catch (error) {
-      let fieldErrors: ProductFieldErrors | null = null;
+      let saveFieldErrors: ProductFieldErrors | null = null;
 
       if (error instanceof ProductNameConflictError) {
-        fieldErrors = { name: messages.product.nameConflict };
+        saveFieldErrors = { name: messages.product.nameConflict };
       } else if (error instanceof ProductSubcategoryNotFoundError) {
-        fieldErrors = { subcategoryId: messages.product.subcategoryMissing };
+        saveFieldErrors = {
+          subcategoryId: messages.product.subcategoryMissing,
+        };
       } else {
         logProductFailure('Product update failed', error);
       }
 
-      // The database row still points at the old image. Remove only the newly
-      // uploaded replacement when the update does not succeed.
-      const imageCleanup = await removeProductImageIfPresent(
+      const imageCleanup = await removeProductImagesIfPresent(
         this.imageStorage,
-        newImagePath,
-        'Failed to remove replacement product image after update failure',
+        uploadedPaths,
+        'Failed to remove newly uploaded product images after update failure',
       );
 
-      if (fieldErrors) {
-        return { status: 'invalid-input', fieldErrors, imageCleanup };
+      if (saveFieldErrors) {
+        return { status: 'invalid-input', fieldErrors: saveFieldErrors, imageCleanup };
       }
 
       return { status: 'save-failed', imageCleanup };
     }
 
     if (!updated) {
-      const imageCleanup = await removeProductImageIfPresent(
+      const imageCleanup = await removeProductImagesIfPresent(
         this.imageStorage,
-        newImagePath,
-        'Failed to remove replacement product image after product disappeared',
+        uploadedPaths,
+        'Failed to remove newly uploaded product images after product disappeared',
       );
-
       return { status: 'not-found', imageCleanup };
     }
 
-    let oldImageCleanup: ProductImageCleanupResult = 'none';
+    const keptPaths = new Set(imageWrites.map((image) => image.storagePath));
+    const previousPaths = new Set<string>();
 
-    // Remove the previous image only after the database update has succeeded.
-    if (newImagePath && existing.imagePath) {
-      oldImageCleanup = await removeProductImageIfPresent(
-        this.imageStorage,
-        existing.imagePath,
-        'Failed to remove previous product image after update',
-      );
+    for (const image of existingImages) {
+      previousPaths.add(image.storagePath);
     }
+
+    if (existing.imagePath) {
+      previousPaths.add(existing.imagePath);
+    }
+
+    const removedPaths = [...previousPaths].filter((path) => !keptPaths.has(path));
+
+    // Remove Storage objects only after the database update has succeeded and
+    // only for paths that no product or gallery row still references.
+    const oldImageCleanup = await removeUnreferencedProductImages(
+      this.repository,
+      this.imageStorage,
+      removedPaths,
+      'Failed to remove removed product images after update',
+    );
 
     return { status: 'updated', product: updated, oldImageCleanup };
   }

@@ -35,6 +35,15 @@ function getSupabaseImageRemotePatterns(): NonNullable<
 
 const nextConfig: NextConfig = {
   /* config options here */
+  async redirects() {
+    return [
+      {
+        source: '/admin',
+        destination: '/admin/products',
+        permanent: false,
+      },
+    ];
+  },
   images: {
     remotePatterns: getSupabaseImageRemotePatterns(),
   },

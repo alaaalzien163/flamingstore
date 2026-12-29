@@ -12,23 +12,22 @@ import {
 } from 'react';
 import { MAX_IMAGE_BYTES } from '@/application/shared/validation';
 import {
+  MAX_PRODUCT_IMAGE_COUNT,
   MAX_PRODUCT_NAME_LENGTH,
-  MAX_PRODUCT_PRICE_DISPLAY,
 } from '@/application/products/validation';
-import { interpolate } from '@/i18n/format';
+import { formatNumber, interpolate } from '@/i18n/format';
 import { useI18n } from '@/presentation/i18n/client';
 import type { ProductFormState } from '@/presentation/actions/product-action-state';
 import {
   createProductAction,
   updateProductAction,
 } from '@/presentation/actions/product-actions';
-import { AlertIcon, ArrowRightIcon, ImageIcon } from '../icons';
+import { AlertIcon, ArrowRightIcon, ImageIcon, TrashIcon } from '../icons';
 
 const INITIAL_STATE: ProductFormState = { status: 'idle' };
 const ACCEPTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
-const INPUT_CLASS_NAME =
-  'admin-field';
+const INPUT_CLASS_NAME = 'admin-field';
 
 export interface ProductMainCategoryOption {
   readonly id: string;
@@ -43,6 +42,12 @@ export interface ProductSubcategoryOption {
   readonly isActive: boolean;
 }
 
+export interface EditableProductImage {
+  readonly id: string;
+  readonly url: string | null;
+  readonly isPrimary: boolean;
+}
+
 export interface EditableProduct {
   readonly id: string;
   readonly mainCategoryId: string;
@@ -52,7 +57,20 @@ export interface EditableProduct {
   readonly price: string | null;
   readonly sortOrder: number;
   readonly isActive: boolean;
-  readonly imageUrl: string | null;
+  readonly images: readonly EditableProductImage[];
+}
+
+interface ExistingImageItem {
+  readonly kind: 'existing';
+  readonly id: string;
+  readonly url: string | null;
+}
+
+interface NewImageItem {
+  readonly kind: 'new';
+  readonly key: string;
+  readonly file: File;
+  readonly previewUrl: string;
 }
 
 interface ProductFormProps {
@@ -70,7 +88,7 @@ export function ProductForm({
   product,
   cancelHref,
 }: ProductFormProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const copy = t.admin.products.form;
   const common = t.admin.common;
   const isEdit = mode === 'edit';
@@ -92,19 +110,40 @@ export function ProductForm({
   const [isActive, setIsActive] = useState(
     product ? product.isActive : true,
   );
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
+  const [existingImages, setExistingImages] = useState<ExistingImageItem[]>(
+    () =>
+      (product?.images ?? []).map((image) => ({
+        kind: 'existing' as const,
+        id: image.id,
+        url: image.url,
+      })),
+  );
+  const [newImages, setNewImages] = useState<NewImageItem[]>([]);
+  const [primaryRef, setPrimaryRef] = useState<string | null>(() => {
+    if (!product || product.images.length === 0) {
+      return null;
+    }
+
+    const primaryImage =
+      product.images.find((image) => image.isPrimary) ?? product.images[0];
+    return `e:${primaryImage.id}`;
+  });
   const [clientImageError, setClientImageError] = useState<string | null>(null);
   const [imageTouched, setImageTouched] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const newImagesRef = useRef<NewImageItem[]>([]);
+  const nextImageKeyRef = useRef(0);
+
+  useEffect(() => {
+    newImagesRef.current = newImages;
+  }, [newImages]);
 
   useEffect(() => {
     return () => {
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
+      for (const item of newImagesRef.current) {
+        URL.revokeObjectURL(item.previewUrl);
       }
     };
-  }, [previewUrl]);
+  }, []);
 
   const fieldErrors = state.status === 'error' ? state.fieldErrors : undefined;
   const mainCategoryError = fieldErrors?.mainCategoryId;
@@ -113,7 +152,10 @@ export function ProductForm({
   const priceError = fieldErrors?.price;
   const sortOrderError = fieldErrors?.sortOrder;
   const imageError =
-    clientImageError ?? (imageTouched ? undefined : fieldErrors?.image);
+    clientImageError ??
+    (imageTouched
+      ? undefined
+      : fieldErrors?.images ?? fieldErrors?.image);
 
   const selectedMainCategory =
     mainCategories.find((category) => category.id === mainCategoryId) ?? null;
@@ -150,64 +192,195 @@ export function ProductForm({
     .filter(Boolean)
     .join(' ');
 
-  const priceDescribedBy = priceError
-    ? 'product-price-help product-price-error'
-    : 'product-price-help';
+  const priceDescribedBy = priceError ? 'product-price-error' : undefined;
   const sortOrderDescribedBy = sortOrderError
     ? 'product-sort-order-help product-sort-order-error'
     : 'product-sort-order-help';
   const imageDescribedBy = imageError
-    ? 'product-image-help product-image-error'
-    : 'product-image-help';
+    ? 'product-images-help product-images-error'
+    : 'product-images-help';
 
   const mainCategoryStatus = (isActive: boolean) =>
     isActive ? common.active : common.inactive;
+
+  let resolvedPrimaryRef: string | null = null;
+
+  if (primaryRef?.startsWith('e:')) {
+    const id = primaryRef.slice(2);
+
+    if (existingImages.some((image) => image.id === id)) {
+      resolvedPrimaryRef = primaryRef;
+    }
+  } else if (primaryRef?.startsWith('n:')) {
+    const key = primaryRef.slice(2);
+
+    if (newImages.some((image) => image.key === key)) {
+      resolvedPrimaryRef = primaryRef;
+    }
+  }
+
+  if (!resolvedPrimaryRef) {
+    const firstExisting = existingImages[0];
+    const firstNew = newImages[0];
+
+    if (firstExisting) {
+      resolvedPrimaryRef = `e:${firstExisting.id}`;
+    } else if (firstNew) {
+      resolvedPrimaryRef = `n:${firstNew.key}`;
+    }
+  }
+
+  const layoutTokens = [
+    ...existingImages.map((image) => `existing:${image.id}`),
+    ...newImages.map((_, index) => `new:${index}`),
+  ];
+  let primaryToken: string | null = null;
+
+  if (resolvedPrimaryRef?.startsWith('e:')) {
+    primaryToken = `existing:${resolvedPrimaryRef.slice(2)}`;
+  } else if (resolvedPrimaryRef?.startsWith('n:')) {
+    const index = newImages.findIndex(
+      (image) => image.key === resolvedPrimaryRef.slice(2),
+    );
+
+    if (index >= 0) {
+      primaryToken = `new:${index}`;
+    }
+  }
+
+  const totalImageCount = existingImages.length + newImages.length;
+  const imagesAtLimit = totalImageCount >= MAX_PRODUCT_IMAGE_COUNT;
 
   function handleMainCategoryChange(event: ChangeEvent<HTMLSelectElement>) {
     setMainCategoryId(event.target.value);
     setSubcategoryId('');
   }
 
-  function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0] ?? null;
-
-    setImageTouched(true);
-    setClientImageError(null);
-
-    if (!file) {
-      setPreviewUrl(null);
-      setSelectedFileName(null);
-      return;
-    }
-
-    if (!ACCEPTED_IMAGE_TYPES.has(file.type)) {
-      setClientImageError(t.messages.images.unsupportedType);
-      setPreviewUrl(null);
-      setSelectedFileName(null);
-      event.target.value = '';
-      return;
-    }
-
-    if (file.size > MAX_IMAGE_BYTES) {
-      setClientImageError(t.messages.images.tooLarge);
-      setPreviewUrl(null);
-      setSelectedFileName(null);
-      event.target.value = '';
-      return;
-    }
-
-    setSelectedFileName(file.name);
-    setPreviewUrl(URL.createObjectURL(file));
+  function createNewKey(): string {
+    nextImageKeyRef.current += 1;
+    return `new-${nextImageKeyRef.current}`;
   }
 
-  function clearSelectedImage() {
-    setPreviewUrl(null);
-    setSelectedFileName(null);
-    setClientImageError(null);
+  function handleFilesSelected(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.currentTarget;
+    const files = Array.from(input.files ?? []);
+    input.value = '';
     setImageTouched(true);
+    setClientImageError(null);
 
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
+    if (files.length === 0) {
+      return;
+    }
+
+    const currentCount = existingImages.length + newImages.length;
+
+    if (
+      currentCount >= MAX_PRODUCT_IMAGE_COUNT ||
+      files.length > MAX_PRODUCT_IMAGE_COUNT - currentCount
+    ) {
+      setClientImageError(
+        interpolate(t.messages.images.tooMany, {
+          max: MAX_PRODUCT_IMAGE_COUNT,
+        }),
+      );
+      return;
+    }
+
+    const accepted: NewImageItem[] = [];
+    const rejectAccepted = (message: string) => {
+      for (const item of accepted) {
+        URL.revokeObjectURL(item.previewUrl);
+      }
+
+      setClientImageError(message);
+    };
+
+    for (const file of files) {
+      if (!ACCEPTED_IMAGE_TYPES.has(file.type)) {
+        rejectAccepted(t.messages.images.unsupportedType);
+        return;
+      }
+
+      if (file.size === 0) {
+        rejectAccepted(t.messages.images.invalidContent);
+        return;
+      }
+
+      if (file.size > MAX_IMAGE_BYTES) {
+        rejectAccepted(t.messages.images.tooLarge);
+        return;
+      }
+
+      const duplicate = [...newImages, ...accepted].some(
+        (item) =>
+          item.file.name === file.name &&
+          item.file.size === file.size &&
+          item.file.lastModified === file.lastModified,
+      );
+
+      if (duplicate) {
+        rejectAccepted(t.messages.images.duplicate);
+        return;
+      }
+
+      accepted.push({
+        kind: 'new',
+        key: createNewKey(),
+        file,
+        previewUrl: URL.createObjectURL(file),
+      });
+    }
+
+    setNewImages((previous) => [...previous, ...accepted]);
+
+    if (!resolvedPrimaryRef && accepted[0]) {
+      setPrimaryRef(`n:${accepted[0].key}`);
+    }
+  }
+
+  function handleRemoveExisting(id: string) {
+    const nextExisting = existingImages.filter((image) => image.id !== id);
+    setExistingImages(nextExisting);
+    setImageTouched(true);
+    setClientImageError(null);
+
+    if (resolvedPrimaryRef === `e:${id}`) {
+      const nextExistingPrimary = nextExisting[0];
+      const nextNewPrimary = newImages[0];
+
+      if (nextExistingPrimary) {
+        setPrimaryRef(`e:${nextExistingPrimary.id}`);
+      } else if (nextNewPrimary) {
+        setPrimaryRef(`n:${nextNewPrimary.key}`);
+      } else {
+        setPrimaryRef(null);
+      }
+    }
+  }
+
+  function handleRemoveNew(key: string) {
+    const target = newImages.find((image) => image.key === key);
+
+    if (target) {
+      URL.revokeObjectURL(target.previewUrl);
+    }
+
+    const nextNew = newImages.filter((image) => image.key !== key);
+    setNewImages(nextNew);
+    setImageTouched(true);
+    setClientImageError(null);
+
+    if (resolvedPrimaryRef === `n:${key}`) {
+      const nextExistingPrimary = existingImages[0];
+      const nextNewPrimary = nextNew[0];
+
+      if (nextExistingPrimary) {
+        setPrimaryRef(`e:${nextExistingPrimary.id}`);
+      } else if (nextNewPrimary) {
+        setPrimaryRef(`n:${nextNewPrimary.key}`);
+      } else {
+        setPrimaryRef(null);
+      }
     }
   }
 
@@ -218,24 +391,141 @@ export function ProductForm({
       return;
     }
 
-    if (!isEdit && !previewUrl) {
+    if (!isEdit && totalImageCount === 0) {
       setClientImageError(t.messages.product.imageRequired);
       return;
     }
 
+    if (totalImageCount > MAX_PRODUCT_IMAGE_COUNT) {
+      setClientImageError(
+        interpolate(t.messages.images.tooMany, {
+          max: MAX_PRODUCT_IMAGE_COUNT,
+        }),
+      );
+      return;
+    }
+
+    if (totalImageCount > 0 && !primaryToken) {
+      setClientImageError(t.messages.images.primaryInvalid);
+      return;
+    }
+
     setImageTouched(false);
+    setClientImageError(null);
     const formData = new FormData(event.currentTarget);
 
+    // Append only the images still kept in state so removing a new selection
+    // before saving is reflected in the multipart request.
+    formData.delete('images');
+
+    for (const item of newImages) {
+      formData.append('images', item.file, item.file.name);
+    }
+
+    formData.set('imageLayout', JSON.stringify(layoutTokens));
+
+    if (primaryToken) {
+      formData.set('primaryImage', primaryToken);
+    } else {
+      formData.delete('primaryImage');
+    }
+
     // The form uses onSubmit instead of a form action so controlled fields and
-    // the selected file preview survive validation errors. useActionState's
-    // dispatch must run inside a transition for pending state to update.
+    // image previews survive validation errors. useActionState's dispatch must
+    // run inside a transition for pending state to update.
     startTransition(() => {
       dispatch(formData);
     });
   }
 
-  const hasNewImage = previewUrl !== null;
-  const existingImageUrl = isEdit ? product?.imageUrl ?? null : null;
+  function renderImageCard({
+    cardKey,
+    refValue,
+    token,
+    src,
+    alt,
+    index,
+    isNew,
+    onRemove,
+  }: {
+    readonly cardKey: string;
+    readonly refValue: string;
+    readonly token: string;
+    readonly src: string | null;
+    readonly alt: string;
+    readonly index: number;
+    readonly isNew: boolean;
+    readonly onRemove: () => void;
+  }) {
+    const isPrimary = resolvedPrimaryRef === refValue;
+
+    return (
+      <div
+        key={cardKey}
+        className={`relative overflow-hidden rounded-2xl border bg-admin-surface-soft shadow-sm shadow-black/5 transition ${
+          isPrimary
+            ? 'border-brand-olive ring-2 ring-brand-olive/25'
+            : 'border-admin-border-soft'
+        }`}
+      >
+        <div className="relative aspect-square w-full overflow-hidden bg-admin-surface-soft">
+          {src ? (
+            // Admin previews may be local blob URLs or public Supabase Storage objects.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={src} alt={alt} className="h-full w-full object-cover" />
+          ) : (
+            <div className="flex h-full items-center justify-center text-admin-subtle">
+              <ImageIcon className="size-8" />
+            </div>
+          )}
+
+          <div className="pointer-events-none absolute inset-x-2 top-2 flex flex-wrap gap-1.5 pe-10">
+            {isPrimary ? (
+              <span className="rounded-full bg-brand-olive px-2 py-0.5 text-[0.6875rem] font-semibold text-white shadow-sm">
+                {copy.primaryImageBadge}
+              </span>
+            ) : null}
+            {isNew ? (
+              <span className="rounded-full border border-admin-border-soft bg-admin-surface px-2 py-0.5 text-[0.6875rem] font-semibold text-admin-ink shadow-sm">
+                {copy.newImageBadge}
+              </span>
+            ) : null}
+          </div>
+
+          <button
+            type="button"
+            onClick={onRemove}
+            disabled={pending}
+            aria-label={interpolate(copy.removeImageAria, { index: index + 1 })}
+            className="absolute end-2 top-2 inline-flex size-8 items-center justify-center rounded-full border border-admin-border-soft bg-admin-surface/95 text-admin-muted shadow-sm transition hover:border-[#c96b5c] hover:text-[#a13326] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <TrashIcon className="size-4" />
+          </button>
+        </div>
+
+        <div className="space-y-2 p-3">
+          <p className="truncate text-xs text-admin-muted" title={alt}>
+            {alt}
+          </p>
+          <label className="flex min-h-9 cursor-pointer items-center gap-2 text-xs font-semibold leading-5 text-admin-ink">
+            <input
+              type="radio"
+              name="primaryImage"
+              value={token}
+              checked={isPrimary}
+              onChange={() => setPrimaryRef(refValue)}
+              disabled={pending}
+              aria-label={interpolate(copy.primaryImageAria, {
+                index: index + 1,
+              })}
+              className="size-4 shrink-0 rounded-full border-admin-border accent-brand-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive focus-visible:ring-offset-2"
+            />
+            <span>{isPrimary ? copy.primaryImageBadge : copy.setPrimaryImage}</span>
+          </label>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-8">
@@ -256,7 +546,7 @@ export function ProductForm({
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-olive">
             {copy.detailsEyebrow}
           </p>
-          <p className="mt-2 text-sm leading-6 text-admin-muted">
+          <p className="mt-3 text-sm leading-6 text-admin-muted">
             {isEdit ? copy.editDescription : copy.createDescription}
           </p>
         </div>
@@ -485,12 +775,6 @@ export function ProductForm({
                 {copy.priceCurrencySuffix}
               </span>
             </div>
-            <p
-              id="product-price-help"
-              className="admin-help"
-            >
-              {interpolate(copy.priceHelp, { max: MAX_PRODUCT_PRICE_DISPLAY })}
-            </p>
             {priceError ? (
               <p id="product-price-error" className="admin-error">
                 {priceError}
@@ -571,70 +855,68 @@ export function ProductForm({
           <h2 className="mt-2 text-lg font-semibold tracking-tight text-admin-ink">
             {isEdit ? copy.imageEditTitle : copy.imageCreateTitle}
           </h2>
-          <p className="mt-2 text-sm leading-6 text-admin-muted">
-            {copy.imageDescription}
-          </p>
         </div>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-start">
-          <div>
-            <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-2xl border border-admin-border-soft bg-admin-surface-soft">
-              {hasNewImage && previewUrl ? (
-                // Local blob preview; next/image cannot optimize object URLs.
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={previewUrl}
-                  alt={copy.previewSelectedAlt}
-                  className="h-full w-full object-cover"
-                />
-              ) : existingImageUrl ? (
-                // Public Supabase Storage object; keep this as a plain img for admin previews.
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={existingImageUrl}
-                  alt={interpolate(copy.previewCurrentAlt, {
-                    name: product?.name ?? copy.previewCurrentFallbackName,
-                  })}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex flex-col items-center gap-2 px-4 text-center text-admin-subtle">
-                  <ImageIcon className="size-8" />
-                  <span className="text-xs font-medium">
-                    {isEdit ? copy.noImageStored : copy.noImageSelected}
-                  </span>
-                </div>
-              )}
-            </div>
-
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-admin-muted">
-              {hasNewImage && selectedFileName ? (
-                <>
-                  <span className="font-medium text-[#374331]">
-                    {common.newImagePreview}{' '}
-                    <span className="font-normal">{selectedFileName}</span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={clearSelectedImage}
-                    className="font-semibold text-brand-olive underline underline-offset-2 hover:text-brand-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-olive focus-visible:ring-offset-2"
-                  >
-                    {isEdit && existingImageUrl
-                      ? common.keepCurrentImage
-                      : common.removeSelection}
-                  </button>
-                </>
-              ) : existingImageUrl && isEdit ? (
-                <span>{common.currentImageReplace}</span>
-              ) : (
-                <span>{common.chooseImageFromDevice}</span>
-              )}
-            </div>
+        <div className="mt-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p role="status" className="text-sm font-semibold text-admin-ink">
+              {interpolate(copy.imageCount, {
+                count: formatNumber(totalImageCount, locale),
+                max: formatNumber(MAX_PRODUCT_IMAGE_COUNT, locale),
+              })}
+            </p>
+            {imagesAtLimit ? (
+              <p role="status" className="text-xs font-medium text-[#8a6a3d]">
+                {copy.imageLimitReached}
+              </p>
+            ) : null}
           </div>
+
+          {totalImageCount > 0 ? (
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {existingImages.map((image, index) =>
+                renderImageCard({
+                  cardKey: `existing:${image.id}`,
+                  refValue: `e:${image.id}`,
+                  token: `existing:${image.id}`,
+                  src: image.url,
+                  alt: interpolate(copy.previewCurrentAlt, {
+                    name: product?.name ?? copy.previewCurrentFallbackName,
+                  }),
+                  index,
+                  isNew: false,
+                  onRemove: () => handleRemoveExisting(image.id),
+                }),
+              )}
+              {newImages.map((image, index) => {
+                const overallIndex = existingImages.length + index;
+
+                return renderImageCard({
+                  cardKey: `new:${image.key}`,
+                  refValue: `n:${image.key}`,
+                  token: `new:${index}`,
+                  src: image.previewUrl,
+                  alt: interpolate(copy.previewNewAlt, {
+                    index: overallIndex + 1,
+                  }),
+                  index: overallIndex,
+                  isNew: true,
+                  onRemove: () => handleRemoveNew(image.key),
+                });
+              })}
+            </div>
+          ) : (
+            <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-admin-border-soft bg-admin-surface-soft px-4 py-8 text-center text-admin-subtle">
+              <ImageIcon className="size-8" />
+              <p className="text-xs font-medium">
+                {isEdit ? copy.noImageStored : copy.noImageSelected}
+              </p>
+            </div>
+          )}
 
           <div>
             <label
-              htmlFor="product-image"
+              htmlFor="product-images"
               className="mb-2 block text-sm font-semibold text-admin-ink"
             >
               {copy.imageLabel}{' '}
@@ -645,25 +927,23 @@ export function ProductForm({
               )}
             </label>
             <input
-              ref={fileInputRef}
-              id="product-image"
-              name="image"
+              id="product-images"
+              name="images"
               type="file"
+              multiple
               accept="image/jpeg,image/png,image/webp"
-              onChange={handleFileChange}
+              onChange={handleFilesSelected}
+              disabled={imagesAtLimit || pending}
               aria-invalid={imageError ? true : undefined}
               aria-describedby={imageDescribedBy}
               className="admin-file-field"
             />
-            <p
-              id="product-image-help"
-              className="admin-help"
-            >
-              {common.imageHelp}{' '}
-              {isEdit ? common.imageHelpEdit : common.imageHelpCreate}
+            <p id="product-images-help" className="admin-help">
+              {copy.imagesHelp}{' '}
+              {isEdit ? copy.imagesHelpEdit : copy.chooseImagesFromDevice}
             </p>
             {imageError ? (
-              <p id="product-image-error" className="admin-error">
+              <p id="product-images-error" className="admin-error">
                 {imageError}
               </p>
             ) : null}

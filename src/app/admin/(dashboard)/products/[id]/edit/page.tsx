@@ -100,7 +100,11 @@ export default async function EditProductPage({ params }: EditProductPageProps) 
           price: product.price,
           sortOrder: product.sortOrder,
           isActive: product.isActive,
-          imageUrl: getPublicStorageImageUrl(product.imagePath),
+          images: product.images.map((image) => ({
+            id: image.id,
+            url: getPublicStorageImageUrl(image.storagePath),
+            isPrimary: image.isPrimary,
+          })),
         }}
         cancelHref="/admin/products"
       />

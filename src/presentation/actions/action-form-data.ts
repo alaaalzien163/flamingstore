@@ -32,3 +32,38 @@ export async function readImageFile(
     declaredMimeType: value.type,
   };
 }
+
+/**
+ * Reads every real multipart File from a multi-file input in submission order.
+ * Empty browser placeholders and non-file field values are ignored.
+ */
+export async function readImageFiles(
+  formData: FormData,
+  fieldName = 'images',
+): Promise<RawImageInput[]> {
+  if (typeof File === 'undefined') {
+    return [];
+  }
+
+  const values = formData.getAll(fieldName);
+  const images: RawImageInput[] = [];
+
+  for (const value of values) {
+    if (!(value instanceof File) || value.size === 0) {
+      continue;
+    }
+
+    const bytes = new Uint8Array(await value.arrayBuffer());
+
+    if (bytes.byteLength === 0) {
+      continue;
+    }
+
+    images.push({
+      bytes,
+      declaredMimeType: value.type,
+    });
+  }
+
+  return images;
+}

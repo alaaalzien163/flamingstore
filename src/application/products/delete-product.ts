@@ -1,7 +1,7 @@
-import type { Product } from '@/domain/entities/product';
+import type { ProductDetails } from '@/domain/entities/product';
 import type { ProductRepository } from '@/domain/repositories/product-repository';
 import {
-  removeProductImageIfPresent,
+  removeUnreferencedProductImages,
   type ProductImageCleanupResult,
 } from './image-cleanup';
 import { logProductFailure } from './logging';
@@ -30,10 +30,10 @@ export class DeleteProductUseCase {
 
     const id = rawId.toLowerCase();
 
-    let existing: Product | null;
+    let existing: ProductDetails | null;
 
     try {
-      existing = await this.repository.findById(id);
+      existing = await this.repository.findByIdWithImages(id);
     } catch (error) {
       logProductFailure('Failed to load product for deletion', error);
       return { status: 'unavailable' };
@@ -48,7 +48,7 @@ export class DeleteProductUseCase {
     try {
       deleted = await this.repository.delete(id);
     } catch (error) {
-      // The Storage image is intentionally untouched when database deletion
+      // Storage images are intentionally untouched when database deletion
       // fails.
       logProductFailure('Product deletion failed', error);
       return { status: 'unavailable' };
@@ -58,11 +58,23 @@ export class DeleteProductUseCase {
       return { status: 'not-found' };
     }
 
-    // Remove the Storage object only after the database row is gone.
-    const imageCleanup = await removeProductImageIfPresent(
+    const paths = new Set<string>();
+
+    if (existing.imagePath) {
+      paths.add(existing.imagePath);
+    }
+
+    for (const image of existing.images) {
+      paths.add(image.storagePath);
+    }
+
+    // Remove Storage objects only after the database row (and cascaded gallery
+    // rows) are gone, checking references for every path first.
+    const imageCleanup = await removeUnreferencedProductImages(
+      this.repository,
       this.imageStorage,
-      existing.imagePath,
-      'Failed to remove product image after deletion',
+      [...paths],
+      'Failed to remove product images after deletion',
     );
 
     return { status: 'deleted', imageCleanup };

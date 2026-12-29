@@ -1,6 +1,7 @@
+import { getEffectiveProductImages } from '@/application/products/image-cleanup';
 import { isValidUuid } from '@/application/shared/validation';
 import type { MainCategory } from '@/domain/entities/main-category';
-import type { Product } from '@/domain/entities/product';
+import type { Product, ProductImage } from '@/domain/entities/product';
 import type { Subcategory } from '@/domain/entities/subcategory';
 import type { MainCategoryRepository } from '@/domain/repositories/main-category-repository';
 import type { ProductRepository } from '@/domain/repositories/product-repository';
@@ -8,6 +9,7 @@ import type { SubcategoryRepository } from '@/domain/repositories/subcategory-re
 
 export interface ActiveProductDetails {
   readonly product: Product;
+  readonly images: readonly ProductImage[];
   readonly subcategory: Subcategory;
   readonly mainCategory: MainCategory;
 }
@@ -58,6 +60,17 @@ export class GetActiveProductUseCase {
       return null;
     }
 
-    return { product, subcategory, mainCategory };
+    // The full gallery is fetched only for product details, never for
+    // storefront listings, cards, cart, or checkout.
+    const storedImages = await this.productRepository.findImagesByProductId(
+      product.id,
+    );
+
+    return {
+      product,
+      images: getEffectiveProductImages(product, storedImages),
+      subcategory,
+      mainCategory,
+    };
   }
 }

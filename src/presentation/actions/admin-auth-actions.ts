@@ -39,7 +39,7 @@ export async function loginAdminAction(
 
   // redirect() throws internally, so it must stay outside the try/catch.
   if (result.status === 'authenticated') {
-    redirect('/admin');
+    redirect('/admin/products');
   }
 
   switch (result.status) {

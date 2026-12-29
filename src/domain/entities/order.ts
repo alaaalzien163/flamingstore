@@ -1,7 +1,10 @@
+import type { DeliveryAreaId } from './delivery-area';
+
 export interface CustomerCheckoutInfo {
   readonly fullName: string;
   readonly phoneNumber: string;
-  readonly city: string;
+  readonly deliveryArea: DeliveryAreaId;
+  readonly neighborhood: string;
   readonly address: string | null;
   readonly notes: string | null;
 }

@@ -935,6 +935,21 @@ html[data-sf-splash-dismissed] .sf-welcome-splash {
   display: none !important;
 }
 
+@keyframes sf-gallery-reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sf-gallery-reveal {
+  animation: sf-gallery-reveal 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Directional icons are authored for RTL (forward = left) and mirrored in LTR. */
 [dir="ltr"] .sf-directional-icon {
   transform: scaleX(-1);

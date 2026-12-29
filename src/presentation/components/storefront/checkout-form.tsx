@@ -13,11 +13,16 @@ import { summarizeCart } from '@/application/cart/cart-totals';
 import { formatCents } from '@/application/order/money';
 import {
   MAX_CUSTOMER_ADDRESS_LENGTH,
-  MAX_CUSTOMER_CITY_LENGTH,
   MAX_CUSTOMER_NAME_LENGTH,
+  MAX_CUSTOMER_NEIGHBORHOOD_LENGTH,
   MAX_CUSTOMER_NOTES_LENGTH,
   MAX_CUSTOMER_PHONE_LENGTH,
 } from '@/application/order/validation';
+import {
+  DELIVERY_AREA_IDS,
+  isDeliveryAreaId,
+  type DeliveryAreaId,
+} from '@/domain/entities/delivery-area';
 import { formatNumber } from '@/i18n/format';
 import { getDictionary } from '@/i18n/dictionary';
 import type { Locale } from '@/i18n/locales';
@@ -96,10 +101,12 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
   );
   const copy = getDictionary(locale);
   const t = copy.storefront.checkout;
+  const deliveryAreaLabels = copy.messages.deliveryAreas;
 
   const [fullName, setFullName] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
-  const [city, setCity] = useState('');
+  const [deliveryArea, setDeliveryArea] = useState<DeliveryAreaId | ''>('');
+  const [neighborhood, setNeighborhood] = useState('');
   const [address, setAddress] = useState('');
   const [notes, setNotes] = useState('');
 
@@ -145,7 +152,8 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
   const fieldErrors = state.status === 'error' ? state.fieldErrors : undefined;
   const fullNameError = fieldErrors?.fullName;
   const phoneNumberError = fieldErrors?.phoneNumber;
-  const cityError = fieldErrors?.city;
+  const deliveryAreaError = fieldErrors?.deliveryArea;
+  const neighborhoodError = fieldErrors?.neighborhood;
   const addressError = fieldErrors?.address;
   const notesError = fieldErrors?.notes;
 
@@ -412,30 +420,85 @@ export function CheckoutForm({ locale = 'ar' }: CheckoutFormProps) {
               </div>
 
               <div>
-                <label htmlFor="checkout-city" className={LABEL_CLASS_NAME}>
-                  {t.cityLabel}
+                <label
+                  htmlFor="checkout-delivery-area"
+                  className={LABEL_CLASS_NAME}
+                >
+                  {t.deliveryAreaLabel}
                 </label>
-                <input
-                  id="checkout-city"
-                  name="city"
-                  type="text"
+                <select
+                  id="checkout-delivery-area"
+                  name="deliveryArea"
                   required
-                  maxLength={MAX_CUSTOMER_CITY_LENGTH}
-                  autoComplete="address-level2"
+                  autoComplete="address-level1"
                   disabled={pending}
-                  value={city}
-                  onChange={(event) => setCity(event.target.value)}
-                  aria-invalid={cityError ? true : undefined}
-                  aria-describedby={cityError ? 'checkout-city-error' : undefined}
-                  placeholder={t.cityPlaceholder}
-                  className={INPUT_CLASS_NAME}
-                />
-                {cityError ? (
-                  <p id="checkout-city-error" className={FIELD_ERROR_CLASS_NAME}>
-                    {cityError}
+                  value={deliveryArea}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    setDeliveryArea(isDeliveryAreaId(value) ? value : '');
+                  }}
+                  aria-invalid={deliveryAreaError ? true : undefined}
+                  aria-describedby={
+                    deliveryAreaError
+                      ? 'checkout-delivery-area-error'
+                      : undefined
+                  }
+                  className={`${INPUT_CLASS_NAME} cursor-pointer`}
+                >
+                  <option value="">{t.deliveryAreaPlaceholder}</option>
+                  {DELIVERY_AREA_IDS.map((areaId) => (
+                    <option key={areaId} value={areaId}>
+                      {deliveryAreaLabels[areaId]}
+                    </option>
+                  ))}
+                </select>
+                {deliveryAreaError ? (
+                  <p
+                    id="checkout-delivery-area-error"
+                    className={FIELD_ERROR_CLASS_NAME}
+                  >
+                    {deliveryAreaError}
                   </p>
                 ) : null}
               </div>
+
+              {deliveryArea ? (
+                <div>
+                  <label
+                    htmlFor="checkout-neighborhood"
+                    className={LABEL_CLASS_NAME}
+                  >
+                    {t.neighborhoodLabel}
+                  </label>
+                  <input
+                    id="checkout-neighborhood"
+                    name="neighborhood"
+                    type="text"
+                    required
+                    maxLength={MAX_CUSTOMER_NEIGHBORHOOD_LENGTH}
+                    autoComplete="address-level3"
+                    disabled={pending}
+                    value={neighborhood}
+                    onChange={(event) => setNeighborhood(event.target.value)}
+                    aria-invalid={neighborhoodError ? true : undefined}
+                    aria-describedby={
+                      neighborhoodError
+                        ? 'checkout-neighborhood-error'
+                        : undefined
+                    }
+                    placeholder={t.neighborhoodPlaceholder}
+                    className={INPUT_CLASS_NAME}
+                  />
+                  {neighborhoodError ? (
+                    <p
+                      id="checkout-neighborhood-error"
+                      className={FIELD_ERROR_CLASS_NAME}
+                    >
+                      {neighborhoodError}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
 
               <div>
                 <label htmlFor="checkout-address" className={LABEL_CLASS_NAME}>

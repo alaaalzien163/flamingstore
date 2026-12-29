@@ -9,8 +9,6 @@ import {
   type AdminNavItem,
 } from '@/presentation/config/admin-navigation';
 import {
-  AdminsIcon,
-  DashboardIcon,
   MainCategoriesIcon,
   ProductsIcon,
   StoreProfileIcon,
@@ -24,8 +22,6 @@ interface AdminNavigationProps {
 
 function NavIcon({ name, ...props }: IconProps & { readonly name: AdminNavIcon }) {
   switch (name) {
-    case 'dashboard':
-      return <DashboardIcon {...props} />;
     case 'mainCategories':
       return <MainCategoriesIcon {...props} />;
     case 'subcategories':
@@ -34,16 +30,10 @@ function NavIcon({ name, ...props }: IconProps & { readonly name: AdminNavIcon }
       return <ProductsIcon {...props} />;
     case 'storeProfile':
       return <StoreProfileIcon {...props} />;
-    case 'admins':
-      return <AdminsIcon {...props} />;
   }
 }
 
 function isActiveRoute(pathname: string, item: AdminNavItem): boolean {
-  if (item.href === '/admin') {
-    return pathname === '/admin';
-  }
-
   return pathname === item.href || pathname.startsWith(`${item.href}/`);
 }
 

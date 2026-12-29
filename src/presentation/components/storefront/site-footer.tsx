@@ -22,6 +22,8 @@ import {
 import { StorefrontImage } from './storefront-image';
 
 const DEFAULT_PUBLIC_LOGO_URL = '/logo.PNG';
+const STORE_GOOGLE_MAPS_URL =
+  'https://maps.app.goo.gl/ZwaAUND7zmF19NQB9?g_st=ic';
 
 interface ContactLink {
   readonly id: 'whatsapp' | 'instagram' | 'facebook';
@@ -154,9 +156,34 @@ function FooterContent({
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-sf-accent-light">
                 {t.footer.locationLabel}
               </p>
-              <p className="mt-1.5 max-w-sm text-sm leading-7 text-sf-text-secondary">
-                {t.footer.locationValue}
-              </p>
+              <ul className="mt-3 space-y-3">
+                <li>
+                  <p className="text-xs font-semibold text-sf-text-primary">
+                    {t.footer.branchOneLabel}
+                  </p>
+                  <p className="mt-0.5 max-w-sm text-sm leading-7 text-sf-text-secondary">
+                    {t.footer.branchOneValue}
+                  </p>
+                </li>
+                <li>
+                  <p className="text-xs font-semibold text-sf-text-primary">
+                    {t.footer.branchTwoLabel}
+                  </p>
+                  <p className="mt-0.5 max-w-sm text-sm leading-7 text-sf-text-secondary">
+                    {t.footer.branchTwoValue}
+                  </p>
+                </li>
+              </ul>
+              <a
+                href={STORE_GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl border border-brand-sand/25 bg-brand-olive/25 px-3.5 py-2 text-xs font-semibold text-sf-accent-light transition-colors hover:border-brand-sand/55 hover:bg-brand-olive/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-accent-light"
+              >
+                {t.footer.mapAction}
+                <ExternalLinkIcon className="size-3.5" />
+                <span className="sr-only">{t.footer.opensInNewTab}</span>
+              </a>
             </div>
           </div>
 

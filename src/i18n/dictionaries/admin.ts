@@ -25,8 +25,6 @@ const ar = {
     storeProfileTitle: 'ملف المتجر',
     storeProfileDescription:
       'إدارة هوية المتجر ومحتوى الواجهة الرئيسية وروابط التواصل والعملة في FlamingStore.',
-    adminsTitle: 'حسابات المسؤولين',
-    adminsDescription: 'إدارة حسابات المسؤولين المصرح لهم بالوصول إلى لوحة التحكم.',
   },
   shell: {
     adminConsole: 'لوحة التحكم',
@@ -38,20 +36,16 @@ const ar = {
     sectionsAria: 'أقسام الإدارة',
   },
   nav: {
-    dashboard: 'لوحة التحكم',
     mainCategories: 'الأقسام الرئيسية',
     subcategories: 'الأقسام الفرعية',
     products: 'المنتجات',
     storeProfile: 'ملف المتجر',
-    admins: 'المسؤولون',
   },
   navDescriptions: {
-    dashboard: 'نظرة عامة على مساحة العمل ووصول سريع إلى كل وحدة إدارية.',
     mainCategories: 'المجموعات الرئيسية التي تنظّم كتالوج FlamingStore.',
     subcategories: 'تقسيم الأقسام الرئيسية إلى أقسام فرعية مختصة بمعدات الصيد.',
     products: 'منتجات معدات الصيد والأسعار والصور والتوفر.',
     storeProfile: 'هوية المتجر ومحتوى الواجهة وروابط التواصل والعملة.',
-    admins: 'إنشاء حسابات مسؤولين إضافية وإدارة من يملك صلاحية الوصول إلى لوحة التحكم.',
   },
   login: {
     sideTitle: 'أدر متجرك من مساحة عمل واحدة مركّزة.',
@@ -86,30 +80,9 @@ const ar = {
         'خدمة الإدارة غير متاحة مؤقتاً. يرجى المحاولة بعد قليل.',
     },
   },
-  dashboard: {
-    eyebrow: 'نظرة عامة',
-    title: 'لوحة التحكم',
-    description:
-      'مساحة عمل إدارة FlamingStore جاهزة. استخدم التنقل للتنقل بين وحدات الكتالوج والمتجر.',
-    foundationSr: 'حالة الأساس',
-    foundationAccessTitle: 'وصول للمسؤولين فقط',
-    foundationAccessDescription:
-      'يتم التحقق من كل زيارة للإدارة على الخادم عبر جدول admin_users.',
-    foundationSessionsTitle: 'جلسات قائمة على ملفات تعريف الارتباط',
-    foundationSessionsDescription:
-      'تبقى جلسات Supabase Auth في ملفات تعريف الارتباط ويتم تحديثها عبر Next.js Proxy.',
-    foundationModulesTitle: 'وحدات الكتالوج جاهزة',
-    foundationModulesDescription:
-      'شاشات الأقسام والمنتجات وملف المتجر جاهزة للمرحلة التالية.',
-    modulesEyebrow: 'وحدات المتجر',
-    modulesTitle: 'إدارة FlamingStore',
-    modulesDescription: 'تصل مسارات إنشاء وتعديل البيانات في المرحلة التالية.',
-    openModule: 'فتح الوحدة',
-  },
   common: {
     catalogEyebrow: 'الكتالوج',
     storefrontEyebrow: 'الواجهة',
-    backToDashboard: 'العودة إلى لوحة التحكم',
     active: 'نشط',
     inactive: 'غير نشط',
     inactiveSuffix: ' (غير نشط)',
@@ -373,20 +346,20 @@ const ar = {
       eyebrow: 'الكتالوج',
       title: 'منتج جديد',
       description:
-        'أضف منتج معدات صيد مع سعر اختياري وموقع في الكتالوج وصورة تُرفع مباشرة إلى Supabase Storage.',
+        'أضف منتج معدات صيد مع سعر اختياري وموقع في الكتالوج وصور تُرفع مباشرة إلى Supabase Storage.',
     },
     editPage: {
       back: 'العودة إلى المنتجات',
       eyebrow: 'الكتالوج',
       title: 'تعديل المنتج',
-      description: 'تحديث «{name}» أو استبدال صورته.',
+      description: 'تحديث «{name}» أو صوره.',
     },
     form: {
       detailsEyebrow: 'تفاصيل المنتج',
       createDescription:
         'أضف منتج معدات صيد تحت قسم فرعي لتنمية كتالوج FlamingStore.',
       editDescription:
-        'حدّث موقع المنتج في الكتالوج أو الاسم أو الوصف أو السعر أو ترتيب العرض أو الحالة أو استبدل الصورة.',
+        'حدّث موقع المنتج في الكتالوج أو الاسم أو الوصف أو السعر أو ترتيب العرض أو الحالة أو صور المنتج.',
       mainCategoryLabel: 'القسم الرئيسي',
       subcategoryLabel: 'القسم الفرعي',
       selectMainCategory: 'اختر قسماً رئيسياً',
@@ -420,21 +393,30 @@ const ar = {
       priceLabel: 'السعر',
       pricePlaceholder: 'اتركه فارغاً أو أدخل سعراً',
       priceCurrencySuffix: 'عملة المتجر',
-      priceHelp:
-        'اترك السعر فارغاً لحفظه كـ NULL وعرض «السعر عند الطلب». أو أدخل مبلغاً غير سالب بعملة المتجر بمنزلتين عشريتين كحد أقصى، والحد الأقصى {max}.',
       statusHelp:
         'تبقى المنتجات غير النشطة في قاعدة البيانات وتُخفى من الواجهة.',
-      imageEyebrow: 'صورة المنتج',
-      imageCreateTitle: 'رفع صورة',
-      imageEditTitle: 'الصورة الحالية أو البديلة',
-      imageDescription:
-        'تُرفع الصورة مباشرة إلى Supabase Storage ضمن مجلد products. يُحفظ مسار التخزين فقط على المنتج.',
-      imageLabel: 'صورة المنتج',
+      imageEyebrow: 'صور المنتج',
+      imageCreateTitle: 'إضافة صور المنتج',
+      imageEditTitle: 'إدارة صور المنتج',
+      imageLabel: 'صور المنتج',
       previewSelectedAlt: 'معاينة صورة المنتج المحددة',
+      previewNewAlt: 'معاينة صورة جديدة رقم {index}',
       previewCurrentAlt: 'الصورة الحالية لـ {name}',
       previewCurrentFallbackName: 'المنتج',
-      noImageStored: 'لا توجد صورة محفوظة لهذا المنتج',
-      noImageSelected: 'لم يتم اختيار صورة بعد',
+      imageCount: '{count} / {max} صور',
+      imageLimitReached: 'تم الوصول إلى الحد الأقصى لعدد الصور.',
+      imagesHelp:
+        'JPEG أو PNG أو WebP فقط، بحد أقصى 5 ميغابايت لكل صورة وحتى 4 صور. الصورة الرئيسية تظهر في بطاقات المنتجات والسلة وإتمام الطلب.',
+      imagesHelpEdit:
+        'أضف صوراً جديدة أو أزل الصور الحالية قبل الحفظ. تبقى الصور المحفوظة كما هي إلا إذا أزلتها.',
+      chooseImagesFromDevice: 'اختر صورة أو أكثر من جهازك.',
+      removeImageAria: 'إزالة الصورة {index}',
+      primaryImageBadge: 'الصورة الرئيسية',
+      setPrimaryImage: 'تعيين كصورة رئيسية',
+      primaryImageAria: 'تعيين الصورة {index} كصورة رئيسية',
+      newImageBadge: 'جديدة',
+      noImageStored: 'لا توجد صور محفوظة لهذا المنتج',
+      noImageSelected: 'لم يتم اختيار صور بعد',
       createButton: 'إنشاء المنتج',
       creatingButton: 'جارٍ إنشاء المنتج…',
     },
@@ -472,42 +454,14 @@ const ar = {
       created: 'تم إنشاء المنتج.',
       updated: 'تم تحديث المنتج.',
       updatedImageCleanupWarning:
-        'تم تحديث المنتج، لكن تعذّر حذف الصورة السابقة من Supabase Storage. قد يظل ملف الصورة القديم موجوداً ويجب تنظيفه يدوياً.',
+        'تم تحديث المنتج، لكن تعذّر حذف صورة أو أكثر من الصور السابقة من Supabase Storage. قد تظل ملفات الصور القديمة موجودة ويجب تنظيفها يدوياً.',
       activated: 'تم تفعيل المنتج.',
       deactivated:
         'تم إلغاء تفعيل المنتج. يبقى محفوظاً في قاعدة البيانات.',
       deleted: 'تم حذف المنتج.',
       deletedImageCleanupWarning:
-        'تم حذف المنتج، لكن تعذّر حذف صورته من Supabase Storage. قد يظل ملف الصورة موجوداً ويجب تنظيفه يدوياً.',
+        'تم حذف المنتج، لكن تعذّر حذف صورة أو أكثر من صوره من Supabase Storage. قد تظل ملفات الصور موجودة ويجب تنظيفها يدوياً.',
     },
-  },
-  admins: {
-    eyebrow: 'الصلاحيات',
-    title: 'حسابات المسؤولين',
-    description:
-      'أنشئ حسابات مسؤولين إضافية وأدر من يملك صلاحية الوصول إلى لوحة التحكم. يجب أن يكون كل مسؤول حساب مصادقة مسجّلاً في جدول admin_users.',
-    notConfiguredTitle: 'إعداد الخادم مطلوب',
-    notConfiguredDescription:
-      'إنشاء حسابات المسؤولين يتطلب مفتاح SUPABASE_SERVICE_ROLE_KEY على الخادم فقط. أضفه إلى متغيرات بيئة الخادم دون بادئة NEXT_PUBLIC ثم أعد تشغيل التطبيق. تظل بقية لوحة التحكم متاحة.',
-    configEnvLabel: 'المتغير المطلوب:',
-    formTitle: 'إنشاء حساب مسؤول جديد',
-    formDescription:
-      'يُنشئ النموذج حساب مصادقة مؤكد البريد الإلكتروني وكلمة المرور ثم يسجّل معرّفه في جدول admin_users. لا يمكن استخدام بريد حسابك الحالي.',
-    emailLabel: 'البريد الإلكتروني',
-    emailPlaceholder: 'admin@example.com',
-    passwordLabel: 'كلمة المرور',
-    passwordPlaceholder: '8 أحرف على الأقل',
-    passwordHelp:
-      '8 أحرف على الأقل. شارك كلمة المرور مع المسؤول الجديد عبر قناة آمنة.',
-    submit: 'إنشاء حساب مسؤول',
-    submitting: 'جارٍ إنشاء الحساب…',
-    listTitle: 'المسؤولون المسجلون',
-    listCount: '{count} مسؤول',
-    listEmpty: 'لا توجد حسابات مسؤولين مسجلة.',
-    listLoadFailed: 'تعذّر تحميل قائمة المسؤولين.',
-    adminSince: 'أضيف في',
-    currentAdminBadge: 'أنت',
-    noticeCreated: 'تم إنشاء حساب المسؤول وتفعيل الوصول إليه.',
   },
   storeProfile: {
     eyebrow: 'الواجهة',
@@ -644,8 +598,6 @@ const en = {
     storeProfileTitle: 'Store Profile',
     storeProfileDescription:
       'Manage store identity, homepage hero content, contact links, and currency for FlamingStore.',
-    adminsTitle: 'Admin accounts',
-    adminsDescription: 'Manage administrator accounts allowed to access the admin console.',
   },
   shell: {
     adminConsole: 'Admin Console',
@@ -657,21 +609,17 @@ const en = {
     sectionsAria: 'Admin sections',
   },
   nav: {
-    dashboard: 'Dashboard',
     mainCategories: 'Main Categories',
     subcategories: 'Subcategories',
     products: 'Products',
     storeProfile: 'Store Profile',
-    admins: 'Admins',
   },
   navDescriptions: {
-    dashboard: 'Workspace overview and quick access to every admin module.',
     mainCategories: 'Top-level groups that organize the FlamingStore catalog.',
     subcategories:
       'Refine main categories into focused fishing gear sections.',
     products: 'Fishing gear items, pricing, images, and availability.',
     storeProfile: 'Store identity, hero content, contact links, and currency.',
-    admins: 'Create additional admin accounts and manage who can access the admin console.',
   },
   login: {
     sideTitle: 'Run your store from one focused workspace.',
@@ -707,30 +655,9 @@ const en = {
         'The admin service is temporarily unavailable. Please try again shortly.',
     },
   },
-  dashboard: {
-    eyebrow: 'Overview',
-    title: 'Dashboard',
-    description:
-      'Your FlamingStore admin workspace is ready. Use the navigation to move between the catalog and store modules.',
-    foundationSr: 'Foundation status',
-    foundationAccessTitle: 'Admin-only access',
-    foundationAccessDescription:
-      'Every admin visit is verified on the server against the admin_users table.',
-    foundationSessionsTitle: 'Cookie-based sessions',
-    foundationSessionsDescription:
-      'Supabase Auth sessions stay in cookies and are refreshed by Next.js Proxy.',
-    foundationModulesTitle: 'Catalog modules staged',
-    foundationModulesDescription:
-      'Categories, products, and store profile screens are ready for the next phase.',
-    modulesEyebrow: 'Store modules',
-    modulesTitle: 'Manage FlamingStore',
-    modulesDescription: 'CRUD workflows arrive in the next phase.',
-    openModule: 'Open module',
-  },
   common: {
     catalogEyebrow: 'Catalog',
     storefrontEyebrow: 'Storefront',
-    backToDashboard: 'Back to dashboard',
     active: 'Active',
     inactive: 'Inactive',
     inactiveSuffix: ' (inactive)',
@@ -997,20 +924,20 @@ const en = {
       eyebrow: 'Catalog',
       title: 'New product',
       description:
-        'Add a fishing gear product with optional pricing, catalog placement, and an image uploaded directly to Supabase Storage.',
+        'Add a fishing gear product with optional pricing, catalog placement, and images uploaded directly to Supabase Storage.',
     },
     editPage: {
       back: 'Back to products',
       eyebrow: 'Catalog',
       title: 'Edit product',
-      description: 'Update “{name}” or replace its image.',
+      description: 'Update “{name}” or its images.',
     },
     form: {
       detailsEyebrow: 'Product details',
       createDescription:
         'Add a fishing gear product under a subcategory to grow the FlamingStore catalog.',
       editDescription:
-        'Update the catalog placement, name, description, price, display order, status, or replace its image.',
+        'Update the catalog placement, name, description, price, display order, status, or product images.',
       mainCategoryLabel: 'Main category',
       subcategoryLabel: 'Subcategory',
       selectMainCategory: 'Select a main category',
@@ -1045,21 +972,30 @@ const en = {
       priceLabel: 'Price',
       pricePlaceholder: 'Leave empty or enter an amount',
       priceCurrencySuffix: 'Store currency',
-      priceHelp:
-        'Leave the price empty to store SQL NULL and show “Price on request”. Otherwise enter a non-negative amount in the store currency with up to 2 decimal places. Maximum {max}.',
       statusHelp:
         'Inactive products remain in the database and are hidden from the storefront.',
-      imageEyebrow: 'Product image',
-      imageCreateTitle: 'Upload an image',
-      imageEditTitle: 'Current or replacement image',
-      imageDescription:
-        'The image is uploaded directly to Supabase Storage under the products folder. Only its Storage path is saved on the product.',
-      imageLabel: 'Product image',
+      imageEyebrow: 'Product images',
+      imageCreateTitle: 'Add product images',
+      imageEditTitle: 'Manage product images',
+      imageLabel: 'Product images',
       previewSelectedAlt: 'Selected product image preview',
+      previewNewAlt: 'New image preview {index}',
       previewCurrentAlt: 'Current image for {name}',
       previewCurrentFallbackName: 'product',
-      noImageStored: 'No image stored for this product',
-      noImageSelected: 'No image selected yet',
+      imageCount: '{count} / {max} images',
+      imageLimitReached: 'Maximum number of images reached.',
+      imagesHelp:
+        'JPEG, PNG, or WebP only, up to 5 MB each and up to 4 images. The primary image appears on product cards, cart, and checkout.',
+      imagesHelpEdit:
+        'Add new images or remove current ones before saving. Saved images stay unchanged unless you remove them.',
+      chooseImagesFromDevice: 'Choose one or more images from your device.',
+      removeImageAria: 'Remove image {index}',
+      primaryImageBadge: 'Primary image',
+      setPrimaryImage: 'Set as primary',
+      primaryImageAria: 'Set image {index} as primary image',
+      newImageBadge: 'New',
+      noImageStored: 'No images stored for this product',
+      noImageSelected: 'No images selected yet',
       createButton: 'Create product',
       creatingButton: 'Creating product…',
     },
@@ -1097,41 +1033,13 @@ const en = {
       created: 'Product created.',
       updated: 'Product updated.',
       updatedImageCleanupWarning:
-        'Product updated, but the previous image could not be removed from Supabase Storage. The old image file may still exist and should be cleaned up manually.',
+        'Product updated, but one or more previous images could not be removed from Supabase Storage. The old image files may still exist and should be cleaned up manually.',
       activated: 'Product activated.',
       deactivated: 'Product deactivated. It remains saved in the database.',
       deleted: 'Product deleted.',
       deletedImageCleanupWarning:
-        'Product deleted, but its image could not be removed from Supabase Storage. The image file may still exist and should be cleaned up manually.',
+        'Product deleted, but one or more of its images could not be removed from Supabase Storage. The image files may still exist and should be cleaned up manually.',
     },
-  },
-  admins: {
-    eyebrow: 'Access',
-    title: 'Admin accounts',
-    description:
-      'Create additional administrator accounts and manage who can access the admin console. Every admin must have an auth account registered in the admin_users table.',
-    notConfiguredTitle: 'Server setup required',
-    notConfiguredDescription:
-      'Creating admin accounts requires SUPABASE_SERVICE_ROLE_KEY on the server only. Add it to the server environment without the NEXT_PUBLIC prefix, then restart the app. The rest of the admin console remains available.',
-    configEnvLabel: 'Required variable:',
-    formTitle: 'Create a new admin account',
-    formDescription:
-      'The form creates a confirmed email/password auth account, then registers its user id in the admin_users table. You cannot use your own email address.',
-    emailLabel: 'Email address',
-    emailPlaceholder: 'admin@example.com',
-    passwordLabel: 'Password',
-    passwordPlaceholder: 'At least 8 characters',
-    passwordHelp:
-      'At least 8 characters. Share the password with the new administrator over a secure channel.',
-    submit: 'Create admin account',
-    submitting: 'Creating account…',
-    listTitle: 'Registered administrators',
-    listCount: '{count} administrators',
-    listEmpty: 'No administrator accounts are registered yet.',
-    listLoadFailed: 'Could not load the administrator list.',
-    adminSince: 'Added',
-    currentAdminBadge: 'You',
-    noticeCreated: 'Administrator account created and access enabled.',
   },
   storeProfile: {
     eyebrow: 'Storefront',

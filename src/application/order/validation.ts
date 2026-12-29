@@ -1,11 +1,15 @@
 import { normalizePhoneNumber } from '@/application/shared/phone';
+import {
+  isDeliveryAreaId,
+  type DeliveryAreaId,
+} from '@/domain/entities/delivery-area';
 import { interpolate } from '@/i18n/format';
 import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales';
 import { getMessages } from '@/i18n/messages';
 import type { CustomerCheckoutInfo } from '@/domain/entities/order';
 
 export const MAX_CUSTOMER_NAME_LENGTH = 100;
-export const MAX_CUSTOMER_CITY_LENGTH = 100;
+export const MAX_CUSTOMER_NEIGHBORHOOD_LENGTH = 150;
 export const MAX_CUSTOMER_ADDRESS_LENGTH = 250;
 export const MAX_CUSTOMER_NOTES_LENGTH = 500;
 export const MAX_CUSTOMER_PHONE_LENGTH = 40;
@@ -13,7 +17,8 @@ export const MAX_CUSTOMER_PHONE_LENGTH = 40;
 export interface CustomerFieldErrors {
   readonly fullName?: string;
   readonly phoneNumber?: string;
-  readonly city?: string;
+  readonly deliveryArea?: string;
+  readonly neighborhood?: string;
   readonly address?: string;
   readonly notes?: string;
 }
@@ -21,7 +26,8 @@ export interface CustomerFieldErrors {
 export interface CustomerInfoInput {
   readonly fullName: string;
   readonly phoneNumber: string;
-  readonly city: string;
+  readonly deliveryArea: string;
+  readonly neighborhood: string;
   readonly address: string;
   readonly notes: string;
 }
@@ -42,14 +48,16 @@ export function validateCustomerInfo(
 ): CustomerValidationResult {
   const fullName = input.fullName.trim();
   const phoneNumber = input.phoneNumber.trim();
-  const city = input.city.trim();
+  const rawDeliveryArea = input.deliveryArea.trim();
+  const neighborhood = input.neighborhood.trim();
   const address = input.address.trim();
   const notes = input.notes.trim();
   const messages = getMessages(locale);
   const fieldErrors: {
     fullName?: string;
     phoneNumber?: string;
-    city?: string;
+    deliveryArea?: string;
+    neighborhood?: string;
     address?: string;
     notes?: string;
   } = {};
@@ -72,12 +80,25 @@ export function validateCustomerInfo(
     fieldErrors.phoneNumber = messages.customer.phoneInvalidInternational;
   }
 
-  if (!city) {
-    fieldErrors.city = messages.customer.cityRequired;
-  } else if (city.length > MAX_CUSTOMER_CITY_LENGTH) {
-    fieldErrors.city = interpolate(messages.customer.cityTooLong, {
-      max: MAX_CUSTOMER_CITY_LENGTH,
-    });
+  let deliveryArea: DeliveryAreaId | null = null;
+
+  if (!rawDeliveryArea) {
+    fieldErrors.deliveryArea = messages.customer.deliveryAreaRequired;
+  } else if (!isDeliveryAreaId(rawDeliveryArea)) {
+    fieldErrors.deliveryArea = messages.customer.deliveryAreaInvalid;
+  } else {
+    deliveryArea = rawDeliveryArea;
+  }
+
+  if (!neighborhood) {
+    fieldErrors.neighborhood = messages.customer.neighborhoodRequired;
+  } else if (neighborhood.length > MAX_CUSTOMER_NEIGHBORHOOD_LENGTH) {
+    fieldErrors.neighborhood = interpolate(
+      messages.customer.neighborhoodTooLong,
+      {
+        max: MAX_CUSTOMER_NEIGHBORHOOD_LENGTH,
+      },
+    );
   }
 
   if (address.length > MAX_CUSTOMER_ADDRESS_LENGTH) {
@@ -92,7 +113,7 @@ export function validateCustomerInfo(
     });
   }
 
-  if (Object.keys(fieldErrors).length > 0) {
+  if (Object.keys(fieldErrors).length > 0 || !deliveryArea) {
     return { valid: false, fieldErrors };
   }
 
@@ -101,7 +122,8 @@ export function validateCustomerInfo(
     value: {
       fullName,
       phoneNumber,
-      city,
+      deliveryArea,
+      neighborhood,
       address: address || null,
       notes: notes || null,
     },
