@@ -50,10 +50,11 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
     serverActions: {
-      // Image uploads are capped at 5 MB each in the application layer. The
-      // store profile can submit a logo and hero image together, so allow room
-      // for both files plus multipart boundaries and form fields.
-      bodySizeLimit: '12mb',
+      // Image uploads are capped at 5 MB each in the application layer. A
+      // product can submit up to 4 images (20 MB total), and the store profile
+      // can submit a logo and hero image together, so leave room for multipart
+      // boundaries and form fields.
+      bodySizeLimit: '24mb',
     },
   },
   cacheComponents: true,

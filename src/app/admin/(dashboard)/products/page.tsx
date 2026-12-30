@@ -8,7 +8,9 @@ import {
 } from '@/application/products/list-query';
 import type { AdminDictionary } from '@/i18n/dictionaries/admin';
 import { formatNumber, interpolate } from '@/i18n/format';
+import { unstable_rethrow } from 'next/navigation';
 import { getListProductsUseCase } from '@/infrastructure/container';
+import { classifySupabaseError } from '@/infrastructure/supabase/query-error';
 import { getPublicStorageImageUrl } from '@/infrastructure/supabase/storage';
 import {
   MainCategoriesIcon,
@@ -27,6 +29,7 @@ import {
   type ProductFilterMainCategoryOption,
   type ProductFilterSubcategoryOption,
 } from '@/presentation/components/admin/products/product-list-filters';
+import { ProductLoadError } from '@/presentation/components/admin/products/product-load-error';
 import {
   getProductNotice,
   ProductNotice,
@@ -88,8 +91,41 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   const notice = getProductNotice(params.notice, locale);
 
   const listUseCase = await getListProductsUseCase();
-  const [{ items: products, mainCategories, subcategories }, storefrontProfile] =
-    await Promise.all([listUseCase.execute(query), getStorefrontProfile()]);
+  const loaded = await Promise.all([
+    listUseCase.execute(query),
+    getStorefrontProfile(),
+  ]).then(
+    ([list, storefrontProfile]) =>
+      ({ ok: true as const, list, storefrontProfile }),
+    (error: unknown) => {
+      unstable_rethrow(error);
+
+      const failure = classifySupabaseError(error);
+
+      if (failure.category === 'unknown') {
+        throw error;
+      }
+
+      // The repository has already logged the structured Supabase error.
+      // Keep this message short, static, and free of credentials or user data.
+      console.error(
+        `Admin products page data load failed (category=${failure.category}${
+          failure.code ? `, code=${failure.code}` : ''
+        }${failure.status !== null ? `, status=${failure.status}` : ''})`,
+      );
+
+      return { ok: false as const, category: failure.category };
+    },
+  );
+
+  if (!loaded.ok) {
+    return <ProductLoadError locale={locale} category={loaded.category} />;
+  }
+
+  const {
+    list: { items: products, mainCategories, subcategories },
+    storefrontProfile,
+  } = loaded;
 
   const items: ProductListItem[] = products.map((product) => ({
     id: product.id,

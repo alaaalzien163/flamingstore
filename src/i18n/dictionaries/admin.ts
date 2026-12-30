@@ -565,6 +565,12 @@ const ar = {
     productsHeading: 'تعذّر تحميل بيانات المنتجات',
     productsDescription:
       'تعذّر تحميل صفحة المنتجات حالياً. يرجى التحقق من اتصالك والمحاولة مرة أخرى.',
+    productsNetworkDescription:
+      'تعذّر الاتصال بخدمة FlamingStore. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.',
+    productsAuthDescription:
+      'انتهت صلاحية جلسة المسؤول أو تعذّر التحقق منها. يرجى تسجيل الدخول مرة أخرى ثم المحاولة.',
+    productsDatabaseDescription:
+      'تعذّر قراءة بيانات المنتجات من قاعدة البيانات. يرجى المحاولة مرة أخرى، وإذا استمرت المشكلة فتحقق من صلاحيات حساب المسؤول.',
   },
   loading: {
     mainCategories: 'جارٍ تحميل الأقسام الرئيسية…',
@@ -1143,6 +1149,12 @@ const en = {
     productsHeading: 'Could not load product data',
     productsDescription:
       "We couldn't load this product page right now. Please check your connection and try again.",
+    productsNetworkDescription:
+      "We couldn't reach the FlamingStore service. Check your internet connection and try again.",
+    productsAuthDescription:
+      'Your admin session has expired or could not be verified. Sign in again and retry.',
+    productsDatabaseDescription:
+      "The product data could not be read from the database. Try again, and if the problem continues, check the administrator account permissions.",
   },
   loading: {
     mainCategories: 'Loading main categories…',

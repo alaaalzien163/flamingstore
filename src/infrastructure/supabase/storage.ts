@@ -85,6 +85,66 @@ export function getPublicStorageImageUrl(
   return `${supabaseUrl}/storage/v1/object/public/${STORAGE_IMAGE_BUCKET}/${encodedPath}`;
 }
 
+interface SafeStorageErrorDetails {
+  readonly name: string | null;
+  readonly message: string | null;
+  readonly code: string | null;
+  readonly status: number | null;
+}
+
+function describeStorageError(error: unknown): SafeStorageErrorDetails {
+  if (typeof error !== 'object' || error === null) {
+    return {
+      name: null,
+      message: typeof error === 'string' ? error : null,
+      code: null,
+      status: null,
+    };
+  }
+
+  const record = error as Record<string, unknown>;
+  const text = (value: unknown): string | null =>
+    typeof value === 'string' && value.trim().length > 0 ? value : null;
+  const numberOrNull = (value: unknown): number | null =>
+    typeof value === 'number' && Number.isFinite(value) ? value : null;
+
+  return {
+    name: text(record.name),
+    message: text(record.message) ?? text(record.error),
+    code: text(record.code),
+    status: numberOrNull(record.status) ?? numberOrNull(record.statusCode),
+  };
+}
+
+function logStorageFailure(
+  operation: 'upload' | 'remove',
+  error: unknown,
+): SafeStorageErrorDetails {
+  const details = describeStorageError(error);
+
+  console.error(
+    `Supabase Storage ${operation} failed`,
+    JSON.stringify({
+      source: 'supabase-storage',
+      operation,
+      bucket: STORAGE_IMAGE_BUCKET,
+      error: details,
+    }),
+  );
+
+  return details;
+}
+
+function formatStorageFailure(
+  operation: 'upload' | 'remove',
+  details: SafeStorageErrorDetails,
+): string {
+  const status =
+    details.status !== null ? `status ${details.status}` : 'unknown status';
+  const code = details.code ? `, code ${details.code}` : '';
+  return `Supabase Storage ${operation} failed (${status}${code})`;
+}
+
 async function uploadImageObject(
   supabase: SupabaseClient<Database>,
   folder: string,
@@ -103,9 +163,8 @@ async function uploadImageObject(
     });
 
   if (error) {
-    throw new Error(
-      `Supabase Storage upload failed (${error.status ?? 'unknown status'})`,
-    );
+    const details = logStorageFailure('upload', error);
+    throw new Error(formatStorageFailure('upload', details));
   }
 
   return data.path;
@@ -129,9 +188,8 @@ async function removeImageObject(
     .remove([path]);
 
   if (error) {
-    throw new Error(
-      `Supabase Storage remove failed (${error.status ?? 'unknown status'})`,
-    );
+    const details = logStorageFailure('remove', error);
+    throw new Error(formatStorageFailure('remove', details));
   }
 }
 
