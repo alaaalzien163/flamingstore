@@ -13,7 +13,7 @@ function SkeletonPulse({ className }: { readonly className: string }) {
 }
 
 const GRID_CLASS =
-  'grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7';
+  'grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7';
 
 export function CategoryGridSkeleton({ count = 6 }: { readonly count?: number }) {
   const locale = useDocumentLocale();
@@ -27,10 +27,10 @@ export function CategoryGridSkeleton({ count = 6 }: { readonly count?: number })
           <li
             key={index}
             aria-hidden="true"
-            className="overflow-hidden rounded-2xl border border-sf-border/45 bg-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.22)]"
+            className="min-w-0 overflow-hidden rounded-2xl border border-sf-border/45 bg-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.22)]"
           >
             <div className="aspect-[4/3] w-full animate-pulse bg-sf-surface-accent/45 motion-reduce:animate-none" />
-            <div className="px-5 py-4">
+            <div className="px-3 py-3 sm:px-5 sm:py-4">
               <SkeletonPulse className="h-5 w-2/3" />
             </div>
           </li>
@@ -52,12 +52,12 @@ export function ProductGridSkeleton({ count = 6 }: { readonly count?: number }) 
           <li
             key={index}
             aria-hidden="true"
-            className="overflow-hidden rounded-2xl border border-sf-border/45 bg-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.22)]"
+            className="min-w-0 overflow-hidden rounded-2xl border border-sf-border/45 bg-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.22)]"
           >
             <div className="aspect-square w-full animate-pulse bg-sf-surface-accent/45 motion-reduce:animate-none" />
-            <div className="space-y-3 px-5 py-5">
+            <div className="space-y-2 px-3 py-3 sm:space-y-3 sm:px-5 sm:py-5">
               <SkeletonPulse className="h-5 w-3/4" />
-              <SkeletonPulse className="h-4 w-24" />
+              <SkeletonPulse className="h-4 w-24 max-w-full" />
               <div
                 aria-hidden="true"
                 className="h-10 w-full animate-pulse rounded-xl bg-sf-surface-accent/40 motion-reduce:animate-none"

@@ -89,15 +89,17 @@ export function AddToCartButton({
   }
 
   return (
-    <div className="space-y-2">
+    <div className="min-w-0 space-y-2">
       <button
         type="button"
         onClick={handleAddToCart}
         aria-label={interpolate(t.addToCartAria, { name: productName })}
-        className="sf-button-primary w-full px-4 py-2.5 text-sm"
+        className="sf-button-primary w-full min-w-0 gap-1.5 px-2 py-2.5 text-xs sm:gap-2 sm:px-4 sm:text-sm"
       >
-        <CartIcon className="size-4" />
-        {t.addToCart}
+        <CartIcon className="size-3.5 shrink-0 sm:size-4" />
+        <span className="min-w-0 text-center leading-tight">
+          {t.addToCart}
+        </span>
       </button>
       <div
         role="status"

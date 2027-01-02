@@ -28,14 +28,14 @@ export function ProductCard({
   const t = getDictionary(locale).storefront;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sf-border/55 bg-gradient-to-b from-sf-surface-secondary to-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition duration-300 hover:-translate-y-1 hover:border-sf-accent-light/60 hover:shadow-[0_24px_55px_rgba(0,0,0,0.4)] motion-reduce:transform-none motion-reduce:transition-none">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-sf-border/55 bg-gradient-to-b from-sf-surface-secondary to-sf-surface shadow-[0_18px_45px_rgba(0,0,0,0.28)] transition duration-300 hover:-translate-y-1 hover:border-sf-accent-light/60 hover:shadow-[0_24px_55px_rgba(0,0,0,0.4)] motion-reduce:transform-none motion-reduce:transition-none">
       <div className="relative aspect-square w-full overflow-hidden bg-sf-surface">
         <StorefrontImage
           src={imageUrl}
           alt={interpolate(t.subcategories.productImageAlt, {
             name: product.name,
           })}
-          sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 360px, 50vw"
           imageClassName="object-cover transition duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none"
         />
         <div
@@ -50,8 +50,8 @@ export function ProductCard({
           className="absolute inset-0 rounded-t-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sf-accent-light"
         />
       </div>
-      <div className="flex flex-1 flex-col gap-3 px-5 py-5">
-        <h3 className="break-words text-base font-semibold leading-7 tracking-tight text-sf-text-primary">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 px-3 py-3 sm:gap-3 sm:px-5 sm:py-5">
+        <h3 className="min-w-0 break-words text-sm font-semibold leading-5 tracking-tight text-sf-text-primary sm:text-base sm:leading-7">
           <Link
             href={`/products/${product.id}`}
             className="rounded-md transition hover:text-sf-accent-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sf-accent-light focus-visible:ring-offset-2 focus-visible:ring-offset-sf-surface"
@@ -60,7 +60,7 @@ export function ProductCard({
           </Link>
         </h3>
         <p
-          className={`mt-auto text-lg font-bold text-sf-accent-light ${
+          className={`mt-auto min-w-0 break-words text-base font-bold leading-tight text-sf-accent-light sm:text-lg ${
             product.price === null ? '' : 'tabular-nums'
           }`}
         >

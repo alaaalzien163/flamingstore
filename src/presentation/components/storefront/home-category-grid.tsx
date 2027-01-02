@@ -26,10 +26,10 @@ export async function HomeCategoryGrid() {
   return (
     <ul
       role="list"
-      className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7"
+      className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7"
     >
       {categories.map((category) => (
-        <li key={category.id}>
+        <li key={category.id} className="min-w-0">
           <CatalogCard
             href={`/categories/${category.id}`}
             name={category.name}

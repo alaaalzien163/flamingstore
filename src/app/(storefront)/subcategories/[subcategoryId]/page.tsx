@@ -140,10 +140,10 @@ export default async function SubcategoryPage({
           ) : (
             <ul
               role="list"
-              className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7"
+              className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7"
             >
               {products.map((product) => (
-                <li key={product.id}>
+                <li key={product.id} className="min-w-0">
                   <ProductCard
                     product={product}
                     currencyCode={profile.currencyCode}

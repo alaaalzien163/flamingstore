@@ -107,10 +107,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           ) : (
             <ul
               role="list"
-              className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7"
+              className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7"
             >
               {subcategories.map((subcategory) => (
-                <li key={subcategory.id}>
+                <li key={subcategory.id} className="min-w-0">
                   <CatalogCard
                     href={`/subcategories/${subcategory.id}`}
                     name={subcategory.name}
